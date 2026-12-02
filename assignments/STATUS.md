@@ -5,11 +5,11 @@
 **Course:** CS 388/488 — Cloud Computing, DevOps, and AI  
 **Instructor:** Professor Gregor von Laszewski  
 **Individual Project:** Cloud-Native Biometric Consent and Audit Platform  
-**Last Updated:** November 19, 2026
+**Last Updated:** December 1, 2026
 
 ---
 
-## vloudmesh-ai-vm
+## cloudmesh-ai-vm
 
 * due Thus Nov 19/26: 
     * What concrete progress did you make in your local cloud
@@ -39,6 +39,24 @@
         * include urls to pull requests and/or issues
         * include the link to your smoke test results in cloudmesh-ai-vm-results
         * 
+## CMX Weekly Provider Update — December 3, 2026
+
+**Reporting period:** November 30–December 3, 2026
+**Development branch:** `dev3`
+**Python environment:** Python 3.15.2
+
+- **CMX Local — Multipass:** Previously submitted smoke tests demonstrate VM creation, listing, connectivity, SSH key management, stopping, and deletion. [Multipass CLI results](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/main/swallace6/smoke/multipass-cli-swallace6-2026-10-15--00-22.txt) | [Lifecycle smoke-test results](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/main/swallace6/smoke/multipass-smoke-swallace6-2026-10-15--00-35.txt). These are historical October 15 results. Current Hyper-V interface discovery remains under investigation, and a new weekly smoke test is pending.
+
+- **CMX OpenStack — Jetstream2:** Successfully verified provider connectivity on December 1 using `cmx vm list vms --cloud jetstream`. The existing `secure-ai-devops` instance was returned. Previous successful lifecycle operations are documented in the [November 4 multicloud verification report](reports/2026-11-04-multicloud-verification.md). New weekly smoke-test results remain pending.
+
+- **CMX OpenStack — Chameleon Cloud:** Successfully authenticated to KVM@TACC using `cmx vm list vms --cloud chameleon`. The command returned zero servers without authentication errors. Earlier lease creation, VM provisioning, lifecycle testing, and cleanup are documented in the November 4 report. Current-week smoke-test evidence is pending. Related development: [Chameleon safety PR #132](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/132).
+
+- **CMX Public — Microsoft Azure:** Activated an Azure for Students subscription on December 1, installed Azure CLI 2.94.0, and authenticated successfully. Verified that the subscription is enabled and that read-only VM and resource-group inventory queries complete successfully. Inspected the Azure provider implementation in the `dev3` branch. Cloudmesh Azure integration and lifecycle testing remain outstanding.
+
+- **Next actions:** Complete fresh smoke tests for the required providers, submit verified outputs to `cloudmesh-ai-vm-results`, configure Azure authentication securely, link relevant issues or pull requests, and document the results for the December 3 and December 10 weekly requirements. Historical tests and newly completed corrective work will remain clearly distinguished.
+
+**Current assessment:** Existing Local lifecycle evidence verified; OpenStack connectivity verified; Azure subscription and CLI operational. New weekly smoke-test submissions are still required.
+
 ## 1. Overall Development Status
 
 The Cloudmesh development environment has been configured and tested using separate Python virtual environments for different development and verification activities.
