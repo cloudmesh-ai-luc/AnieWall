@@ -39,7 +39,7 @@
         * include urls to pull requests and/or issues
         * include the link to your smoke test results in cloudmesh-ai-vm-results
         * 
-## 1. Overall Development Status
+## Overall Development Status
 
 The Cloudmesh development environment has been configured and tested using separate Python virtual environments for different development and verification activities.
 
@@ -49,7 +49,7 @@ A separate Python 3.11.9 environment was retained for earlier development and ta
 
 On November 19, 2026, I independently reproduced 207 passing unit tests after integrating Khalidou Bass's conflict resolution for Chameleon Issue #123. The associated PR #132 was subsequently merged into the official `dev3` branch by Professor Gregor von Laszewski.
 
-### 1.1 Development Verification Summary
+### Development Verification Summary
 
 | Activity | Python Version | Result |
 |---|---|---|
@@ -70,6 +70,59 @@ On November 19, 2026, I independently reproduced 207 passing unit tests after in
 The testing results establish successful execution of the specified workflows. They do not constitute exhaustive production verification of every provider or deployment configuration.
 
 ---
+
+## 1. Week of November 30 – December 3, 2026
+
+### Local Cloud — Multipass
+
+Investigated a Windows Hyper-V/Multipass networking failure that produced `IP not available` during VM execution.
+
+Identified and corrected a Cloudmesh guest-command error-handling problem. The fix ensures failed guest execution raises `VMProviderError` instead of being interpreted as successful command output.
+
+**PR:** [#190 — Propagate Multipass Guest Execution Failures](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/190)
+
+**Verification:**
+- Multipass unit tests: 32 passed
+- VM CLI regression tests: 24 passed
+- Combined post-rebase verification: 56 passed
+
+**Status:** PR open; automated tests passed. The underlying Windows networking problem remains unresolved, and successful live guest execution was not confirmed.
+
+### Jetstream2
+
+Authenticated access to Jetstream2 was verified through Cloudmesh, and VM listing returned existing instances.
+
+The OpenStack provider unit-test suite also completed with 17 passing tests.
+
+**Status:** Provider access and listing verified. A complete new VM lifecycle smoke test has not been established for this reporting period.
+
+### Chameleon KVM@TACC
+
+Performed a live provisioning smoke test using a one-hour reservation.
+
+Cloudmesh reported successful VM creation, but the instance disappeared from subsequent provider queries.
+
+Read-only investigation using Nova instance-action records confirmed that the VM was deleted approximately one minute after creation, before the expected lease expiration.
+
+The CREATE and DELETE actions were attributed to different Keystone identities within the same OpenStack project.
+
+The initiating service or process remains unidentified.
+
+**Evidence:** [December 2 Chameleon Incident Report](2026-12-02-chameleon-kvm-tacc-incident.md)
+
+**Related work:** [Issue #123](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/123) and [merged PR #132](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/132).
+
+The original issue #123 deletion-safety fix remains present in `dev3`. The December 2 incident does not establish a regression.
+
+**Status:** Live VM provisioning confirmed; complete lifecycle test interrupted by premature deletion. Root cause unresolved.
+
+### Public Cloud and Smoke-Test Results
+
+No new AWS, Azure, or GCP smoke-test result has been verified for this reporting period.
+
+Links to any published results in `cloudmesh-ai/cloudmesh-ai-vm-results` must be added once their corresponding test artifacts have been confirmed.
+
+**Overall:** Completed a verified Multipass code contribution, Jetstream2 provider-access testing, and a documented Chameleon incident investigation. Full current-week smoke-test coverage across all required cloud categories remains incomplete.
 
 ## 2. Week of November 16–22, 2026
 
