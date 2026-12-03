@@ -108,7 +108,7 @@ The CREATE and DELETE actions were attributed to different Keystone identities w
 
 The initiating service or process remains unidentified.
 
-**Evidence:** [December 2 Chameleon Incident Report](2026-12-02-chameleon-kvm-tacc-incident.md)
+**Evidence:** [December 2 Chameleon Incident Report](reports/2026-12-02-chameleon-kvm-tacc-incident.md)
 
 **Related work:** [Issue #123](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/123) and [merged PR #132](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/132).
 
@@ -625,7 +625,7 @@ The implementation will continue to use synthetic test data.
 
 ## 6. Outstanding Activities
 
-The following activities remain open or require further verification:
+| Current-week live Chameleon smoke test | PARTIAL — VM provisioning verified; lifecycle interrupted by premature deletion |
 
 | Activity | Status |
 |---|---|
@@ -662,7 +662,8 @@ Previously completed tests remain documented as historical evidence. New weekly 
 - [GitHub Issue #99 — Python Compatibility](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/99)
 - [GitHub Issue #109 — WSL2 Manager](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/109)
 - [GitHub Issue #117 — Chameleon Doctor](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/117)
-
+- [October 15 — Published Multipass Smoke-Test Results](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/tree/main/swallace6/smoke)
+  
 ### Chameleon Collaboration
 
 - [Issue #123 — Unsafe Chameleon VM Deletion](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/123)
@@ -704,7 +705,7 @@ Future biometric application development will prioritize privacy, authorization 
 
 ---
 
-## 9. Overall Status — November 19, 2026
+## 9. Overall Status — November 19 Historical Summary
 
 The current reporting period establishes substantial progress across Cloudmesh provider development, collaborative DevOps work, proficiency demonstrations, and the individual biometric project.
 
