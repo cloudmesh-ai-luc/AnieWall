@@ -5,11 +5,11 @@
 **Course:** CS 388/488 — Cloud Computing, DevOps, and AI  
 **Instructor:** Professor Gregor von Laszewski  
 **Individual Project:** Cloud-Native Biometric Consent and Audit Platform  
-**Last Updated:** November 19, 2026
+**Last Updated:** December 2, 2026
 
 ---
 
-## vloudmesh-ai-vm
+## cloudmesh-ai-vm
 
 * due Thus Nov 19/26: 
     * What concrete progress did you make in your local cloud
