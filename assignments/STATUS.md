@@ -108,7 +108,12 @@ The CREATE and DELETE actions were attributed to different Keystone identities w
 
 The initiating service or process remains unidentified.
 
-**Evidence:** [December 2 Chameleon Incident Report](reports/2026-12-02-chameleon-kvm-tacc-incident.md)
+**Published Smoke-Test and Verification Evidence:**
+
+- [October 15 — Multipass Smoke-Test JSON/TXT Results](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/tree/main/swallace6/smoke)
+- [November 4 — Historical Multi-Cloud Lifecycle Verification](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/main/swallace6/smoke/multicloud-lifecycle-verification-swallace6-2026-11-04.md)
+- [December 2 — Provider Verification and Partial Smoke Tests](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/main/swallace6/smoke/provider-verification-swallace6-2026-12-02.md)
+- [December 2 Chameleon Incident Report](reports/2026-12-02-chameleon-kvm-tacc-incident.md)
 
 **Related work:** [Issue #123](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/123) and [merged PR #132](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/132).
 
