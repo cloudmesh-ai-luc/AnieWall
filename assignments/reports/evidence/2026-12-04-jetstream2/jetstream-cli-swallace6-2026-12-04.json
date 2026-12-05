@@ -1,0 +1,81 @@
+{
+    "experiment": {
+        "benchmark": "Jetstream CLI Custom Lifecycle",
+        "date": "2026-12-04T14:24:10-06:00",
+        "user": "swallace6",
+        "branch": "dev4",
+        "commit": "93efff4f9b57eb1ed0aba91d25a92ad464299b61",
+        "provider": "jetstream",
+        "test_type": "custom automated live smoke test",
+        "result": "PASS",
+        "exit_code": 0,
+        "exit_code_source": "Verified terminal screenshot",
+        "test_vm": "swallace6-js2-smoke-1204-142410-18471"
+    },
+    "system": {
+        "platform": {
+            "system": "Windows",
+            "platform_version": "Windows 10",
+            "python_version": "3.15.2",
+            "machine_model": "Dell Latitude 7480",
+            "ram_gb": 16
+        }
+    },
+    "timers": [
+        {
+            "name": "lifecycle_total",
+            "status": "ok",
+            "time": 204.0,
+            "sum": 204.0,
+            "msg": "Elapsed seconds derived from log timestamps"
+        }
+    ],
+    "lifecycle_checks": [
+        {
+            "name": "provider_inventory",
+            "status": "passed"
+        },
+        {
+            "name": "vm_start",
+            "status": "passed"
+        },
+        {
+            "name": "active_verification",
+            "status": "passed"
+        },
+        {
+            "name": "inventory_verification",
+            "status": "passed"
+        },
+        {
+            "name": "guest_execution",
+            "status": "passed"
+        },
+        {
+            "name": "vm_stop",
+            "status": "passed"
+        },
+        {
+            "name": "shutoff_verification",
+            "status": "passed"
+        },
+        {
+            "name": "vm_delete",
+            "status": "passed"
+        },
+        {
+            "name": "cleanup_verification",
+            "status": "passed"
+        }
+    ],
+    "execution": {
+        "started_at": "2026-12-04T14:24:10-06:00",
+        "completed_at": "2026-12-04T14:27:34-06:00",
+        "elapsed_seconds": 204.0
+    },
+    "limitations": [
+        "Custom Bash smoke test, not upstream pytest output",
+        "Individual operation durations were not instrumented",
+        "Floating IP release was not independently verified"
+    ]
+}
