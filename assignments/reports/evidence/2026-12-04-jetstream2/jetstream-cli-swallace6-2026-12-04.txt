@@ -1,0 +1,116 @@
+Jetstream2 Live Lifecycle Smoke Test
+Fri Dec  4 14:24:10 CST 2026
+dev4
+93efff4f9b57eb1ed0aba91d25a92ad464299b61
+Python 3.15.2
+Test VM: swallace6-js2-smoke-1204-142410-18471
+=== Provider inventory ===
+Shell OS_CLOUD environment variable: None
+    OS_CLOUD environment variable is not set. ok.
+2026-12-04 14:24:19 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+                                                     VMs on jetstream                                                     
+┌──────────────────┬───────────────────┬─────────────────┬───────┬──────────┬──────┬─────────────────────────────────────┐
+│ Name             │ Status            │ IP              │ Image │ Flavor   │ TTL  │ Networks                            │
+├──────────────────┼───────────────────┼─────────────────┼───────┼──────────┼──────┼─────────────────────────────────────┤
+│ [EXISTING-VM] │ SHELVED_OFFLOADED │ [REDACTED-IP] │ None  │ m3.small │ None │ ['[REDACTED-IP]', '[REDACTED-IP]'] │
+└──────────────────┴───────────────────┴─────────────────┴───────┴──────────┴──────┴─────────────────────────────────────┘
+=== Start VM ===
+Shell OS_CLOUD environment variable: None
+    OS_CLOUD environment variable is not set. ok.
+2026-12-04 14:24:27 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+2026-12-04 14:24:27 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+2026-12-04 14:24:50 - cloudmesh - INFO - Waiting for VM swallace6-js2-smoke-1204-142410-18471 to become active/running...
+2026-12-04 14:25:13 - cloudmesh - INFO - VM swallace6-js2-smoke-1204-142410-18471 is now active (status: active).
+2026-12-04 14:25:14 - cloudmesh - INFO - Waiting for VM swallace6-js2-smoke-1204-142410-18471 to become active/running...
+2026-12-04 14:25:15 - cloudmesh - INFO - VM swallace6-js2-smoke-1204-142410-18471 is now active (status: active).
+2026-12-04 14:25:20 - cloudmesh - INFO - Successfully assigned FIP [REDACTED-IP] to swallace6-js2-smoke-1204-142410-18471 via Network API.
+2026-12-04 14:25:20 - cloudmesh - INFO - Floating IP [REDACTED-IP] attached to VM swallace6-js2-smoke-1204-142410-18471. Verifying SSH...
+2026-12-04 14:25:20 - cloudmesh - INFO - Waiting for SSH login to be available on VM swallace6-js2-smoke-1204-142410-18471 using command 'uptime'...
+2026-12-04 14:26:04 - cloudmesh - INFO - SSH login successful for VM swallace6-js2-smoke-1204-142410-18471 (verified with 'uptime').
+2026-12-04 14:26:04 - cloudmesh - INFO - VM swallace6-js2-smoke-1204-142410-18471 is reachable via SSH.
+Successfully started VM swallace6-js2-smoke-1204-142410-18471.
+=== Verify active VM ===
+Shell OS_CLOUD environment variable: None
+    OS_CLOUD environment variable is not set. ok.
+2026-12-04 14:26:10 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+
+Information for VM: swallace6-js2-smoke-1204-142410-18471
+------------------------------
+Name: swallace6-js2-smoke-1204-142410-18471
+ID: [REDACTED-ID]
+State: ACTIVE
+FloatingIP: [REDACTED-IP]
+PublicIPs: []
+PrivateIPs: []
+RAM: 3072
+CPUs: 1
+
+------------------------------
+=== Verify inventory ===
+Shell OS_CLOUD environment variable: None
+    OS_CLOUD environment variable is not set. ok.
+2026-12-04 14:26:20 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+                                                               VMs on jetstream                                                                
+┌───────────────────────────────────────┬───────────────────┬─────────────────┬───────┬──────────┬──────┬─────────────────────────────────────┐
+│ Name                                  │ Status            │ IP              │ Image │ Flavor   │ TTL  │ Networks                            │
+├───────────────────────────────────────┼───────────────────┼─────────────────┼───────┼──────────┼──────┼─────────────────────────────────────┤
+│ swallace6-js2-smoke-1204-142410-18471 │ ACTIVE            │ [REDACTED-IP] │ None  │ m3.tiny  │ None │ ['[REDACTED-IP]', '[REDACTED-IP]'] │
+│ [EXISTING-VM]                      │ SHELVED_OFFLOADED │ [REDACTED-IP] │ None  │ m3.small │ None │ ['[REDACTED-IP]', '[REDACTED-IP]'] │
+└───────────────────────────────────────┴───────────────────┴─────────────────┴───────┴──────────┴──────┴─────────────────────────────────────┘
+=== Guest execution ===
+Shell OS_CLOUD environment variable: None
+    OS_CLOUD environment variable is not set. ok.
+2026-12-04 14:26:28 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+swallace6-js2-smoke-1204-142410-18471
+=== Stop VM ===
+Shell OS_CLOUD environment variable: None
+    OS_CLOUD environment variable is not set. ok.
+2026-12-04 14:26:39 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+2026-12-04 14:26:39 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+Successfully stopped VM swallace6-js2-smoke-1204-142410-18471.
+=== Verify stopped state ===
+Shell OS_CLOUD environment variable: None
+    OS_CLOUD environment variable is not set. ok.
+2026-12-04 14:26:52 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+
+Information for VM: swallace6-js2-smoke-1204-142410-18471
+------------------------------
+Name: swallace6-js2-smoke-1204-142410-18471
+ID: [REDACTED-ID]
+State: SHUTOFF
+FloatingIP: [REDACTED-IP]
+PublicIPs: []
+PrivateIPs: []
+RAM: 3072
+CPUs: 1
+
+------------------------------
+=== Delete VM ===
+Shell OS_CLOUD environment variable: None
+    OS_CLOUD environment variable is not set. ok.
+2026-12-04 14:27:04 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+2026-12-04 14:27:04 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+Successfully deleted VM swallace6-js2-smoke-1204-142410-18471.
+=== Verify cleanup ===
+Shell OS_CLOUD environment variable: None
+    OS_CLOUD environment variable is not set. ok.
+2026-12-04 14:27:16 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+                                                               VMs on jetstream                                                                
+┌───────────────────────────────────────┬───────────────────┬─────────────────┬───────┬──────────┬──────┬─────────────────────────────────────┐
+│ Name                                  │ Status            │ IP              │ Image │ Flavor   │ TTL  │ Networks                            │
+├───────────────────────────────────────┼───────────────────┼─────────────────┼───────┼──────────┼──────┼─────────────────────────────────────┤
+│ swallace6-js2-smoke-1204-142410-18471 │ SHUTOFF           │ [REDACTED-IP] │ None  │ m3.tiny  │ None │ ['[REDACTED-IP]', '[REDACTED-IP]'] │
+│ [EXISTING-VM]                      │ SHELVED_OFFLOADED │ [REDACTED-IP] │ None  │ m3.small │ None │ ['[REDACTED-IP]', '[REDACTED-IP]'] │
+└───────────────────────────────────────┴───────────────────┴─────────────────┴───────┴──────────┴──────┴─────────────────────────────────────┘
+Waiting for deletion to complete...
+Shell OS_CLOUD environment variable: None
+    OS_CLOUD environment variable is not set. ok.
+2026-12-04 14:27:29 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+                                                     VMs on jetstream                                                     
+┌──────────────────┬───────────────────┬─────────────────┬───────┬──────────┬──────┬─────────────────────────────────────┐
+│ Name             │ Status            │ IP              │ Image │ Flavor   │ TTL  │ Networks                            │
+├──────────────────┼───────────────────┼─────────────────┼───────┼──────────┼──────┼─────────────────────────────────────┤
+│ [EXISTING-VM] │ SHELVED_OFFLOADED │ [REDACTED-IP] │ None  │ m3.small │ None │ ['[REDACTED-IP]', '[REDACTED-IP]'] │
+└──────────────────┴───────────────────┴─────────────────┴───────┴──────────┴──────┴─────────────────────────────────────┘
+PASS: Jetstream2 lifecycle smoke test
+Fri Dec  4 14:27:34 CST 2026
