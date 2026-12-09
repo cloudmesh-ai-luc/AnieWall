@@ -1,0 +1,16 @@
+Wed Dec  9 13:07:34 UTC 2026
+65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1
+ Container bioconsent-app-1  Recreate
+ Container bioconsent-app-1  Recreated
+ Container bioconsent-app-1  Starting
+ Container bioconsent-app-1  Started
+ Container bioconsent-app-1  Waiting
+ Container bioconsent-app-1  Healthy
+PASS: Original database container preserved
+PASS: PostgreSQL was not restarted
+PASS: Updated application image is running
+Running image: sha256:d2afac7ccbaa3198a8a6701ff2876a70e749875412931ee0824dc5b214766f8e
+NAME               IMAGE                  COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+bioconsent-app-1   bioconsent-app:mvp4    "python -m uvicorn b…"   app       7 seconds ago   Up 6 seconds (healthy)   127.0.0.1:8000->8000/tcp
+bioconsent-db-1    postgres:17-bookworm   "docker-entrypoint.s…"   db        5 hours ago     Up 5 hours (healthy)     5432/tcp
+Exit code: 0
