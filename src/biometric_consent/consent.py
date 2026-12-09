@@ -193,6 +193,29 @@ class ConsentService:
             reason=reason,
         )
 
+    def record_denied_action(
+        self,
+        *,
+        actor: Principal,
+        action: str,
+        subject_id: str | None = None,
+        purpose: str | None = None,
+        consent_id: str | None = None,
+    ) -> None:
+        """Audit an authenticated request blocked by the API."""
+
+        with self._operation() as tx:
+            self._audit(
+                tx,
+                actor,
+                action,
+                "deny",
+                "http-role-required",
+                subject_id=subject_id,
+                purpose=purpose,
+                consent_id=consent_id,
+            )
+
     def _require_subject(
         self,
         tx: StorageTransaction,

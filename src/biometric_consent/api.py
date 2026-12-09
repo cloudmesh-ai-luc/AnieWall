@@ -20,6 +20,8 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 from fastapi.staticfiles import StaticFiles
 
+from .config import create_storage
+
 from .consent import (
     ConsentConflict,
     ConsentNotFound,
@@ -57,9 +59,9 @@ def create_app(*, service: ConsentService, token_principals: Mapping[str, Princi
     registry = dict(token_principals)
     bearer = HTTPBearer(auto_error=False)
     app = FastAPI(
-        title="Biometric Consent & Audit (MVP 2)",
+        title="Biometric Consent & Audit (MVP 3)",
         description="Local synthetic-data educational prototype; not production authentication.",
-        version="0.2.0",
+        version="0.3.0",
     )
     
     app.mount("/static", StaticFiles(directory=Path(__file__).parent / "web"), name="static")
@@ -80,9 +82,27 @@ def create_app(*, service: ConsentService, token_principals: Mapping[str, Princi
                 return principal
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Unauthorized")
 
-    def require_role(actor: Principal, role: Role) -> None:
+    def require_role(
+        actor: Principal,
+        role: Role,
+        *,
+        action: str,
+        subject_id: str | None = None,
+        purpose: str | None = None,
+        consent_id: str | None = None,
+    ) -> None:
         if actor.role is not role:
-            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
+            service.record_denied_action(
+                actor=actor,
+                action=action,
+                subject_id=subject_id,
+                purpose=purpose,
+                consent_id=consent_id,
+            )
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Forbidden",
+            )
 
     @app.get("/health", tags=["system"])
     def health() -> dict[str, str]:
@@ -90,7 +110,12 @@ def create_app(*, service: ConsentService, token_principals: Mapping[str, Princi
 
     @app.post("/consents", status_code=status.HTTP_201_CREATED, tags=["consent"])
     def grant(payload: GrantRequest, actor: Principal = Depends(get_principal)) -> dict:
-        require_role(actor, Role.SUBJECT)
+        require_role(
+            actor, Role.SUBJECT,
+            action="grant",
+            subject_id=actor.subject_id,
+            purpose=payload.purpose,
+        )
         try:
             return asdict(service.grant(actor=actor, purpose=payload.purpose))
         except ConsentConflict as exc:
@@ -101,7 +126,11 @@ def create_app(*, service: ConsentService, token_principals: Mapping[str, Princi
 
     @app.get("/consents/{consent_id}", tags=["consent"])
     def get_consent(consent_id: str, actor: Principal = Depends(get_principal)) -> dict:
-        require_role(actor, Role.SUBJECT)
+        require_role(
+            actor, Role.SUBJECT,
+            action="read-consent",
+            consent_id=consent_id,
+        )
         try:
             return asdict(service.get_consent(actor=actor, consent_id=consent_id))
         except ConsentNotFound as exc:
@@ -111,7 +140,11 @@ def create_app(*, service: ConsentService, token_principals: Mapping[str, Princi
 
     @app.post("/consents/{consent_id}/revoke", tags=["consent"])
     def revoke(consent_id: str, actor: Principal = Depends(get_principal)) -> dict:
-        require_role(actor, Role.SUBJECT)
+        require_role(
+            actor, Role.SUBJECT,
+            action="revoke",
+            consent_id=consent_id,
+        )
         try:
             return asdict(service.revoke(actor=actor, consent_id=consent_id))
         except ConsentNotFound as exc:
@@ -121,13 +154,21 @@ def create_app(*, service: ConsentService, token_principals: Mapping[str, Princi
 
     @app.post("/verifications", tags=["consent"])
     def verify(payload: VerifyRequest, actor: Principal = Depends(get_principal)) -> dict:
-        require_role(actor, Role.CLIENT)
+        require_role(
+            actor, Role.CLIENT,
+            action="verify",
+            subject_id=payload.subject_id,
+            purpose=payload.purpose,
+        )
         return asdict(service.verify(actor=actor, subject_id=payload.subject_id,
                                      purpose=payload.purpose))
 
     @app.get("/audit/events", tags=["audit"])
     def audit_events(actor: Principal = Depends(get_principal)) -> list[dict]:
-        require_role(actor, Role.AUDITOR)
+        require_role(
+            actor, Role.AUDITOR,
+            action="read-audit",
+        )
         return [asdict(event) for event in service.audit_events(actor=actor)]
 
     return app
@@ -137,7 +178,7 @@ def create_demo_app() -> FastAPI:
     """Make a loopback-only *demonstration* app from server-side environment keys.
 
     Required environment variables are not to be placed in source control.
-    The app uses synthetic users and in-memory state; never deploy it publicly.
+    The app uses synthetic users and configurable storage; never expose it publicly.
     """
     names = (
         "BIOCONSENT_SUBJECT_TOKEN", "BIOCONSENT_CLIENT_TOKEN", "BIOCONSENT_AUDITOR_TOKEN"
@@ -145,12 +186,39 @@ def create_demo_app() -> FastAPI:
     values = [os.environ.get(name, "") for name in names]
     if any(len(value) < 32 for value in values) or len(set(values)) != len(values):
         raise RuntimeError("Set three distinct, random 32+-character demo tokens in the environment")
+    admin_token = os.environ.get("BIOCONSENT_ADMIN_TOKEN")
+
+    if admin_token is not None:
+        if len(admin_token) < 32 or admin_token in values:
+            raise RuntimeError(
+                "Administrator token must be distinct and at least 32 characters"
+            )
+
+    subject_id = os.environ.get(
+        "BIOCONSENT_SUBJECT_ID", "synthetic-subject-001"
+    )
+
+    if not subject_id.startswith("synthetic-"):
+        raise RuntimeError("Only synthetic demonstration subjects are permitted")
+
     service = ConsentService(
         purposes={"account-authentication", "advertising"},
         client_purposes={"demo-client": {"account-authentication"}},
+        storage=create_storage(),
     )
-    return create_app(service=service, token_principals={
-        values[0]: Principal("demo-subject", Role.SUBJECT, "synthetic-subject-001"),
+
+    principals = {
+        values[0]: Principal("demo-subject", Role.SUBJECT, subject_id),
         values[1]: Principal("demo-client", Role.CLIENT),
         values[2]: Principal("demo-auditor", Role.AUDITOR),
-    })
+    }
+
+    if admin_token is not None:
+        principals[admin_token] = Principal(
+            "demo-admin", Role.ADMIN
+        )
+
+    return create_app(
+        service=service,
+        token_principals=principals,
+    )
