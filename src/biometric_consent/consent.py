@@ -7,12 +7,14 @@ construct those principals before this can be exposed as a network API.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
-from threading import RLock
-from typing import Callable, Iterable, Mapping
+from typing import Callable, Iterable, Iterator, Mapping
 from uuid import uuid4
+
+from .storage import ConsentStorage, StorageTransaction
 
 
 class Role(str, Enum):
@@ -81,12 +83,19 @@ class AuditEvent:
     reason: str
 
 
-class ConsentService:
-    """In-memory prototype enforcing purpose, role and revocation rules.
+class _AuditedDenial(Exception):
+    """Internal signal for an expected, already-audited denial."""
 
-    Client-purpose assignments are trusted configuration, not user-submitted
-    API request fields. Audit events are append-only through this interface,
-    but not tamper-proof or durable across process restarts.
+    def __init__(self, error: ConsentError | ValueError) -> None:
+        super().__init__(str(error))
+        self.error = error
+
+
+class ConsentService:
+    """Deterministic consent policy with transactional storage.
+
+    Client-purpose assignments remain trusted configuration.
+    The default memory backend is not durable across restarts.
     """
 
     def __init__(
@@ -95,30 +104,74 @@ class ConsentService:
         purposes: Iterable[str],
         client_purposes: Mapping[str, Iterable[str]],
         clock: Callable[[], datetime] | None = None,
+        storage: ConsentStorage | None = None,
     ) -> None:
         self._purposes = frozenset(purposes)
-        if not self._purposes or any(not p or not isinstance(p, str) for p in self._purposes):
-            raise ValueError("At least one nonempty consent purpose is required")
+
+        if not self._purposes or any(
+            not p or not isinstance(p, str)
+            for p in self._purposes
+        ):
+            raise ValueError(
+                "At least one nonempty consent purpose is required"
+            )
+
         self._client_purposes = {
-            client: frozenset(allowed) for client, allowed in client_purposes.items()
+            client: frozenset(allowed)
+            for client, allowed in client_purposes.items()
         }
+
         for allowed in self._client_purposes.values():
             if not allowed <= self._purposes:
-                raise ValueError("Client purpose permissions must be configured purposes")
-        self._clock = clock or (lambda: datetime.now(timezone.utc))
-        self._records: dict[str, ConsentRecord] = {}
-        self._latest: dict[tuple[str, str], str] = {}
-        self._events: list[AuditEvent] = []
-        self._lock = RLock()
+                raise ValueError(
+                    "Client purpose permissions must be configured purposes"
+                )
+
+        self._clock = clock or (
+            lambda: datetime.now(timezone.utc)
+        )
+
+        if storage is None:
+            from .memory_store import MemoryStorage
+
+            storage = MemoryStorage()
+
+        self._storage = storage
+
+    @contextmanager
+    def _operation(self) -> Iterator[StorageTransaction]:
+        """Commit success or an expected audited denial.
+
+        Unexpected failures leave the transaction uncommitted.
+        Expected domain exceptions are raised after transaction exit.
+        """
+        denial: ConsentError | ValueError | None = None
+
+        with self._storage.transaction() as tx:
+            try:
+                yield tx
+            except _AuditedDenial as exc:
+                denial = exc.error
+                tx.commit()
+            else:
+                tx.commit()
+
+        if denial is not None:
+            raise denial
 
     def _now(self) -> datetime:
         now = self._clock()
+
         if now.tzinfo is None or now.utcoffset() is None:
-            raise ValueError("Clock must return timezone-aware timestamps")
+            raise ValueError(
+                "Clock must return timezone-aware timestamps"
+            )
+
         return now
 
     def _audit(
         self,
+        tx: StorageTransaction,
         actor: Principal,
         action: str,
         outcome: str,
@@ -128,128 +181,310 @@ class ConsentService:
         purpose: str | None = None,
         consent_id: str | None = None,
     ) -> None:
-        self._events.append(
-            AuditEvent(
-                sequence=len(self._events) + 1,
-                occurred_at=self._now(),
-                action=action,
-                actor_id=actor.actor_id,
-                actor_role=actor.role.value,
-                subject_id=subject_id,
-                purpose=purpose,
-                consent_id=consent_id,
-                outcome=outcome,
-                reason=reason,
-            )
+        tx.append_audit(
+            occurred_at=self._now(),
+            action=action,
+            actor_id=actor.actor_id,
+            actor_role=actor.role.value,
+            subject_id=subject_id,
+            purpose=purpose,
+            consent_id=consent_id,
+            outcome=outcome,
+            reason=reason,
         )
 
     def _require_subject(
-        self, actor: Principal, subject_id: str, *, action: str, purpose: str | None = None,
+        self,
+        tx: StorageTransaction,
+        actor: Principal,
+        subject_id: str,
+        *,
+        action: str,
+        purpose: str | None = None,
         consent_id: str | None = None,
     ) -> None:
-        if (actor.role is not Role.SUBJECT or not actor.subject_id
-                or actor.subject_id != subject_id):
-            self._audit(actor, action, "deny", "subject-authorization-failed",
-                        subject_id=subject_id, purpose=purpose, consent_id=consent_id)
-            raise NotAuthorized("Only the data subject can change their consent")
+        if (
+            actor.role is not Role.SUBJECT
+            or not actor.subject_id
+            or actor.subject_id != subject_id
+        ):
+            self._audit(
+                tx, actor, action, "deny",
+                "subject-authorization-failed",
+                subject_id=subject_id,
+                purpose=purpose,
+                consent_id=consent_id,
+            )
 
-    def grant(self, *, actor: Principal, purpose: str) -> ConsentRecord:
+            raise _AuditedDenial(
+                NotAuthorized(
+                    "Only the data subject can change their consent"
+                )
+            )
+
+    def grant(
+        self,
+        *,
+        actor: Principal,
+        purpose: str,
+    ) -> ConsentRecord:
         """Create explicit active consent for a configured purpose."""
-        with self._lock:
+
+        with self._operation() as tx:
             if actor.role is not Role.SUBJECT or not actor.subject_id:
-                self._audit(actor, "grant", "deny", "subject-authorization-failed", purpose=purpose)
-                raise NotAuthorized("Only an identified subject may grant consent")
+                self._audit(
+                    tx, actor, "grant", "deny",
+                    "subject-authorization-failed",
+                    purpose=purpose,
+                )
+
+                raise _AuditedDenial(
+                    NotAuthorized(
+                        "Only an identified subject may grant consent"
+                    )
+                )
+
             if purpose not in self._purposes:
-                self._audit(actor, "grant", "deny", "unsupported-purpose",
-                            subject_id=actor.subject_id, purpose=purpose)
-                raise ValueError("Purpose must be explicitly configured")
-            key = (actor.subject_id, purpose)
-            previous = self._records.get(self._latest[key]) if key in self._latest else None
+                self._audit(
+                    tx, actor, "grant", "deny",
+                    "unsupported-purpose",
+                    subject_id=actor.subject_id,
+                    purpose=purpose,
+                )
+
+                raise _AuditedDenial(
+                    ValueError("Purpose must be explicitly configured")
+                )
+
+            previous = tx.get_latest_consent(
+                actor.subject_id,
+                purpose,
+            )
+
             if previous is not None and previous.active:
-                self._audit(actor, "grant", "deny", "already-active",
-                            subject_id=actor.subject_id, purpose=purpose,
-                            consent_id=previous.consent_id)
-                raise ConsentConflict("Active consent already exists")
+                self._audit(
+                    tx, actor, "grant", "deny",
+                    "already-active",
+                    subject_id=actor.subject_id,
+                    purpose=purpose,
+                    consent_id=previous.consent_id,
+                )
+
+                raise _AuditedDenial(
+                    ConsentConflict("Active consent already exists")
+                )
+
             record = ConsentRecord(
                 consent_id=str(uuid4()),
                 subject_id=actor.subject_id,
                 purpose=purpose,
                 created_at=self._now(),
             )
-            self._records[record.consent_id] = record
-            self._latest[key] = record.consent_id
-            self._audit(actor, "grant", "allow", "explicit-consent-recorded",
-                        subject_id=record.subject_id, purpose=purpose,
-                        consent_id=record.consent_id)
+
+            tx.create_consent(record)
+
+            self._audit(
+                tx, actor, "grant", "allow",
+                "explicit-consent-recorded",
+                subject_id=record.subject_id,
+                purpose=purpose,
+                consent_id=record.consent_id,
+            )
+
             return record
 
-    def revoke(self, *, actor: Principal, consent_id: str) -> ConsentRecord:
-        """Only the original subject may revoke; repeated revocation is idempotent."""
-        with self._lock:
-            record = self._records.get(consent_id)
+    def revoke(
+        self,
+        *,
+        actor: Principal,
+        consent_id: str,
+    ) -> ConsentRecord:
+        """Only the original subject may revoke consent."""
+
+        with self._operation() as tx:
+            record = tx.get_consent_by_id(consent_id)
+
             if record is None:
-                self._audit(actor, "revoke", "deny", "unknown-consent", consent_id=consent_id)
-                raise ConsentNotFound("Consent identifier not found")
-            self._require_subject(actor, record.subject_id, action="revoke",
-                                  purpose=record.purpose, consent_id=consent_id)
-            if record.revoked_at is not None:
-                self._audit(actor, "revoke", "allow", "already-revoked",
-                            subject_id=record.subject_id, purpose=record.purpose,
-                            consent_id=consent_id)
+                self._audit(
+                    tx, actor, "revoke", "deny",
+                    "unknown-consent",
+                    consent_id=consent_id,
+                )
+
+                raise _AuditedDenial(
+                    ConsentNotFound("Consent identifier not found")
+                )
+
+            self._require_subject(
+                tx,
+                actor,
+                record.subject_id,
+                action="revoke",
+                purpose=record.purpose,
+                consent_id=consent_id,
+            )
+
+            if not record.active:
+                self._audit(
+                    tx, actor, "revoke", "allow",
+                    "already-revoked",
+                    subject_id=record.subject_id,
+                    purpose=record.purpose,
+                    consent_id=consent_id,
+                )
+
                 return record
-            updated = replace(record, revoked_at=self._now())
-            self._records[consent_id] = updated
-            self._audit(actor, "revoke", "allow", "consent-revoked",
-                        subject_id=record.subject_id, purpose=record.purpose,
-                        consent_id=consent_id)
+
+            updated = tx.revoke_consent(
+                consent_id,
+                self._now(),
+            )
+
+            if updated is None:
+                # Another transaction may have revoked it.
+                current = tx.get_consent_by_id(consent_id)
+
+                if current is None or current.active:
+                    raise RuntimeError(
+                        "Consent state changed unexpectedly"
+                    )
+
+                updated = current
+                reason = "already-revoked"
+            else:
+                reason = "consent-revoked"
+
+            self._audit(
+                tx, actor, "revoke", "allow",
+                reason,
+                subject_id=updated.subject_id,
+                purpose=updated.purpose,
+                consent_id=consent_id,
+            )
+
             return updated
 
-    def verify(self, *, actor: Principal, subject_id: str, purpose: str) -> Decision:
-        """Deny by default; no LLM output can influence the decision."""
-        with self._lock:
+    def verify(
+        self,
+        *,
+        actor: Principal,
+        subject_id: str,
+        purpose: str,
+    ) -> Decision:
+        """Deny by default; no LLM output influences decisions."""
+
+        with self._operation() as tx:
             consent_id = None
-            if actor.role is not Role.CLIENT or actor.actor_id not in self._client_purposes:
+
+            if (
+                actor.role is not Role.CLIENT
+                or actor.actor_id not in self._client_purposes
+            ):
                 reason = "unregistered-client"
+
             elif purpose not in self._client_purposes[actor.actor_id]:
                 reason = "client-purpose-not-permitted"
+
             elif not subject_id or purpose not in self._purposes:
                 reason = "invalid-subject-or-purpose"
+
             else:
-                key = (subject_id, purpose)
-                consent_id = self._latest.get(key)
-                record = self._records.get(consent_id) if consent_id is not None else None
+                record = tx.get_latest_consent(
+                    subject_id,
+                    purpose,
+                )
+
                 if record is None:
                     reason = "no-consent"
-                elif not record.active:
-                    reason = "revoked"
                 else:
-                    reason = "active-purpose-matched"
-            outcome = "allow" if reason == "active-purpose-matched" else "deny"
-            # Never reveal a consent identifier to an unauthorized client.
-            if reason in ("unregistered-client", "client-purpose-not-permitted"):
-                consent_id = None
-            self._audit(actor, "verify", outcome, reason,
-                        subject_id=subject_id, purpose=purpose, consent_id=consent_id)
-            return Decision(outcome, reason, subject_id, purpose, consent_id)
+                    consent_id = record.consent_id
 
-    def get_consent(self, *, actor: Principal, consent_id: str) -> ConsentRecord:
-        with self._lock:
-            record = self._records.get(consent_id)
+                    if not record.active:
+                        reason = "revoked"
+                    else:
+                        reason = "active-purpose-matched"
+
+            outcome = (
+                "allow"
+                if reason == "active-purpose-matched"
+                else "deny"
+            )
+
+            self._audit(
+                tx, actor, "verify", outcome, reason,
+                subject_id=subject_id,
+                purpose=purpose,
+                consent_id=consent_id,
+            )
+
+            return Decision(
+                outcome,
+                reason,
+                subject_id,
+                purpose,
+                consent_id,
+            )
+
+    def get_consent(
+        self,
+        *,
+        actor: Principal,
+        consent_id: str,
+    ) -> ConsentRecord:
+        with self._operation() as tx:
+            record = tx.get_consent_by_id(consent_id)
+
             if record is None:
-                self._audit(actor, "read-consent", "deny", "unknown-consent", consent_id=consent_id)
-                raise ConsentNotFound("Consent identifier not found")
-            self._require_subject(actor, record.subject_id, action="read-consent",
-                                  purpose=record.purpose, consent_id=consent_id)
-            self._audit(actor, "read-consent", "allow", "subject-access",
-                        subject_id=record.subject_id, purpose=record.purpose,
-                        consent_id=consent_id)
+                self._audit(
+                    tx, actor, "read-consent", "deny",
+                    "unknown-consent",
+                    consent_id=consent_id,
+                )
+
+                raise _AuditedDenial(
+                    ConsentNotFound("Consent identifier not found")
+                )
+
+            self._require_subject(
+                tx,
+                actor,
+                record.subject_id,
+                action="read-consent",
+                purpose=record.purpose,
+                consent_id=consent_id,
+            )
+
+            self._audit(
+                tx, actor, "read-consent", "allow",
+                "subject-access",
+                subject_id=record.subject_id,
+                purpose=record.purpose,
+                consent_id=consent_id,
+            )
+
             return record
 
-    def audit_events(self, *, actor: Principal) -> tuple[AuditEvent, ...]:
-        """Return an immutable snapshot only to the designated auditor role."""
-        with self._lock:
+    def audit_events(
+        self,
+        *,
+        actor: Principal,
+    ) -> tuple[AuditEvent, ...]:
+        """Return an immutable snapshot to authorized auditors."""
+
+        with self._operation() as tx:
             if actor.role is not Role.AUDITOR:
-                self._audit(actor, "read-audit", "deny", "auditor-role-required")
-                raise NotAuthorized("Auditor role is required")
-            self._audit(actor, "read-audit", "allow", "auditor-access")
-            return tuple(self._events)
+                self._audit(
+                    tx, actor, "read-audit", "deny",
+                    "auditor-role-required",
+                )
+
+                raise _AuditedDenial(
+                    NotAuthorized("Auditor role is required")
+                )
+
+            self._audit(
+                tx, actor, "read-audit", "allow",
+                "auditor-access",
+            )
+
+            return tx.list_audit_events()

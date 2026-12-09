@@ -1,0 +1,72 @@
+2026-12-08 19:57:07 CST
+feature/biometric-consent-mvp3-persistence
+6a3b2545ac6e31d6b40487cddf8c3614f2b396dc
+Python 3.15.2
+pytest 9.2.0
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Stephanie Wallace\work\.venvs\biometric-consent-py315\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Stephanie Wallace\work\AnieWall
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 57 items
+
+tests/test_api.py::test_unauthenticated_requests_fail_closed PASSED      [  1%]
+tests/test_api.py::test_health_contains_no_secrets PASSED                [  3%]
+tests/test_api.py::test_homepage_loads PASSED                            [  5%]
+tests/test_api.py::test_stylesheet_loads PASSED                          [  7%]
+tests/test_api.py::test_consent_lifecycle_over_http PASSED               [  8%]
+tests/test_api.py::test_role_spoofing_from_json_is_rejected PASSED       [ 10%]
+tests/test_api.py::test_client_cannot_grant_or_revoke PASSED             [ 12%]
+tests/test_api.py::test_admin_cannot_grant_revoke_or_audit PASSED        [ 14%]
+tests/test_api.py::test_subject_cannot_impersonate_or_read_another_subject PASSED [ 15%]
+tests/test_api.py::test_no_consent_default_deny PASSED                   [ 17%]
+tests/test_api.py::test_unregistered_client_cannot_verify PASSED         [ 19%]
+tests/test_api.py::test_unapproved_client_purpose_denied PASSED          [ 21%]
+tests/test_api.py::test_duplicate_and_unknown_purpose_errors PASSED      [ 22%]
+tests/test_api.py::test_audit_events_only_for_auditor PASSED             [ 24%]
+tests/test_api.py::test_invalid_verification_payload_rejected PASSED     [ 26%]
+tests/test_api.py::test_missing_or_duplicate_registry_is_rejected PASSED [ 28%]
+tests/test_api.py::test_demo_app_requires_server_credentials PASSED      [ 29%]
+tests/test_consent.py::test_active_matching_consent_allows PASSED        [ 31%]
+tests/test_consent.py::test_unapproved_purpose_denied PASSED             [ 33%]
+tests/test_consent.py::test_missing_consent_denied PASSED                [ 35%]
+tests/test_consent.py::test_revocation_denies_future_verification PASSED [ 36%]
+tests/test_consent.py::test_regrant_after_revocation_requires_new_consent PASSED [ 38%]
+tests/test_consent.py::test_cannot_duplicate_active_grant PASSED         [ 40%]
+tests/test_consent.py::test_unknown_grant_purpose_rejected PASSED        [ 42%]
+tests/test_consent.py::test_unregistered_client_denied PASSED            [ 43%]
+tests/test_consent.py::test_client_cannot_use_unapproved_purpose PASSED  [ 45%]
+tests/test_consent.py::test_different_subject_cannot_revoke PASSED       [ 47%]
+tests/test_consent.py::test_admin_cannot_override_or_revoke PASSED       [ 49%]
+tests/test_consent.py::test_admin_cannot_read_subject_record PASSED      [ 50%]
+tests/test_consent.py::test_read_audit_requires_auditor PASSED           [ 52%]
+tests/test_consent.py::test_denied_verification_audited PASSED           [ 54%]
+tests/test_consent.py::test_revocation_retains_audit_history PASSED      [ 56%]
+tests/test_consent.py::test_revocation_is_idempotent PASSED              [ 57%]
+tests/test_consent.py::test_unknown_consent_id_rejected PASSED           [ 59%]
+tests/test_consent.py::test_purpose_is_exact_match_not_llm_interpreted PASSED [ 61%]
+tests/test_consent.py::test_grant_requires_subject_identity PASSED       [ 63%]
+tests/test_consent.py::test_invalid_client_permission_configuration PASSED [ 64%]
+tests/test_consent.py::test_reject_naive_clock PASSED                    [ 66%]
+tests/test_persistence_behavior.py::test_transaction_commit[memory] PASSED [ 68%]
+tests/test_persistence_behavior.py::test_transaction_rollback[memory-no-commit] PASSED [ 70%]
+tests/test_persistence_behavior.py::test_transaction_rollback[memory-explicit-rollback] PASSED [ 71%]
+tests/test_persistence_behavior.py::test_transaction_rollback[memory-exception] PASSED [ 73%]
+tests/test_persistence_behavior.py::test_completed_transaction_rejects_operations[memory-commit] PASSED [ 75%]
+tests/test_persistence_behavior.py::test_completed_transaction_rejects_operations[memory-rollback] PASSED [ 77%]
+tests/test_persistence_behavior.py::test_latest_consent_and_historical_records[memory] PASSED [ 78%]
+tests/test_persistence_behavior.py::test_shared_storage_across_service_instances[memory] PASSED [ 80%]
+tests/test_persistence_behavior.py::test_denied_admin_revocation_is_audited[memory] PASSED [ 82%]
+tests/test_persistence_behavior.py::test_duplicate_grant_is_audited[memory] PASSED [ 84%]
+tests/test_persistence_behavior.py::test_unsupported_purpose_denial_is_retained[memory] PASSED [ 85%]
+tests/test_persistence_behavior.py::test_unknown_consent_denial_is_retained[memory] PASSED [ 87%]
+tests/test_persistence_behavior.py::test_memory_audit_failure_rolls_back[grant] PASSED [ 89%]
+tests/test_persistence_behavior.py::test_memory_audit_failure_rolls_back[revoke] PASSED [ 91%]
+tests/test_persistence_behavior.py::test_memory_audit_failure_rolls_back[verify] PASSED [ 92%]
+tests/test_persistence_behavior.py::test_concurrent_duplicate_grants[memory] PASSED [ 94%]
+tests/test_persistence_behavior.py::test_concurrent_revocation_is_idempotent[memory] PASSED [ 96%]
+tests/test_persistence_behavior.py::test_audit_snapshot_is_immutable[memory] PASSED [ 98%]
+tests/test_repository_structure.py::test_project_package_imports PASSED  [100%]
+
+============================= 57 passed in 1.55s ==============================
