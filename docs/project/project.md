@@ -1309,6 +1309,136 @@ Through explicit security boundaries, reproducible engineering practices, and tr
 
 The implementation also establishes a foundation for future research into distributed consent enforcement, privacy-preserving biometric architectures, and stronger administrative accountability.
 
+## Appendix A. Verified Results and Evidence
+
+This appendix presents the detailed technical verification results supporting the implemented Cloud-Native Biometric
+Consent and Audit Platform.
+
+### A.1 Verification Summary
+
+| Verification Category | Result |
+| --- | --- |
+| Complete automated regression and integration suite | 101 passed |
+| Automated regression and integration execution time | 12.10 seconds |
+| Live cloud PostgreSQL security checks | 16 passed |
+| Final live Jetstream2 application smoke checks | 21 passed |
+| Final cloud smoke-test execution time | 5.77 seconds |
+| Application restart persistence | Verified |
+| PostgreSQL restart persistence | Verified |
+| Administrator override rejection | Verified |
+| Restricted audit access | Verified |
+| Original audit history preservation | Verified |
+| Revocation timestamp preservation | Verified |
+| Authenticated browser lifecycle | Manually demonstrated |
+| Initial credential rotation and invalidation | Verified |
+
+The automated regression suite, database security checks, and live application smoke tests represent distinct
+verification procedures.
+
+Their execution times describe the recorded verification procedures and should not be interpreted as production
+performance benchmarks.
+
+### A.2 Automated Regression and Integration Results
+
+```text
+101 passed in 12.10s
+Exit code: 0
+```
+
+The automated suite evaluated the consent lifecycle, authentication, authorization, API behavior, storage contracts, transactional consistency, concurrency, and PostgreSQL integration.
+
+[View automated regression and integration evidence](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-063535-mvp3e-nWFY7y)
+
+### A.3 Live PostgreSQL Security Verification
+
+```text
+ALL 16 DATABASE SECURITY CHECKS PASSED
+Exit code: 0
+```
+
+The verification evaluated database privileges, duplicate consent prevention, restricted audit modification,
+revocation integrity, unauthorized role assumption, and transaction rollback.
+
+These checks were executed using the restricted PostgreSQL test database role.
+
+[View PostgreSQL security verification evidence](https://github.com/cloudmesh-ai-luc/AnieWall/blob/mvp4-verified/assignments/reports/evidence/2026-12-09-biometric-mvp4/bioconsent-evidence/cloud-postgres-security.txt)
+
+### A.4 Final Live Cloud Application Smoke Test
+
+```text
+Total checks passed: 21
+Elapsed seconds: 5.77
+ALL LIVE CLOUD APPLICATION SMOKE CHECKS PASSED
+Exit code: 0
+```
+
+The final cloud verification was executed on December 9, 2026, against the Jetstream2 deployment.
+
+The procedure verified essential application behavior, authorization restrictions, consent revocation,
+application restart persistence, and PostgreSQL restart persistence.
+
+[View final cloud smoke-test results](https://github.com/cloudmesh-ai-luc/AnieWall/blob/285203a/assignments/reports/evidence/2026-12-09-biometric-final/smoke-cloud.txt)
+
+### A.5 Verified Deployment Information
+
+| Deployment Component | Recorded Value |
+| --- | --- |
+| Cloud provider | Jetstream2 |
+| Infrastructure platform | OpenStack |
+| Application container | bioconsent-app-1 |
+| Database container | bioconsent-db-1 |
+| Application health | Healthy |
+| PostgreSQL health | Healthy |
+| Storage backend | PostgreSQL |
+| Application source fingerprint | 738373f0efd7 |
+| Final evidence commit | 285203a |
+
+The exact application source revision tested on Jetstream2 was:
+
+```text
+65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1
+```
+
+The application source fingerprint is distinct from the Git commit identifier.
+
+[View deployed application source](https://github.com/cloudmesh-ai-luc/AnieWall/tree/65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1)
+
+[View final health verification](https://github.com/cloudmesh-ai-luc/AnieWall/blob/285203a/assignments/reports/evidence/2026-12-09-biometric-final/final-health-verification.txt)
+
+### A.6 Credential Rotation Verification
+
+The initial credential rotation procedure verified that
+the previous demonstration credentials were rejected
+and their replacements authenticated with the appropriate
+application roles.
+
+| Credential | Previous Credential | Replacement Credential |
+| --- | --- | --- |
+| Subject | HTTP 401 | HTTP 200 |
+| Relying client | HTTP 401 | HTTP 200 |
+| Auditor | HTTP 401 | HTTP 200 |
+
+```text
+ALL CREDENTIAL ROTATION CHECKS PASSED
+```
+
+These results document the initial rotation only. They do not establish the continued confidentiality of replacement credentials following a subsequent credential-handling incident.
+
+[View initial credential rotation verification](https://github.com/cloudmesh-ai-luc/AnieWall/blob/285203a/assignments/reports/evidence/2026-12-09-biometric-final/token-rotation-verification.txt)
+
+### A.7 Evidence Archive
+
+The final deployment evidence is maintained in:
+
+```text
+assignments/reports/evidence/2026-12-09-biometric-final/
+```
+
+The archive contains application build evidence, deployment verification, cloud smoke-test results,
+service health information, credential rotation verification, and a SHA-256 integrity manifest.
+
+[View complete final deployment evidence archive](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-biometric-final)
+
 ---
 
 **Stephanie Wallace**  
