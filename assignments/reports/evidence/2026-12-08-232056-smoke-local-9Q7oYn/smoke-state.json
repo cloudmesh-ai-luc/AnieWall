@@ -1,0 +1,118 @@
+{
+  "subject_id": "synthetic-smoke-9a3800f85e454b58980e266a9aef24fe",
+  "consent_id": "205d5b28-100a-4a25-bd2b-53e7b0dfece5",
+  "purpose": "account-authentication",
+  "database": "bioconsent_dev",
+  "database_started_at": "2026-12-08T18:37:56.803102-06:00",
+  "revoked_at": "2026-12-08T23:21:15.472038-06:00",
+  "audit_events": [
+    {
+      "sequence": 9,
+      "occurred_at": "2026-12-08T23:21:12.935625-06:00",
+      "action": "grant",
+      "actor_id": "demo-subject",
+      "actor_role": "subject",
+      "subject_id": "synthetic-smoke-9a3800f85e454b58980e266a9aef24fe",
+      "purpose": "account-authentication",
+      "consent_id": "205d5b28-100a-4a25-bd2b-53e7b0dfece5",
+      "outcome": "allow",
+      "reason": "explicit-consent-recorded"
+    },
+    {
+      "sequence": 10,
+      "occurred_at": "2026-12-08T23:21:13.014346-06:00",
+      "action": "verify",
+      "actor_id": "demo-client",
+      "actor_role": "relying-client",
+      "subject_id": "synthetic-smoke-9a3800f85e454b58980e266a9aef24fe",
+      "purpose": "account-authentication",
+      "consent_id": "205d5b28-100a-4a25-bd2b-53e7b0dfece5",
+      "outcome": "allow",
+      "reason": "active-purpose-matched"
+    },
+    {
+      "sequence": 11,
+      "occurred_at": "2026-12-08T23:21:13.091421-06:00",
+      "action": "grant",
+      "actor_id": "demo-subject",
+      "actor_role": "subject",
+      "subject_id": "synthetic-smoke-9a3800f85e454b58980e266a9aef24fe",
+      "purpose": "account-authentication",
+      "consent_id": "205d5b28-100a-4a25-bd2b-53e7b0dfece5",
+      "outcome": "deny",
+      "reason": "already-active"
+    },
+    {
+      "sequence": 12,
+      "occurred_at": "2026-12-08T23:21:13.157760-06:00",
+      "action": "revoke",
+      "actor_id": "demo-admin",
+      "actor_role": "administrator",
+      "subject_id": null,
+      "purpose": null,
+      "consent_id": "205d5b28-100a-4a25-bd2b-53e7b0dfece5",
+      "outcome": "deny",
+      "reason": "http-role-required"
+    },
+    {
+      "sequence": 14,
+      "occurred_at": "2026-12-08T23:21:13.305892-06:00",
+      "action": "verify",
+      "actor_id": "demo-client",
+      "actor_role": "relying-client",
+      "subject_id": "synthetic-smoke-9a3800f85e454b58980e266a9aef24fe",
+      "purpose": "account-authentication",
+      "consent_id": "205d5b28-100a-4a25-bd2b-53e7b0dfece5",
+      "outcome": "allow",
+      "reason": "active-purpose-matched"
+    },
+    {
+      "sequence": 15,
+      "occurred_at": "2026-12-08T23:21:15.373333-06:00",
+      "action": "verify",
+      "actor_id": "demo-client",
+      "actor_role": "relying-client",
+      "subject_id": "synthetic-smoke-9a3800f85e454b58980e266a9aef24fe",
+      "purpose": "account-authentication",
+      "consent_id": "205d5b28-100a-4a25-bd2b-53e7b0dfece5",
+      "outcome": "allow",
+      "reason": "active-purpose-matched"
+    },
+    {
+      "sequence": 16,
+      "occurred_at": "2026-12-08T23:21:15.503875-06:00",
+      "action": "revoke",
+      "actor_id": "demo-subject",
+      "actor_role": "subject",
+      "subject_id": "synthetic-smoke-9a3800f85e454b58980e266a9aef24fe",
+      "purpose": "account-authentication",
+      "consent_id": "205d5b28-100a-4a25-bd2b-53e7b0dfece5",
+      "outcome": "allow",
+      "reason": "consent-revoked"
+    },
+    {
+      "sequence": 17,
+      "occurred_at": "2026-12-08T23:21:15.626719-06:00",
+      "action": "verify",
+      "actor_id": "demo-client",
+      "actor_role": "relying-client",
+      "subject_id": "synthetic-smoke-9a3800f85e454b58980e266a9aef24fe",
+      "purpose": "account-authentication",
+      "consent_id": "205d5b28-100a-4a25-bd2b-53e7b0dfece5",
+      "outcome": "deny",
+      "reason": "revoked"
+    },
+    {
+      "sequence": 18,
+      "occurred_at": "2026-12-08T23:21:17.286520-06:00",
+      "action": "verify",
+      "actor_id": "demo-client",
+      "actor_role": "relying-client",
+      "subject_id": "synthetic-smoke-9a3800f85e454b58980e266a9aef24fe",
+      "purpose": "account-authentication",
+      "consent_id": "205d5b28-100a-4a25-bd2b-53e7b0dfece5",
+      "outcome": "deny",
+      "reason": "revoked"
+    }
+  ]
+}
