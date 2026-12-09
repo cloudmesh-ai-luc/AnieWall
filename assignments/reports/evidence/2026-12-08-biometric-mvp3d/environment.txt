@@ -1,0 +1,19 @@
+2026-12-08 22:57:27 CST
+feature/biometric-consent-mvp3-persistence
+85c150b0a85338b183b6c98c9f672cc9f4429843
+ M src/biometric_consent/consent.py
+ M tests/test_persistence_behavior.py
+?? assignments/reports/evidence/2026-12-08-biometric-mvp3d/
+?? project/evidence/
+?? scripts/verify-mvp3d.sh
+?? src/biometric_consent/postgres_store.py
+Python 3.15.2
+pytest 9.2.0
+Psycopg: 3.3.10
+No broken requirements found.
+3dc4f76c30e60319821d239346d037c92ed4c39f2de4a1a31efc35f5e51703c0 *src/biometric_consent/consent.py
+a652e9cfcffed1750ef8644422e2e5395b2c7acc23a8837b8014f72606bd97ff *src/biometric_consent/storage.py
+6fc77a26bd64ff6fd88da1fb62c649ea0826234809e980f297b5127a449f8030 *src/biometric_consent/memory_store.py
+f8a429fd8814b9538debf325ddc7e045addc2fe5e0a9dede88ce00a52e2b5cab *src/biometric_consent/postgres_store.py
+91736bffe2698d2beb7e9d246bc4fbf461df4082d07c2e9ec48dfa0b9de97019 *tests/test_persistence_behavior.py
+b3a89b61c020903427a821120ff57817079c67b78611e90c2b3a7650e3da4b3c *scripts/verify-mvp3d.sh

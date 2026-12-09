@@ -281,7 +281,29 @@ class ConsentService:
                 created_at=self._now(),
             )
 
-            tx.create_consent(record)
+            try:
+                tx.create_consent(record)
+            except ConsentConflict as exc:
+                # The storage backend has recovered the failed
+                # insert, allowing the denial to be audited.
+                current = tx.get_latest_consent(
+                    actor.subject_id,
+                    purpose,
+                )
+
+                self._audit(
+                    tx, actor, "grant", "deny",
+                    "already-active",
+                    subject_id=actor.subject_id,
+                    purpose=purpose,
+                    consent_id=(
+                        current.consent_id
+                        if current is not None and current.active
+                        else None
+                    ),
+                )
+
+                raise _AuditedDenial(exc) from exc
 
             self._audit(
                 tx, actor, "grant", "allow",
