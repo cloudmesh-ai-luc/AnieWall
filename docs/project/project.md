@@ -51,45 +51,29 @@ The prototype operates exclusively on synthetic identifiers and simulated biomet
 15. [Repository Evidence](#15-repository-evidence)
 16. [Conclusion](#16-conclusion)
 
+### Appendices
+
+- [Appendix A. Verified Results and Evidence](#appendix-a-verified-results-and-evidence)
 ---
 
 ## 1. Executive Summary
 
-The Cloud-Native Biometric Consent and Audit Platform is a security-focused educational prototype that translates biometric consent into an enforceable technical authorization control.
+The Cloud-Native Biometric Consent and Audit Platform investigates how biometric consent can be transformed from a documented administrative requirement into an enforceable and auditable technical authorization control.
 
-Traditional consent mechanisms often document permission without ensuring that subsequent processing respects its purpose, validity, or withdrawal. This project addresses that gap through deterministic consent verification, authenticated application interfaces, transactional persistence, and restricted audit storage.
+The project addresses the challenge of ensuring that biometric-processing requests respect the purpose, validity, and withdrawal of an individual's consent while maintaining accountability throughout the consent lifecycle.
 
-The implemented system consists of a browser-based operational interface, a FastAPI application, a deterministic Python consent engine, and a PostgreSQL database deployed using Docker Compose on a Jetstream2 OpenStack virtual machine.
+The implemented platform integrates an authenticated FastAPI application, a deterministic Python consent engine,  a role-based browser interface, and transactional PostgreSQL storage. The application operates within a containerized environment deployed on a Jetstream2 OpenStack virtual machine provisioned using Cloudmesh.
 
-Cloudmesh was used for cloud infrastructure provisioning and inspection. Git, automated testing, containerization, deployment verification, and reproducible evidence collection support the DevOps methodology.
+The implementation applies Cloud Computing through remote infrastructure provisioning, DevOps through reproducible deployment and independent technical verification, and
+Artificial Intelligence through assisted software engineering. Security principles are incorporated through role-based access control, least-privilege database permissions, restricted network exposure, and protected audit records.
 
-Artificial intelligence was used as an engineering assistant during development, debugging, testing, and documentation. The authorization mechanism does not depend on LLM inference.
+The completed prototype demonstrates authenticated consent creation, purpose-specific authorization, revocation, administrator access restrictions, and persistent auditability within a functioning cloud environment.
 
-### Verified Results
+All demonstration data is synthetic, and the authorization mechanism remains independent of LLM inference.
 
-| Verification Category | Result |
-| --- | --- |
-| Complete automated regression and integration suite | 101 passed |
-| Live cloud PostgreSQL security checks | 16 passed |
-| Final live Jetstream2 application smoke checks | 21 passed |
-| Final cloud smoke-test execution time | 5.77 seconds |
-| Application restart persistence | Verified |
-| PostgreSQL restart persistence | Verified |
-| Administrator override rejection | Verified |
-| Restricted audit access | Verified |
-| Authenticated browser lifecycle | Demonstrated |
-| Initial credential rotation and invalidation | Verified |
+The project establishes a technical foundation for continued Biometric Contracts research into secure, enforceable, auditable, and distributed biometric consent governance.
 
-All demonstration identifiers are synthetic. No actual biometric samples or templates are stored.
-
-### Application of Course Concepts
-
-| Course Area | Project Implementation |
-| --- | --- |
-| Cloud Computing | Jetstream2, OpenStack, Cloudmesh, virtual machines, networking, and remote deployment |
-| DevOps | Git, GitHub, Docker, Docker Compose, automated testing, smoke testing, and reproducibility |
-| Artificial Intelligence | Cline, Gemma 4, and ChatGPT-assisted software engineering with independent validation |
-| Cloud Security | Authentication, authorization, restricted database privileges, network isolation, and administrative trust boundaries |
+Detailed verification results and supporting technical evidence are provided in [Appendix A](#appendix-a-verified-results-and-evidence).
 
 ---
 
