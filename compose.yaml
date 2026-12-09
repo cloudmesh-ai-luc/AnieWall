@@ -1,0 +1,76 @@
+name: bioconsent
+
+services:
+  db:
+    image: postgres:17-bookworm
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?required}"
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+
+      BIOCONSENT_DB_PASSWORD: "${BIOCONSENT_DB_PASSWORD:?required}"
+      BIOCONSENT_TEST_PASSWORD: "${BIOCONSENT_TEST_PASSWORD:?required}"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+      - ./migrations/mvp3:/opt/bioconsent/migrations:ro
+
+      - ./deploy/postgres/10-bioconsent-init.sh:/docker-entrypoint-initdb.d/10-bioconsent-init.sh:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'test -f "$$PGDATA/.bioconsent-initialized" && pg_isready -h 127.0.0.1 -U postgres -d postgres'
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: bioconsent-app:mvp4
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      BIOCONSENT_STORAGE: postgres
+      BIOCONSENT_DB_HOST: db
+      BIOCONSENT_DB_PORT: "5432"
+      BIOCONSENT_DB_NAME: bioconsent_dev
+      BIOCONSENT_DB_USER: bioconsent_app
+      BIOCONSENT_DB_PASSWORD: "${BIOCONSENT_DB_PASSWORD:?required}"
+
+      BIOCONSENT_SUBJECT_TOKEN: "${BIOCONSENT_SUBJECT_TOKEN:?required}"
+      BIOCONSENT_CLIENT_TOKEN: "${BIOCONSENT_CLIENT_TOKEN:?required}"
+      BIOCONSENT_AUDITOR_TOKEN: "${BIOCONSENT_AUDITOR_TOKEN:?required}"
+      BIOCONSENT_ADMIN_TOKEN: "${BIOCONSENT_ADMIN_TOKEN:?required}"
+
+      BIOCONSENT_SUBJECT_ID: "${BIOCONSENT_SUBJECT_ID:-synthetic-cloud-demo-001}"
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  postgres_data:
