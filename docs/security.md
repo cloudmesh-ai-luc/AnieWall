@@ -1,4 +1,4 @@
-# System Architecture
+# Security and Privacy Architecture
 
 ## Cloud-Native Biometric Consent and Audit Platform
 
@@ -10,474 +10,303 @@
 
 ---
 
-## 1. Architecture Overview
+## 1. Security Overview
 
-The Cloud-Native Biometric Consent and Audit Platform implements biometric consent as a deterministic, enforceable, and auditable authorization control.
+Security and privacy are fundamental architectural requirements of the Cloud-Native Biometric Consent and Audit Platform.
 
-The architecture separates user interaction, authentication, consent enforcement, persistent storage, and cloud infrastructure.
+Biometric characteristics are particularly sensitive because, unlike passwords, compromised physiological characteristics cannot readily be replaced.
 
-The implemented system operates on a Jetstream2 OpenStack virtual machine provisioned using Cloudmesh. Docker Compose coordinates the application and PostgreSQL database as separate containerized services.
+The platform investigates how biometric consent can be translated into enforceable technical controls while preserving accountability throughout the consent lifecycle.
 
-The platform uses synthetic identities and simulated biometric-processing requests. No actual biometric samples or templates are stored.
+The implemented prototype combines:
 
-### 1.1 Complete System Architecture
+- Authentication and trusted identity assignment.
+- Role-based access control.
+- Purpose-specific authorization.
+- Deterministic consent enforcement.
+- Transactional database operations.
+- Least-privilege database access.
+- Restricted audit modification.
+- Network exposure reduction.
+- Credential management.
+- Synthetic data minimization.
+- Independent security verification.
+
+The system operates on a Jetstream2 OpenStack virtual machine using separate application and PostgreSQL containers.
+
+No actual biometric images, fingerprints, facial templates, iris templates, or other biometric samples are stored.
+
+### 1.1 Security Objectives
+
+| Objective | Implementation |
+| --- | --- |
+| Confidentiality | Restricted application and database access |
+| Integrity | Transactional operations, database constraints, and restricted modification privileges |
+| Availability | Container health checks and persistent storage |
+| Accountability | Structured audit events and authenticated actor identities |
+| Purpose limitation | Exact-purpose authorization |
+| Revocation enforcement | Verification against current consent state |
+| Administrative separation | Distinction between application and infrastructure privileges |
+| Data minimization | Synthetic identifiers and limited consent metadata |
+| Reproducibility | Automated security tests and archived verification evidence |
+
+Availability controls in the current prototype do not constitute high availability, automatic failover, or disaster recovery.
+
+---
+
+## 2. Defense-in-Depth Architecture
+
+The platform applies multiple security controls across different architectural layers.
 
 ```mermaid
 flowchart TB
 
-    subgraph LOCAL["Local Client Environment"]
-        SUBJECT["Data Subject"]
-        CLIENT["Relying Client"]
-        AUDITOR["Auditor"]
-        BROWSER["Role-Based Browser Interface<br/>127.0.0.1:18000"]
+    USER["Authenticated Subject / Client / Auditor"]
 
-        SUBJECT --> BROWSER
-        CLIENT --> BROWSER
-        AUDITOR --> BROWSER
-    end
+    NETWORK["Network Boundary<br/>SSH Tunnel and Loopback Binding"]
 
-    TUNNEL["Encrypted SSH Tunnel"]
+    AUTH["Authentication Boundary<br/>Trusted Bearer Credentials"]
 
-    subgraph CLOUD["Jetstream2 — OpenStack Cloud"]
+    RBAC["Authorization Boundary<br/>Role and Ownership Checks"]
 
-        subgraph VM["Ubuntu 24.04 Virtual Machine"]
+    POLICY["Policy Boundary<br/>Deterministic Consent Engine"]
 
-            HOST["VM Loopback<br/>127.0.0.1:8000"]
+    TRANSACTION["Consistency Boundary<br/>Transactional Storage"]
 
-            subgraph APP["Application Container"]
+    PRIVILEGES["Database Boundary<br/>Restricted PostgreSQL Role"]
 
-                WEB["HTML / CSS / JavaScript"]
-                API["FastAPI Authentication Boundary"]
-                RBAC["Trusted Identity and Role Enforcement"]
-                ENGINE["Deterministic Consent Engine"]
-                STORAGE["Transactional Storage Interface"]
-                DRIVER["PostgreSQL Storage Adapter<br/>Psycopg"]
+    DATA[("Consent Records and Audit Events")]
 
-                WEB --> API
-                API --> RBAC
-                RBAC --> ENGINE
-                ENGINE --> STORAGE
-                STORAGE --> DRIVER
+    USER --> NETWORK
+    NETWORK --> AUTH
+    AUTH --> RBAC
+    RBAC --> POLICY
+    POLICY --> TRANSACTION
+    TRANSACTION --> PRIVILEGES
+    PRIVILEGES --> DATA
 
-            end
+    classDef security fill:#dceaf5,stroke:#35658c,color:#172d43
+    classDef storage fill:#e0eee7,stroke:#39765c,color:#173b2b
 
-            subgraph DB["PostgreSQL 17 Container"]
-
-                DATABASE["bioconsent_dev"]
-                CONSENT[("Consent Records")]
-                AUDIT[("Audit Events")]
-
-                DATABASE --> CONSENT
-                DATABASE --> AUDIT
-
-            end
-
-            VOLUME[("Persistent Docker Volume")]
-
-            HOST --> WEB
-            HOST --> API
-            DRIVER -->|"Restricted database role"| DATABASE
-            DB --> VOLUME
-
-        end
-    end
-
-    BROWSER --> TUNNEL
-    TUNNEL --> HOST
-
-    subgraph DEVOPS["Engineering Toolchain"]
-        GIT["Git and GitHub"]
-        TEST["pytest and Security Tests"]
-        CMX["Cloudmesh"]
-        AI["Cline / Gemma 4 / ChatGPT"]
-    end
-
-    CMX -.->|"Infrastructure provisioning"| VM
-    GIT -.->|"Versioned implementation"| APP
-    TEST -.->|"Independent verification"| APP
-    AI -.->|"Development assistance"| GIT
-
-    classDef actor fill:#e8eef5,stroke:#355779,color:#172d43
-    classDef application fill:#dceaf5,stroke:#35658c,color:#172d43
-    classDef database fill:#e0eee7,stroke:#39765c,color:#173b2b
-    classDef infrastructure fill:#eeeaf5,stroke:#75618f,color:#302344
-
-    class SUBJECT,CLIENT,AUDITOR,BROWSER actor
-    class WEB,API,RBAC,ENGINE,STORAGE,DRIVER application
-    class DATABASE,CONSENT,AUDIT,VOLUME database
-    class HOST,TUNNEL infrastructure
+    class NETWORK,AUTH,RBAC,POLICY,TRANSACTION,PRIVILEGES security
+    class DATA storage
 ```
 
-The diagram represents the implemented deployment rather than the original proposed multi-cloud architecture.
+Each layer addresses a different security concern.
 
-LLMs support the engineering process but are not connected to the runtime authorization path.
+The architecture does not rely exclusively on the browser interface or a single authorization mechanism.
+
+For example, hiding an operation in the browser does not prevent someone from attempting the corresponding API request. The application must independently enforce authorization at the server boundary.
 
 ---
 
-## 2. Architectural Layers
+## 3. Threat Model
 
-The architecture consists of four principal layers.
+The threat model considers unauthorized users, relying applications, application administrators, compromised credentials, and privileged infrastructure actors.
 
-| Layer | Technology | Responsibility |
+### 3.1 Threats and Mitigations
+
+| Threat | Implemented Mitigation | Residual Risk |
 | --- | --- | --- |
-| Presentation | HTML, CSS, JavaScript | User interaction and operational results |
-| Application | FastAPI, Python | Authentication, authorization, and consent enforcement |
-| Persistence | PostgreSQL 17, Psycopg | Durable consent records and audit events |
-| Infrastructure | Jetstream2, OpenStack, Cloudmesh, Docker | Remote cloud execution and service deployment |
+| Unauthorized consent creation | Trusted subject authentication | Compromised subject credentials |
+| Cross-subject consent modification | Subject ownership checks | Privileged infrastructure access |
+| Unauthorized processing purpose | Registered client-purpose restrictions | External clients may disregard decisions |
+| Processing after consent withdrawal | Current-state verification | No distributed revocation propagation |
+| Duplicate active consent | Partial unique database index | No distributed database coordination |
+| Unauthorized consent reactivation | Database revocation trigger | Superuser bypass |
+| Audit modification | Restricted database privileges | Privileged database administration |
+| Administrator consent override | Application role restrictions | Infrastructure administrators remain trusted |
+| Credential exposure | Externalized configuration and rotation procedures | No production secrets manager |
+| Public application exposure | SSH tunneling and loopback binding | Compromised host or SSH access |
+| LLM-generated authorization errors | LLM excluded from authorization decisions | AI-generated development errors |
+| Application restart | Persistent PostgreSQL storage | Temporary service interruption |
+| Complete infrastructure loss | Named persistent database volume | Disaster recovery not demonstrated |
 
-### 2.1 Presentation Layer
+### 3.2 Trust Assumptions
 
-The presentation layer provides an operational browser interface with separate workspaces for:
+The prototype assumes that:
 
-- Session authentication.
-- Consent granting.
-- Consent verification.
-- Consent revocation.
-- Audit retrieval.
+- The cloud virtual machine is under authorized project administration.
+- The PostgreSQL superuser and database owner are trusted for infrastructure maintenance.
+- Demonstration credentials are controlled by authorized operators.
+- The application source and deployment configuration correspond to the verified implementation.
+- Relying applications respect the authorization decision returned by the consent service.
+- All demonstration data is synthetic.
 
-Available interface operations depend on the authenticated role.
-
-The browser submits requests to the FastAPI application and displays structured responses containing authorization decisions, consent identifiers, timestamps, reasons, and audit events.
-
-The browser does not independently enforce consent policy.
-
-### 2.2 Application Layer
-
-The application layer consists of two principal components:
-
-1. The authenticated FastAPI interface.
-2. The deterministic consent-management engine.
-
-FastAPI validates credentials, identifies the actor, checks the required role, and validates incoming request data.
-
-The consent engine evaluates ownership, registered processing purposes, current consent state, and revocation.
-
-### 2.3 Persistence Layer
-
-The persistence layer uses PostgreSQL to maintain consent records and audit events across application restarts.
-
-The application connects through a restricted database account rather than a PostgreSQL superuser.
-
-Consent state and corresponding audit events are handled transactionally.
-
-### 2.4 Infrastructure Layer
-
-The infrastructure layer consists of:
-
-- Jetstream2 cloud infrastructure.
-- OpenStack virtual machine services.
-- Cloudmesh infrastructure provisioning.
-- Ubuntu guest operating system.
-- Docker container runtime.
-- Docker Compose service configuration.
-- SSH tunneling for controlled application access.
+The platform does not claim protection against every possible action by a fully privileged or compromised infrastructure administrator.
 
 ---
 
-## 3. Cloud Deployment Architecture
+## 4. Authentication and Identity Management
 
-### 3.1 Deployment Environment
+### 4.1 Trusted Principal Model
 
-| Component | Configuration |
-| --- | --- |
-| Cloud provider | Jetstream2 |
-| Infrastructure platform | OpenStack |
-| Infrastructure-management framework | Cloudmesh |
-| Virtual machine flavor | m3.small |
-| Guest operating system | Ubuntu 24.04 |
-| Virtual CPUs | 2 |
-| Allocated memory | 6 GiB |
-| Application runtime | Python 3.15.2 |
-| Application framework | FastAPI |
-| ASGI server | Uvicorn |
-| Database | PostgreSQL 17 |
-| PostgreSQL driver | Psycopg 3.3.10 |
-| Application container image | bioconsent-app:mvp4 |
-| Database container image | postgres:17-bookworm |
-| Container orchestration | Docker Compose |
-| Browser access | SSH local port forwarding |
+The application represents authenticated identities using a trusted principal model.
 
-### 3.2 Physical Deployment and Networking
+A principal contains:
 
-```mermaid
-flowchart TB
+- Actor identifier.
+- Application role.
+- Subject identifier, where applicable.
 
-    subgraph WINDOWS["Windows Development Workstation"]
-        BROWSER["Browser<br/>127.0.0.1:18000"]
-        TERMINAL["Git Bash / SSH Client"]
-        VSCODE["VS Code and Cline"]
-    end
+The server maps demonstration bearer credentials to predefined trusted principals.
 
-    SSH["SSH Connection"]
+The client cannot create an administrative or auditor identity by supplying a different role in an HTTP request.
 
-    subgraph JETSTREAM["Jetstream2 OpenStack"]
-
-        subgraph VM["Ubuntu Virtual Machine"]
-            SSHD["SSH Service"]
-            LOOPBACK["Host Loopback<br/>127.0.0.1:8000"]
-
-            subgraph NETWORK["Docker Compose Network"]
-                APP["Application Container<br/>Uvicorn Port 8000"]
-                DB[("PostgreSQL Container<br/>Internal Port 5432")]
-            end
-
-            VOLUME[("bioconsent_postgres_data")]
-
-            SSHD --> LOOPBACK
-            LOOPBACK --> APP
-            APP -->|"Internal database connection"| DB
-            DB --> VOLUME
-        end
-
-    end
-
-    BROWSER --> SSH
-    TERMINAL --> SSH
-    SSH --> SSHD
-
-    CLOUDMESH["Cloudmesh Jetstream Provider"]
-    CLOUDMESH -.->|"Provision and inspect VM"| VM
-
-    classDef local fill:#e8eef5,stroke:#355779,color:#172d43
-    classDef app fill:#dceaf5,stroke:#35658c,color:#172d43
-    classDef storage fill:#e0eee7,stroke:#39765c,color:#173b2b
-
-    class BROWSER,TERMINAL,VSCODE local
-    class APP,LOOPBACK app
-    class DB,VOLUME storage
-```
-
-### 3.3 Network Exposure
-
-The application is not directly exposed through a public application port.
-
-Docker Compose publishes the application using:
-
-```yaml
-ports:
-  - "127.0.0.1:8000:8000"
-```
-
-Uvicorn listens on port 8000 inside the application container. The corresponding host port is restricted to the VM loopback interface.
-
-The PostgreSQL service communicates through the internal Docker network and has no externally published host port.
-
-The browser accesses the application through SSH local port forwarding.
-
-This configuration reduces the network exposure of the educational prototype. It does not constitute a production public HTTPS deployment.
-
-### 3.4 Cloudmesh Infrastructure Management
-
-Cloudmesh provides the abstraction between the development environment and the OpenStack cloud infrastructure.
-
-The Jetstream provider was used to provision the virtual machine and assign network access.
-
-The infrastructure was independently inspected, and direct SSH connectivity was verified.
-
-The automated Cloudmesh SSH verification stalled during provisioning. The VM was nevertheless confirmed operational through independent infrastructure and connectivity checks.
-
-The cause of that stall was not conclusively established.
-
-### 3.5 Cloud Deployment Scope
-
-The original project proposal considered Chameleon, Azure, and multi-cloud application distribution.
-
-The final implementation prioritized a verified non-local cloud deployment on Jetstream2.
-
-The architecture does not currently distribute application components across multiple cloud providers.
-
----
-
-## 4. Software Component Architecture
-
-The source code separates the application interface, policy logic, storage contract, and concrete storage implementations.
-
-```mermaid
-flowchart TB
-
-    WEB["web/<br/>Browser Interface"]
-
-    API["api.py<br/>FastAPI Endpoints"]
-
-    CONFIG["config.py<br/>Storage Configuration"]
-
-    ENGINE["consent.py<br/>ConsentService"]
-
-    CONTRACT["storage.py<br/>Storage and Transaction Contracts"]
-
-    MEMORY["memory_store.py<br/>In-Memory Implementation"]
-
-    POSTGRES["postgres_store.py<br/>PostgreSQL Implementation"]
-
-    DB[("PostgreSQL Database")]
-
-    WEB --> API
-    API --> ENGINE
-    CONFIG --> MEMORY
-    CONFIG --> POSTGRES
-    ENGINE --> CONTRACT
-    CONTRACT --> MEMORY
-    CONTRACT --> POSTGRES
-    POSTGRES --> DB
-
-    classDef application fill:#dceaf5,stroke:#35658c,color:#172d43
-    classDef storage fill:#e0eee7,stroke:#39765c,color:#173b2b
-
-    class WEB,API,ENGINE,CONFIG application
-    class CONTRACT,MEMORY,POSTGRES,DB storage
-```
-
-### 4.1 Source Code Responsibilities
-
-| Component | Responsibility |
-| --- | --- |
-| `api.py` | Authenticated HTTP interface and role restrictions |
-| `consent.py` | Deterministic consent lifecycle and authorization rules |
-| `storage.py` | Storage abstraction and transactional operation contracts |
-| `memory_store.py` | In-memory storage for development and testing |
-| `postgres_store.py` | PostgreSQL transactions and persistent storage |
-| `config.py` | Selection and configuration of the storage backend |
-| `demo.py` | Executable synthetic-data demonstration |
-| `web/index.html` | Browser workspace structure |
-| `web/styles.css` | Interface presentation |
-| `web/workspace.js` | Session handling, API requests, and result presentation |
-
-### 4.2 Storage Abstraction
-
-The consent engine does not depend directly on a particular database implementation.
-
-The storage contract allows the same business logic to operate using:
-
-- In-memory storage for lightweight development and testing.
-- PostgreSQL storage for persistent application operation.
-
-This separation supports independent testing and reduces coupling between authorization logic and database-specific operations.
-
-### 4.3 Relevant Source Code
-
-- [Consent engine](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/consent.py)
-- [FastAPI application](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/api.py)
-- [Storage contract](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/storage.py)
-- [PostgreSQL storage implementation](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/postgres_store.py)
-- [Browser interface](https://github.com/cloudmesh-ai-luc/AnieWall/tree/65b2f20/src/biometric_consent/web)
-
----
-
-## 5. Authentication and Authorization Architecture
-
-### 5.1 Trusted Identity Boundary
-
-The application uses demonstration bearer credentials to identify trusted principals.
-
-An authenticated identity contains an actor identifier, a role, and a subject identifier where applicable.
-
-Role assignment is controlled by the server. A client cannot obtain additional privileges by declaring a different role in its request.
+### 4.2 Authentication Workflow
 
 ```mermaid
 flowchart TD
 
-    REQUEST["Incoming API Request"]
+    REQUEST["Incoming HTTP Request"]
 
-    AUTH{"Valid Bearer Credential?"}
+    TOKEN{"Valid Bearer Credential?"}
 
-    UNAUTH["HTTP 401<br/>Unauthorized"]
+    DENY["HTTP 401 Unauthorized"]
 
-    PRINCIPAL["Resolve Trusted Principal"]
+    IDENTITY["Resolve Server-Side Principal"]
 
-    ROLE{"Required Role?"}
+    ROLE["Determine Trusted Application Role"]
 
-    FORBIDDEN["Record Role Denial<br/>HTTP 403 Forbidden"]
+    SESSION["Return Identity or Evaluate Requested Operation"]
 
-    POLICY["Execute Consent Operation"]
-
-    RESPONSE["Return Structured Response"]
-
-    REQUEST --> AUTH
-    AUTH -->|"No"| UNAUTH
-    AUTH -->|"Yes"| PRINCIPAL
-    PRINCIPAL --> ROLE
-    ROLE -->|"No"| FORBIDDEN
-    ROLE -->|"Yes"| POLICY
-    POLICY --> RESPONSE
+    REQUEST --> TOKEN
+    TOKEN -->|"No"| DENY
+    TOKEN -->|"Yes"| IDENTITY
+    IDENTITY --> ROLE
+    ROLE --> SESSION
 
     classDef denied fill:#f8e3e3,stroke:#ae4747,color:#641f1f
-    classDef allowed fill:#e0eee7,stroke:#39765c,color:#173b2b
+    classDef trusted fill:#e0eee7,stroke:#39765c,color:#173b2b
 
-    class UNAUTH,FORBIDDEN denied
-    class POLICY,RESPONSE allowed
+    class DENY denied
+    class IDENTITY,ROLE,SESSION trusted
 ```
 
-### 5.2 Role-Based Access Control
+The API compares supplied credentials against the configured trusted registry using `secrets.compare_digest()`.
+
+This avoids ordinary string comparison when checking bearer credentials.
+
+The token registry is established during application startup.
+
+Changing the configured demonstration credentials therefore requires recreating or restarting the application with the updated configuration.
+
+### 4.3 Authentication Status Codes
+
+| Status | Meaning |
+| --- | --- |
+| HTTP 200 | Successful authenticated operation |
+| HTTP 201 | Consent successfully created |
+| HTTP 401 | Missing or invalid authentication credential |
+| HTTP 403 | Authenticated identity lacks required authorization |
+| HTTP 404 | Requested consent record not found |
+| HTTP 409 | Conflicting active consent |
+| HTTP 422 | Invalid request or unsupported input |
+
+An authentication failure is distinct from an authorization failure.
+
+A valid credential establishes identity but does not automatically grant permission to perform every application operation.
+
+### 4.4 Browser Session Management
+
+The operational browser interface maintains authenticated demonstration sessions in JavaScript memory.
+
+Users may switch between authenticated subject, relying-client, and auditor sessions.
+
+The interface does not intentionally persist bearer credentials in browser local storage.
+
+Refreshing the application clears its in-memory session state.
+
+The browser's role-based navigation improves usability, while the API independently enforces the actual authorization restrictions.
+
+### 4.5 Authentication Limitations
+
+The current authentication mechanism is suitable for a restricted educational demonstration.
+
+It does not implement:
+
+- A production identity provider.
+- OAuth 2.0 or OpenID Connect integration.
+- Multi-factor authentication.
+- Automatic token expiration.
+- Enterprise identity federation.
+- Production account recovery.
+- Comprehensive session revocation management.
+
+These mechanisms remain relevant requirements for a production deployment.
+
+---
+
+## 5. Role-Based Access Control
+
+The application distinguishes four principal roles.
+
+### 5.1 Role Responsibilities
+
+| Role | Responsibility |
+| --- | --- |
+| Subject | Manage their own consent |
+| Relying client | Verify authorization for registered processing purposes |
+| Auditor | Retrieve authorized audit history |
+| Application administrator | Represent an administrative identity without consent-override privileges |
+
+### 5.2 Authorization Matrix
 
 | Operation | Subject | Relying Client | Auditor | Application Administrator |
 | --- | --- | --- | --- | --- |
 | Authenticate | Allowed | Allowed | Allowed | Allowed |
 | Grant own consent | Allowed | Denied | Denied | Denied |
-| Retrieve own consent | Allowed | Denied | Denied | Denied |
+| Read own consent | Allowed | Denied | Denied | Denied |
 | Revoke own consent | Allowed | Denied | Denied | Denied |
 | Verify processing authorization | Denied | Allowed | Denied | Denied |
 | Retrieve audit records | Denied | Denied | Allowed | Denied |
-| Override subject consent | Denied | Denied | Denied | Denied |
+| Modify audit records through API | Denied | Denied | Denied | Denied |
+| Override another subject's consent | Denied | Denied | Denied | Denied |
 
-The subject's permitted operations remain subject to ownership and purpose validation.
+Subject operations remain subject to ownership and input validation.
 
-The relying client's verification privileges remain subject to its registered processing purposes.
+Relying-client verification remains subject to registered processing purposes and current consent state.
 
-### 5.3 HTTP Interface
+### 5.3 Server-Side Enforcement
 
-| HTTP Method | Endpoint | Required Identity |
-| --- | --- | --- |
-| GET | `/health` | No authentication required |
-| GET | `/system/info` | No authentication required |
-| GET | `/session` | Authenticated principal |
-| POST | `/consents` | Subject |
-| GET | `/consents/{id}` | Owning subject |
-| POST | `/consents/{id}/revoke` | Owning subject |
-| POST | `/verifications` | Relying client |
-| GET | `/audit/events` | Auditor |
+Authorization is enforced through the FastAPI interface and the deterministic consent engine.
 
-Application liveness and deployment information are distinct from authorization-sensitive operations.
+The application evaluates:
+
+1. Whether the supplied credential is valid.
+2. Whether the authenticated actor has the required role.
+3. Whether the actor is permitted to access the specified consent.
+4. Whether the processing purpose is supported.
+5. Whether the requested operation satisfies current consent policy.
+
+Authenticated requests rejected by API role restrictions generate denial audit events.
+
+Unauthenticated requests are rejected before a trusted principal is established and are not represented as authenticated consent-lifecycle audit events.
+
+### 5.4 Relevant Source Code
+
+- [FastAPI authentication and authorization](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/api.py)
+- [Deterministic consent engine](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/consent.py)
+- [Browser workspace](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/web/workspace.js)
 
 ---
 
-## 6. Deterministic Consent Lifecycle
+## 6. Deterministic Consent Enforcement
 
-The consent lifecycle is the central functional component of the platform.
+The authorization mechanism evaluates explicit policy rules rather than probabilistic LLM-generated judgments.
 
-```mermaid
-stateDiagram-v2
+The consent engine follows a default-deny approach.
 
-    [*] --> NoConsent
+A request is permitted only when the registered relying client, requested purpose, subject identifier, and current consent state satisfy the applicable rules.
 
-    NoConsent --> Active: Subject grants consent
-    Active --> Active: Authorized verification
-    Active --> Revoked: Subject revokes consent
-    Revoked --> Revoked: Verification denied
-    Revoked --> Active: New consent record granted
-```
-
-A new grant after revocation creates a new consent record. It does not reactivate the previously revoked record.
-
-### 6.1 Consent Granting
-
-An authenticated subject grants consent for a supported processing purpose.
-
-The engine validates the request and prevents duplicate active consent for the same subject and purpose.
-
-A successful grant creates a persistent consent record and a corresponding audit event.
-
-### 6.2 Consent Verification
-
-The relying client requests authorization for a synthetic subject and a specific processing purpose.
-
-The consent engine evaluates the registered client permissions and current consent state.
+### 6.1 Authorization Decision Flow
 
 ```mermaid
 flowchart TD
 
-    START["Verification Request"]
+    REQUEST["Authenticated Verification Request"]
 
-    CLIENT{"Registered Relying Client?"}
+    CLIENT{"Registered Client?"}
 
     PURPOSE{"Client Permitted for Purpose?"}
 
@@ -487,230 +316,255 @@ flowchart TD
 
     ACTIVE{"Consent Active?"}
 
-    D1["DENY<br/>unregistered-client"]
-    D2["DENY<br/>client-purpose-not-permitted"]
-    D3["DENY<br/>invalid-subject-or-purpose"]
-    D4["DENY<br/>no-consent"]
-    D5["DENY<br/>revoked"]
+    DENY["DENY"]
 
-    ALLOW["ALLOW<br/>active-purpose-matched"]
+    ALLOW["ALLOW"]
 
-    AUDIT["Append Decision Audit Event"]
+    AUDIT["Record Outcome and Reason"]
 
-    RETURN["Commit Transaction<br/>Return Decision"]
+    RETURN["Commit Transaction and Return Decision"]
 
-    START --> CLIENT
+    REQUEST --> CLIENT
 
-    CLIENT -->|"No"| D1
+    CLIENT -->|"No"| DENY
     CLIENT -->|"Yes"| PURPOSE
 
-    PURPOSE -->|"No"| D2
+    PURPOSE -->|"No"| DENY
     PURPOSE -->|"Yes"| VALID
 
-    VALID -->|"No"| D3
+    VALID -->|"No"| DENY
     VALID -->|"Yes"| RECORD
 
-    RECORD -->|"No"| D4
+    RECORD -->|"No"| DENY
     RECORD -->|"Yes"| ACTIVE
 
-    ACTIVE -->|"No"| D5
+    ACTIVE -->|"No"| DENY
     ACTIVE -->|"Yes"| ALLOW
 
-    D1 --> AUDIT
-    D2 --> AUDIT
-    D3 --> AUDIT
-    D4 --> AUDIT
-    D5 --> AUDIT
     ALLOW --> AUDIT
-
+    DENY --> AUDIT
     AUDIT --> RETURN
 
     classDef denied fill:#f8e3e3,stroke:#ae4747,color:#641f1f
     classDef allowed fill:#e0eee7,stroke:#39765c,color:#173b2b
 
-    class D1,D2,D3,D4,D5 denied
+    class DENY denied
     class ALLOW allowed
 ```
 
-This diagram follows the deterministic verification rules implemented in `ConsentService.verify()`.
+### 6.2 Authorization Reasons
 
-The engine denies requests by default unless the required authorization conditions are satisfied.
+| Decision Reason | Outcome | Explanation |
+| --- | --- | --- |
+| `unregistered-client` | DENY | Actor is not a registered relying client |
+| `client-purpose-not-permitted` | DENY | Client lacks permission for the requested purpose |
+| `invalid-subject-or-purpose` | DENY | Subject or supported purpose validation fails |
+| `no-consent` | DENY | No matching consent record exists |
+| `revoked` | DENY | Matching consent has been withdrawn |
+| `active-purpose-matched` | ALLOW | Current consent is active and applicable |
 
-### 6.3 Consent Revocation
+### 6.3 Purpose Limitation
 
-An authenticated subject may revoke an existing consent record that belongs to that subject.
+Consent for one processing purpose does not automatically authorize unrelated processing.
 
-Revocation records a timestamp and prevents subsequent authorization under the withdrawn grant.
+For example:
 
-The original consent record and permitted audit metadata remain available for accountability.
+| Processing Request | Decision |
+| --- | --- |
+| Account authentication with active consent | ALLOW |
+| Advertising requested by the demonstration client | DENY |
+| Account authentication following revocation | DENY |
 
-The application does not delete real biometric information because the prototype does not store biometric samples.
+The advertising denial demonstrates the relying-client purpose restriction independently of the existence of an active account-authentication consent.
 
-### 6.4 Demonstrated Lifecycle
+### 6.4 Revocation Enforcement
 
-```mermaid
-sequenceDiagram
+A subject may revoke an existing consent record.
 
-    participant S as Subject
-    participant C as Relying Client
-    participant A as FastAPI and Consent Engine
-    participant DB as PostgreSQL
-    participant U as Auditor
+The consent engine evaluates the current consent state during subsequent verification.
 
-    S->>A: Grant account authentication
-    A->>DB: Insert consent and audit event
-    DB-->>A: Transaction committed
-    A-->>S: HTTP 201 - Consent active
+Previously revoked consent cannot be reactivated by modifying its original revocation timestamp.
 
-    C->>A: Verify account authentication
-    A->>DB: Read current consent and record decision
-    A-->>C: ALLOW
+If a subject grants consent again, a new consent record is created.
 
-    C->>A: Verify advertising
-    A->>DB: Record denied decision
-    A-->>C: DENY - purpose not permitted
+### 6.5 Enforcement Boundary
 
-    S->>A: Revoke consent
-    A->>DB: Update revocation and append audit
-    DB-->>A: Transaction committed
-    A-->>S: HTTP 200 - Consent revoked
+The prototype evaluates and returns authorization decisions for simulated biometric-processing requests.
 
-    C->>A: Verify account authentication
-    A->>DB: Read revoked consent and record decision
-    A-->>C: DENY - revoked
+It does not perform actual biometric recognition or directly control an external biometric-processing engine.
 
-    U->>A: Retrieve audit history
-    A->>DB: Retrieve authorized audit snapshot
-    A-->>U: HTTP 200 - Audit records
-```
-
-The lifecycle was demonstrated through the authenticated browser interface and verified by automated tests against the deployed PostgreSQL-backed application.
+A production relying application must integrate the authorization check into its processing workflow and respect the returned decision.
 
 ---
 
-## 7. PostgreSQL Data Architecture
+## 7. Database Security and Least Privilege
 
-### 7.1 Database Structure
+The PostgreSQL architecture separates schema ownership, application access, and test access.
 
-The PostgreSQL implementation uses a dedicated schema named `consent_mgmt`.
+### 7.1 Database Roles
 
-The schema contains two principal tables:
+| Database Role | Responsibility |
+| --- | --- |
+| `postgres` | Privileged database initialization and maintenance |
+| `bioconsent_owner` | Non-login schema and database ownership |
+| `bioconsent_app` | Restricted application access |
+| `bioconsent_test_app` | Restricted test database access |
 
-- `consents`
-- `audit_events`
+The normal application does not connect using the PostgreSQL superuser account.
+
+The storage adapter validates the expected database and role before proceeding with transactional operations.
+
+### 7.2 Database Separation
 
 ```mermaid
-erDiagram
+flowchart TB
 
-    CONSENTS {
-        uuid consent_id PK
-        bigint grant_order UK
-        text subject_id
-        text purpose
-        timestamptz created_at
-        timestamptz revoked_at
-    }
+    OWNER["bioconsent_owner<br/>Non-login Owner Role"]
 
-    AUDIT_EVENTS {
-        bigint sequence PK
-        timestamptz occurred_at
-        text action
-        text actor_id
-        text actor_role
-        text subject_id
-        text purpose
-        text consent_id
-        text outcome
-        text reason
-    }
+    subgraph DEVELOPMENT["Application Database"]
+        DEVDB[("bioconsent_dev")]
+        DEVROLE["bioconsent_app"]
+        DEVROLE -->|"Restricted access"| DEVDB
+    end
+
+    subgraph TESTING["Verification Database"]
+        TESTDB[("bioconsent_test")]
+        TESTROLE["bioconsent_test_app"]
+        TESTROLE -->|"Restricted access"| TESTDB
+    end
+
+    OWNER -.->|"Ownership"| DEVDB
+    OWNER -.->|"Ownership"| TESTDB
+
+    APP["Running Application"]
+    TEST["Database Security Verification"]
+
+    APP --> DEVROLE
+    TEST --> TESTROLE
+
+    classDef storage fill:#e0eee7,stroke:#39765c,color:#173b2b
+    class DEVDB,TESTDB storage
 ```
 
-The audit event contains a logical consent reference when applicable.
+Separate application and test databases prevent verification procedures from unnecessarily modifying the application's existing consent history.
 
-The schema does not impose a foreign-key relationship between these two fields. Audit records can also represent denied requests for which no valid consent record exists.
+### 7.3 Database Permission Matrix
 
-### 7.2 Consent Records
+| Operation | Consent Records | Audit Events |
+| --- | --- | --- |
+| SELECT | Allowed | Allowed |
+| INSERT | Restricted columns | Restricted columns |
+| UPDATE | Revocation timestamp only | Denied |
+| DELETE | Denied | Denied |
+| TRUNCATE | Denied | Denied |
+| Modify existing subject identity | Denied | Denied |
+| Modify existing revocation timestamp | Blocked by trigger | Not applicable |
 
-| Field | Responsibility |
-| --- | --- |
-| `consent_id` | Unique consent identifier |
-| `grant_order` | Database-generated ordering of consent grants |
-| `subject_id` | Synthetic subject identifier |
-| `purpose` | Authorized processing purpose |
-| `created_at` | Consent creation timestamp |
-| `revoked_at` | Withdrawal timestamp, when applicable |
+The application role is not permitted to assume the database owner role or create unauthorized schemas.
 
-### 7.3 Audit Events
+### 7.4 Restricted Consent Modification
 
-Audit events record relevant lifecycle operations, actor identities, roles, purposes, outcomes, reasons, and timestamps.
+The application database role receives column-specific privileges.
 
-This supports reconstruction of authorization decisions and consent history.
+```sql
+GRANT UPDATE (revoked_at)
+ON consent_mgmt.consents
+TO bioconsent_app;
+```
 
-The auditor can inspect the recorded events but cannot modify them through the application.
+The role cannot directly update the subject identifier, processing purpose, consent identifier, or original creation timestamp.
 
-### 7.4 Transactional Consistency
+Database permissions are therefore more restrictive than general table-level update privileges.
 
-Consent state changes and corresponding audit events are handled within the same database transaction.
+### 7.5 Restricted Audit Modification
+
+The application database role can read audit events and insert permitted audit fields.
+
+It cannot modify or remove existing audit records.
+
+```sql
+REVOKE UPDATE, DELETE, TRUNCATE
+ON consent_mgmt.audit_events
+FROM bioconsent_app;
+```
+
+These restrictions protect existing audit records against unauthorized modification by the application database role.
+
+They do not establish cryptographic immutability or protection against every database superuser action.
+
+### 7.6 Database Authentication
+
+The containerized PostgreSQL deployment configures password-based host authentication using SCRAM-SHA-256 during initialization.
+
+Database credentials are supplied through externalized environment configuration.
+
+The PostgreSQL connection remains restricted to the application database role during normal service operation.
+
+SCRAM authentication protects the password-authentication exchange but does not, by itself, establish encryption of all database traffic.
+
+### 7.7 Database Security Implementation
+
+- [Database role definitions](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/migrations/mvp3/roles.sql)
+- [Database schema and constraints](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/migrations/mvp3/schema.sql)
+- [Database grants and restrictions](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/migrations/mvp3/grants.sql)
+- [PostgreSQL storage adapter](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/postgres_store.py)
+
+---
+
+## 8. Transactional Integrity and Concurrency
+
+Database transactions protect consistency between consent state and associated audit records.
+
+A successful state-changing operation should not leave the consent record updated while its required audit event is missing.
+
+### 8.1 Transactional Workflow
 
 ```mermaid
 flowchart TD
 
-    START["Begin PostgreSQL Transaction"]
-
-    IDENTITY["Validate Database and Restricted Role"]
+    START["Begin Transaction"]
 
     LOCK["Acquire Advisory Transaction Lock"]
 
-    STATE["Read or Modify Consent State"]
+    OPERATION["Evaluate Consent Operation"]
 
-    AUDIT["Append Audit Event"]
+    AUDIT["Append Required Audit Event"]
 
-    RESULT{"Operation Successful?"}
+    RESULT{"Transaction Valid?"}
 
-    COMMIT["Commit Transaction"]
+    COMMIT["Commit Changes"]
 
-    ROLLBACK["Roll Back Transaction"]
+    ROLLBACK["Roll Back Changes"]
 
-    SUCCESS["Return Committed Result"]
+    RESPONSE["Return Committed Result"]
 
-    FAILURE["Report Operation Failure"]
+    FAILURE["Report Failure"]
 
-    START --> IDENTITY
-    IDENTITY --> LOCK
-    LOCK --> STATE
-    STATE --> AUDIT
+    START --> LOCK
+    LOCK --> OPERATION
+    OPERATION --> AUDIT
     AUDIT --> RESULT
 
     RESULT -->|"Yes"| COMMIT
     RESULT -->|"No"| ROLLBACK
 
-    COMMIT --> SUCCESS
+    COMMIT --> RESPONSE
     ROLLBACK --> FAILURE
 
-    classDef successful fill:#e0eee7,stroke:#39765c,color:#173b2b
+    classDef success fill:#e0eee7,stroke:#39765c,color:#173b2b
     classDef failed fill:#f8e3e3,stroke:#ae4747,color:#641f1f
 
-    class COMMIT,SUCCESS successful
+    class COMMIT,RESPONSE success
     class ROLLBACK,FAILURE failed
 ```
 
-This diagram describes a successful state-changing operation and unexpected transaction failures.
+Unexpected failures cause uncommitted changes to be rolled back.
 
-Expected policy denials are handled separately so that their audit events can be committed without authorizing the denied operation.
+Expected authorization denials are handled differently: the application can commit the corresponding denial audit event without authorizing the requested operation.
 
-The PostgreSQL implementation uses:
+### 8.2 Duplicate Consent Protection
 
-- Explicit transactions.
-- READ COMMITTED isolation.
-- Advisory transaction locks.
-- Parameterized SQL values.
-- Database constraints.
-- Savepoints for recoverable insertion conflicts.
-- Transaction rollback on unsuccessful operations.
-
-### 7.5 Concurrency and Data Integrity
-
-A partial unique index prevents multiple active consent records for the same subject and processing purpose.
+The database uses a partial unique index:
 
 ```sql
 CREATE UNIQUE INDEX one_active_consent
@@ -718,527 +572,811 @@ ON consent_mgmt.consents (subject_id, purpose)
 WHERE revoked_at IS NULL;
 ```
 
-A database trigger prevents an existing revocation timestamp from being modified.
+This prevents multiple active consent records for the same subject and purpose.
 
-The PostgreSQL storage adapter also acquires an advisory transaction lock to serialize cooperating consent transactions.
+The database constraint provides an independent safeguard alongside application-level conflict detection.
 
-This design prioritizes consistency and straightforward verification over maximum transaction throughput.
+### 8.3 Revocation Integrity
 
-It has not been benchmarked as a production-scale distributed database system.
+A database trigger prevents modification of an existing revocation timestamp.
 
-### 7.6 Database Persistence
-
-The PostgreSQL container stores its data in a named Docker volume.
-
-```yaml
-volumes:
-  - postgres_data:/var/lib/postgresql/data
+```sql
+IF OLD.revoked_at IS NOT NULL
+   AND NEW.revoked_at IS DISTINCT FROM OLD.revoked_at
+THEN
+    RAISE EXCEPTION
+        'An existing revocation timestamp cannot be changed'
+        USING ERRCODE = '23514';
+END IF;
 ```
 
-The application container can be replaced without deleting the database volume.
+The trigger prevents a previously revoked consent record from being reactivated by setting its revocation timestamp back to NULL.
 
-The verified cloud smoke test demonstrated:
+It also prevents rewriting the original revocation timestamp through ordinary restricted database operations.
 
-- Active consent surviving an application restart.
-- Revoked consent surviving a PostgreSQL restart.
-- Original audit history remaining available.
-- Original revocation timestamps being preserved.
+### 8.4 Concurrency Controls
 
-This demonstrates restart persistence, not disaster recovery following complete infrastructure loss.
+The PostgreSQL storage adapter uses:
+
+- Explicit database transactions.
+- READ COMMITTED isolation.
+- Advisory transaction locks.
+- Parameterized SQL.
+- Database uniqueness constraints.
+- Savepoints for recoverable insertion conflicts.
+
+The advisory transaction lock serializes cooperating consent transactions.
+
+This prioritizes consistent behavior and reproducibility over maximum concurrent throughput.
+
+### 8.5 Verified Integrity Behavior
+
+The automated integration suite demonstrated:
+
+- Concurrent duplicate-grant protection.
+- Idempotent concurrent revocation.
+- Rollback when audit recording fails.
+- PostgreSQL conflict recovery.
+- Shared storage across application service instances.
+
+Production-scale transaction throughput has not been benchmarked.
 
 ---
 
-## 8. Security Architecture and Trust Boundaries
+## 9. Administrator Misuse and Separation of Duties
 
-The project distinguishes between application-level authorization, database-level access restrictions, and infrastructure-level privileges.
+An important security concern raised by Professor Gregor was whether an administrator could exploit privileged access to override consent or obtain sensitive biometric information.
+
+The project addresses this by distinguishing three administrative boundaries.
+
+### 9.1 Administrative Trust Boundaries
 
 ```mermaid
 flowchart TB
 
-    subgraph CLIENT["Client Trust Boundary"]
-        ACTORS["Subject / Client / Auditor"]
-        BROWSER["Browser Workspace"]
-        ACTORS --> BROWSER
-    end
+    ADMIN["Application Administrator"]
 
-    subgraph APP["Application Trust Boundary"]
-        AUTH["Credential Validation"]
-        RBAC["Role-Based Authorization"]
-        ENGINE["Deterministic Consent Engine"]
-        AUTH --> RBAC
-        RBAC --> ENGINE
-    end
+    API["Authenticated Application API"]
 
-    subgraph DATA["Database Trust Boundary"]
-        DBROLE["Restricted Application Role"]
-        CONSENTS[("Consent Records")]
-        AUDIT[("Protected Audit Events")]
+    RBAC{"Authorized Consent Role?"}
 
-        DBROLE -->|"Restricted read and write"| CONSENTS
-        DBROLE -->|"Read and append only"| AUDIT
-    end
+    BLOCK["Consent Override Denied"]
 
-    APPADMIN["Application Administrator"]
-    DENIED["Consent Override Denied"]
+    AUDIT["Denial Event Recorded"]
 
-    INFRAADMIN["Privileged Infrastructure Administrator"]
-    LIMIT["Infrastructure and Superuser Trust Limitation"]
+    INFRA["Privileged VM Administrator"]
 
-    BROWSER -->|"SSH Tunnel"| AUTH
-    ENGINE --> DBROLE
+    SUPERUSER["PostgreSQL Superuser"]
 
-    APPADMIN --> RBAC
-    RBAC -.-> DENIED
+    HOST["Host / Docker / Application Configuration"]
 
-    INFRAADMIN -.-> LIMIT
-    LIMIT -.-> APP
-    LIMIT -.-> DATA
+    DATABASE[("Database and Persistent Volume")]
 
-    classDef secure fill:#e0eee7,stroke:#39765c,color:#173b2b
+    ADMIN --> API
+    API --> RBAC
+    RBAC -->|"No"| BLOCK
+    BLOCK --> AUDIT
+
+    INFRA -.->|"Infrastructure privileges"| HOST
+    HOST -.-> DATABASE
+
+    SUPERUSER -.->|"Privileged database access"| DATABASE
+
+    classDef denied fill:#f8e3e3,stroke:#ae4747,color:#641f1f
     classDef warning fill:#fff0d9,stroke:#a47735,color:#5d411b
+
+    class BLOCK denied
+    class INFRA,SUPERUSER,HOST warning
+```
+
+### 9.2 Application Administrator
+
+An application administrator is an authenticated principal.
+
+However, that role does not grant permission to:
+
+- Create consent on behalf of a subject.
+- Revoke another subject's consent.
+- Override an authorization denial.
+- Retrieve restricted audit history.
+
+The live cloud smoke test verified administrator override rejection and administrator audit-access rejection.
+
+It also verified that the denied administrative action did not alter the existing consent state.
+
+### 9.3 Restricted Database Account
+
+The restricted application database account is constrained through explicit SQL grants and database safeguards.
+
+Its permissions do not include:
+
+- Deleting consent records.
+- Modifying existing audit records.
+- Truncating consent or audit tables.
+- Assuming the database owner role.
+- Creating unauthorized schemas.
+- Changing protected consent identity fields.
+
+### 9.4 Privileged Infrastructure Administrator
+
+A fully privileged VM administrator may possess access to:
+
+- The guest operating system.
+- Docker administration.
+- Application environment configuration.
+- Container filesystems.
+- Database volumes.
+- Application source and deployment configuration.
+
+A PostgreSQL superuser may also possess capabilities beyond those available to restricted application accounts.
+
+Consequently, application-level authorization and database grants do not eliminate the broader infrastructure trust requirement.
+
+### 9.5 Future Administrator-Resistant Architecture
+
+Stronger protection against privileged administrator misuse could involve:
+
+- Independent key management.
+- External protected audit infrastructure.
+- Separation of infrastructure administration and data ownership.
+- Cryptographic integrity verification.
+- Hardware-backed trust mechanisms.
+- Restricted privileged-access workflows.
+- Independently monitored infrastructure changes.
+- Privacy-preserving biometric processing.
+
+These are future research directions rather than implemented capabilities of the current prototype.
+
+---
+
+## 10. Auditability and Accountability
+
+Auditability allows relevant consent operations and authorization decisions to be reconstructed.
+
+### 10.1 Audit Event Structure
+
+| Field | Purpose |
+| --- | --- |
+| Sequence | Database-generated event identifier |
+| Timestamp | Time of the recorded operation |
+| Action | Type of consent or authorization operation |
+| Actor identifier | Authenticated identity associated with the operation |
+| Actor role | Trusted application role |
+| Subject identifier | Associated synthetic subject, where applicable |
+| Purpose | Requested or approved processing purpose |
+| Consent identifier | Related consent record, where applicable |
+| Outcome | Allow or deny |
+| Reason | Explanation of the recorded outcome |
+
+### 10.2 Example Audit History
+
+The following is an illustrative sequence of synthetic audit events.
+
+| Action | Actor | Purpose | Outcome | Reason |
+| --- | --- | --- | --- | --- |
+| Grant | Subject | Account authentication | ALLOW | Consent recorded |
+| Verify | Relying client | Account authentication | ALLOW | `active-purpose-matched` |
+| Verify | Relying client | Advertising | DENY | `client-purpose-not-permitted` |
+| Revoke | Subject | Account authentication | ALLOW | Consent withdrawn |
+| Verify | Relying client | Account authentication | DENY | `revoked` |
+| Read audit | Auditor | Not applicable | ALLOW | Authorized audit access |
+
+The descriptive grant, revoke, and audit-read explanations in this table are illustrative labels. The application records its own structured reason values.
+
+### 10.3 Audit Protection
+
+Audit records are protected through restricted database privileges.
+
+Authorized application operations may append audit records.
+
+Existing audit records cannot be updated, deleted, or truncated by the restricted application database account.
+
+### 10.4 Audit Persistence
+
+The final live cloud smoke test verified that:
+
+- Required consent and denial events were recorded.
+- Original audit history survived a PostgreSQL restart.
+- Original revocation timestamps remained unchanged.
+
+### 10.5 Audit Limitations
+
+The audit system does not currently implement:
+
+- Cryptographic hash chaining.
+- Digital signatures for individual audit records.
+- Independent external audit replication.
+- Write-once storage.
+- Comprehensive infrastructure-level activity monitoring.
+
+A compromised application database credential could potentially permit the insertion of fabricated audit events within its granted insertion privileges.
+
+The existing controls restrict modification and removal of stored events but do not independently establish the authenticity of every inserted event.
+
+---
+
+## 11. Cloud Network and Container Security
+
+The application is deployed on Jetstream2 using Docker Compose.
+
+Network exposure is deliberately restricted because the prototype uses demonstration authentication rather than a production identity system.
+
+### 11.1 Network Security Architecture
+
+```mermaid
+flowchart TB
+
+    BROWSER["Local Browser<br/>127.0.0.1:18000"]
+
+    TUNNEL["Encrypted SSH Tunnel"]
+
+    subgraph VM["Jetstream2 Ubuntu VM"]
+
+        SSH["SSH Service"]
+
+        LOOPBACK["Host Loopback<br/>127.0.0.1:8000"]
+
+        subgraph DOCKER["Docker Compose Network"]
+
+            APP["Application Container<br/>Non-root Execution"]
+
+            DB[("PostgreSQL Container<br/>Internal Port 5432")]
+
+        end
+
+        VOLUME[("Persistent Database Volume")]
+
+        SSH --> LOOPBACK
+        LOOPBACK --> APP
+        APP -->|"Restricted Database Role"| DB
+        DB --> VOLUME
+
+    end
+
+    BROWSER --> TUNNEL
+    TUNNEL --> SSH
+
+    INTERNET["External Application Traffic"]
+    BLOCK["No Public Application Port"]
+
+    INTERNET --> BLOCK
+
+    classDef protected fill:#e0eee7,stroke:#39765c,color:#173b2b
     classDef denied fill:#f8e3e3,stroke:#ae4747,color:#641f1f
 
-    class AUTH,RBAC,ENGINE,DBROLE secure
-    class LIMIT,INFRAADMIN warning
-    class DENIED denied
+    class TUNNEL,APP,DB protected
+    class BLOCK denied
 ```
 
-### 8.1 Application-Level Security
+### 11.2 Restricted Application Exposure
 
-Implemented application controls include:
+Docker Compose publishes the application only on the VM loopback interface.
 
-- Server-controlled role assignment.
-- Authenticated consent operations.
-- Subject ownership verification.
-- Relying-client purpose restrictions.
-- Default-deny authorization.
-- Administrator override rejection.
-- Restricted auditor access.
-- Structured audit recording.
+```yaml
+ports:
+  - "127.0.0.1:8000:8000"
+```
 
-### 8.2 Database-Level Security
+The browser accesses the application using SSH local port forwarding.
 
-The application operates through a restricted PostgreSQL role.
+The application is not configured as a publicly exposed HTTP service.
 
-| Database Operation | Consent Table | Audit Table |
+### 11.3 Database Network Isolation
+
+The PostgreSQL container does not publish its database port to the external host network.
+
+Application-to-database communication occurs through the Docker Compose network.
+
+This reduces external database exposure.
+
+It does not protect the database against all privileged host-level access.
+
+### 11.4 Non-Root Application Execution
+
+The Dockerfile creates a dedicated application user.
+
+```dockerfile
+USER bioconsent
+```
+
+The application process therefore does not normally execute with root privileges inside its container.
+
+Docker Compose also includes:
+
+```yaml
+security_opt:
+  - no-new-privileges:true
+```
+
+These settings reduce unnecessary application-container privileges.
+
+They do not constitute complete container hardening or protection against a compromised Docker host.
+
+### 11.5 Encryption in Transit
+
+The SSH tunnel encrypts communication between the local SSH client and the remote SSH service.
+
+The browser-to-local-loopback connection and internal application-to-database connection are not configured as separately verified TLS channels.
+
+The prototype does not claim end-to-end TLS across every component.
+
+Production deployment would require comprehensive transport security, including HTTPS and appropriately protected database communication.
+
+### 11.6 Encryption at Rest
+
+The PostgreSQL database uses a persistent Docker volume.
+
+Persistence does not automatically establish encryption at rest.
+
+The current deployment has not independently verified comprehensive storage encryption or application-controlled encryption-key management.
+
+These remain production security requirements.
+
+---
+
+## 12. Credential and Secrets Management
+
+Sensitive configuration values must not be committed to GitHub or included in published demonstration evidence.
+
+### 12.1 Externalized Credentials
+
+The deployment supplies credentials through environment configuration rather than hardcoding them into application source.
+
+Relevant credential categories include:
+
+- Demonstration subject tokens.
+- Relying-client tokens.
+- Auditor tokens.
+- Application administrator tokens.
+- PostgreSQL administrative credentials.
+- Restricted application database credentials.
+- Restricted test database credentials.
+- Cloud and SSH authentication credentials.
+
+The repository includes an `.env.example` configuration template.
+
+Actual credential values remain outside source control.
+
+### 12.2 Repository Exclusion Rules
+
+The project uses `.gitignore` rules to exclude sensitive local configuration.
+
+```gitignore
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+clouds.yaml
+credentials*
+secrets*
+```
+
+These rules reduce accidental credential publication but do not guarantee that every sensitive file or value will be excluded.
+
+Manual review and secret scanning remain necessary.
+
+### 12.3 Verified Credential Rotation
+
+During development, an accidental disclosure of demonstration credentials was identified.
+
+The initial corrective procedure included:
+
+1. Generating replacement credentials.
+2. Updating the private environment configuration.
+3. Recreating only the application container.
+4. Preserving the running PostgreSQL container.
+5. Verifying rejection of the old credentials.
+6. Verifying authentication using the replacement credentials.
+7. Confirming the correct role for each replacement credential.
+8. Preserving sanitized verification evidence.
+
+The initial verification produced:
+
+| Credential | Old Credential | Replacement Credential |
 | --- | --- | --- |
-| SELECT | Allowed | Allowed |
-| INSERT | Restricted columns | Restricted columns |
-| UPDATE | Revocation timestamp only, subject to safeguards | Denied |
-| DELETE | Denied | Denied |
-| TRUNCATE | Denied | Denied |
-
-The database owner role is separate from the restricted application account.
-
-The application is not configured to use PostgreSQL superuser privileges.
-
-### 8.3 Administrator Misuse
-
-A principal authenticated as an application administrator cannot override consent or retrieve restricted audit records through the API.
-
-The live cloud smoke test verified both restrictions.
-
-However, a fully privileged VM administrator or PostgreSQL superuser may possess capabilities outside the application authorization boundary.
-
-The prototype does not claim to prevent every possible action by a fully privileged infrastructure administrator.
-
-### 8.4 Audit Integrity
-
-Audit events are protected through database privileges that prevent the restricted application role from updating, deleting, or truncating existing audit records.
-
-This is a privilege-based protection mechanism.
-
-It is not equivalent to cryptographic immutability or independently verifiable tamper-proof storage.
-
-### 8.5 Secrets and Network Protection
-
-The deployment uses externalized environment credentials, restricted application port publication, SSH tunneling, and a non-root application container.
-
-Demonstration credentials are excluded from source control.
-
-Production deployment would require stronger identity management, managed secrets, HTTPS, privileged-access governance, and further security validation.
-
-Additional security details are provided in the [Security and Privacy](security.md) documentation.
-
----
-
-## 9. Container Architecture
-
-Docker packages the application and its runtime dependencies into a reproducible image.
-
-Docker Compose coordinates the application and PostgreSQL database.
-
-```mermaid
-flowchart TB
-
-    SOURCE["Versioned Application Source"]
-
-    DOCKERFILE["Dockerfile"]
-
-    IMAGE["Application Container Image"]
-
-    COMPOSE["Docker Compose"]
-
-    APP["Application Service"]
-
-    DB["PostgreSQL Service"]
-
-    MIGRATIONS["Database Initialization and SQL Migrations"]
-
-    CONFIG["Private Environment Configuration"]
-
-    VOLUME[("Persistent PostgreSQL Volume")]
-
-    SOURCE --> DOCKERFILE
-    DOCKERFILE --> IMAGE
-
-    IMAGE --> COMPOSE
-
-    CONFIG --> COMPOSE
-
-    COMPOSE --> APP
-    COMPOSE --> DB
-
-    MIGRATIONS -->|"Initial database setup"| DB
-
-    DB --> VOLUME
-
-    DB -.->|"Healthy database dependency"| APP
-
-    APP -->|"Internal database access"| DB
-```
-
-### 9.1 Application Container
-
-The application container uses:
-
-- Python 3.15.2.
-- FastAPI.
-- Uvicorn.
-- Psycopg.
-- Packaged browser interface assets.
-- A dedicated non-root application account.
-
-### 9.2 PostgreSQL Container
-
-The PostgreSQL container uses the `postgres:17-bookworm` image.
-
-Initialization scripts configure the dedicated databases, schema, restricted roles, and privileges when initializing a fresh database volume.
-
-The persistent volume maintains database state independently of the application container.
-
-### 9.3 Health Checks
-
-Docker Compose uses service health checks to inspect availability.
-
-The application health endpoint is:
+| Subject | HTTP 401 | HTTP 200 |
+| Relying client | HTTP 401 | HTTP 200 |
+| Auditor | HTTP 401 | HTTP 200 |
 
 ```text
-GET /health
+ALL CREDENTIAL ROTATION CHECKS PASSED
 ```
 
-The deployment information endpoint is:
+The archived evidence documents this initial rotation only.
 
-```text
-GET /system/info
-```
+A subsequent credential-handling incident was identified, and further rotation was deferred. The earlier verification must not be interpreted as establishing the continued confidentiality of the replacement credentials.
 
-The liveness endpoint confirms that the application responds. It is not by itself proof that all database-backed authorization operations succeed.
+Demonstration credentials should be invalidated or rotated before reuse in any broader-access environment.
 
-Those operations are independently verified by live smoke testing.
+### 12.4 Secure Evidence Handling
 
-### 9.4 Controlled Application Redeployment
+The project separates private raw evidence from reviewed public verification files.
 
-The redesigned interface was deployed by building an updated application image and recreating only the application container.
+Published evidence is reviewed for:
 
-The original PostgreSQL container remained running during that application replacement.
+- Actual credential values.
+- Bearer tokens.
+- Passwords.
+- Private SSH keys.
+- Sensitive configuration.
+- Unnecessary personal information.
+- Actual biometric information.
 
-A subsequent, separate smoke test deliberately restarted both services to validate persistence.
+Evidence files are normalized where necessary, and SHA-256 manifests support verification of archived file integrity.
 
-This distinction demonstrates controlled application deployment and independent restart-persistence verification.
+### 12.5 Production Secrets Management
+
+Future deployment would benefit from:
+
+- Managed secrets infrastructure.
+- Short-lived credentials.
+- Automated rotation.
+- Centralized identity management.
+- Restricted secret-access policies.
+- Security monitoring.
+- Documented incident-response procedures.
 
 ---
 
-## 10. DevOps Architecture
+## 13. Privacy by Design and Data Minimization
 
-The DevOps approach combines version control, automated verification, container packaging, infrastructure provisioning, deployment testing, and technical documentation.
+The project applies data minimization by restricting the educational prototype to synthetic identifiers and simulated biometric-processing requests.
 
-```mermaid
-flowchart TD
+### 13.1 Data Collected
 
-    REQUIREMENTS["Technical Requirements"]
+The application stores limited information required to demonstrate consent enforcement and accountability.
 
-    IMPLEMENT["Implementation and AI-Assisted Review"]
-
-    UNIT["Unit and Regression Tests"]
-
-    INTEGRATION["PostgreSQL Integration Tests"]
-
-    SECURITY["Database Security Verification"]
-
-    VERIFIED{"Verification Successful?"}
-
-    CORRECT["Diagnose and Correct"]
-
-    GIT["Git Commit and Verified Checkpoint"]
-
-    BUILD["Build Docker Image"]
-
-    CLOUD["Deploy to Jetstream2"]
-
-    SMOKE["Live Cloud Smoke Test"]
-
-    RESULT{"Cloud Verification Successful?"}
-
-    EVIDENCE["Archive Evidence and Integrity Hashes"]
-
-    DOCS["MkDocs Technical Documentation"]
-
-    REQUIREMENTS --> IMPLEMENT
-    IMPLEMENT --> UNIT
-    UNIT --> INTEGRATION
-    INTEGRATION --> SECURITY
-    SECURITY --> VERIFIED
-
-    VERIFIED -->|"No"| CORRECT
-    CORRECT --> IMPLEMENT
-
-    VERIFIED -->|"Yes"| GIT
-    GIT --> BUILD
-    BUILD --> CLOUD
-    CLOUD --> SMOKE
-    SMOKE --> RESULT
-
-    RESULT -->|"No"| CORRECT
-    RESULT -->|"Yes"| EVIDENCE
-
-    EVIDENCE --> DOCS
-```
-
-### 10.1 Testing Strategy
-
-| Verification Layer | Purpose |
+| Data Category | Stored? |
 | --- | --- |
-| Unit testing | Validate isolated software behavior |
-| Integration testing | Validate application and database interactions |
-| Regression testing | Detect unintended implementation changes |
-| Security testing | Validate authentication and restricted privileges |
-| Cloud smoke testing | Validate essential behavior in the deployed environment |
-| Browser testing | Validate authenticated user workflows |
+| Synthetic subject identifiers | Yes |
+| Consent identifiers | Yes |
+| Processing purposes | Yes |
+| Grant timestamps | Yes |
+| Revocation timestamps | Yes |
+| Authorization decisions | Yes |
+| Audit metadata | Yes |
+| Actual facial images | No |
+| Fingerprints | No |
+| Iris images | No |
+| Biometric templates | No |
+| Actual biometric recognition results | No |
 
-### 10.2 Verified Results
+### 13.2 Purpose Limitation
 
-| Verification | Result |
-| --- | --- |
-| Automated regression and integration suite | 101 passed |
-| Live PostgreSQL security checks | 16 passed |
-| Final live cloud application smoke checks | 21 passed |
-| Final smoke-test duration | 5.77 seconds |
-| Application restart persistence | Verified |
-| PostgreSQL restart persistence | Verified |
-| Administrator override rejection | Verified |
-| Audit history preservation | Verified |
+Consent is associated with a specific processing purpose.
 
-These results address different testing scopes and are not presented as a single combined test suite.
+The application does not treat the existence of a consent record as unrestricted authorization for all biometric-processing operations.
+
+### 13.3 Revocation and Data Retention
+
+Revocation prevents further authorization under the withdrawn consent record.
+
+The system retains consent and audit metadata to support reconstruction of historical authorization decisions.
+
+Revoking authorization must be distinguished from deleting previously collected biometric information.
+
+Because the educational prototype does not store actual biometric samples, it does not demonstrate biometric-template deletion or complete retention-policy enforcement.
+
+A production implementation would require a legally and technically defined retention and deletion policy.
+
+### 13.4 Regulatory and Standards Context
+
+The broader Biometric Contracts research considers:
+
+- General Data Protection Regulation (GDPR).
+- Illinois Biometric Information Privacy Act (BIPA).
+- Ghana Data Protection Act, 2012 (Act 843).
+- ISO/IEC 27560 — Consent record information structure.
+- ISO/IEC 24745 — Biometric information protection.
+- ISO/IEC 23894 — Artificial intelligence risk management.
+
+These frameworks provide research and design context.
+
+The prototype does not claim formal compliance, certification, or complete implementation of the requirements contained in these laws and standards.
 
 ---
 
-## 11. Artificial Intelligence Architecture
+## 14. Cloud Shared Responsibility
 
-Artificial intelligence was used as an engineering assistant rather than a runtime authorization authority.
+The project incorporates the shared-responsibility concepts introduced in the Computer Security and Cloud Computing courses.
+
+Jetstream2 provides the underlying cloud infrastructure.
+
+The application developer remains responsible for the security of the guest environment, application implementation, database configuration, and consent-management logic.
+
+### 14.1 Shared-Responsibility Matrix
+
+| Security Responsibility | Cloud Infrastructure Provider | Application Developer |
+| --- | --- | --- |
+| Physical data-center security | Primary responsibility | No direct control |
+| Physical hardware | Primary responsibility | Infrastructure consumer |
+| Virtualization infrastructure | Primary responsibility | Uses provided capabilities |
+| Guest operating system | Infrastructure support | Configuration and maintenance |
+| Application source code | Not responsible | Primary responsibility |
+| Application authentication | Not responsible for custom identities | Primary responsibility |
+| Consent authorization | Not responsible | Primary responsibility |
+| Database access restrictions | Provides underlying infrastructure | Configuration and enforcement |
+| Network security | Provides networking mechanisms | Configures application exposure |
+| Container configuration | Provides computing resources | Configuration and maintenance |
+| Audit protection | Infrastructure capabilities | Application-level implementation |
+| Credential management | Provides possible supporting mechanisms | Responsible for project credentials |
+| Backup and recovery | Provides possible storage capabilities | Responsible for application recovery design |
+
+The matrix represents the project's architectural division of responsibilities rather than a contractual statement of all Jetstream2 service obligations.
+
+### 14.2 Application of Classroom Security Concepts
+
+| Cloud Security Concept | Project Application |
+| --- | --- |
+| Defense in depth | Multiple authentication, policy, storage, and network boundaries |
+| Least privilege | Restricted PostgreSQL accounts and non-root container execution |
+| Separation of duties | Subject, relying client, auditor, and administrator roles |
+| Access control | Server-side role and ownership enforcement |
+| Data integrity | Transactions, constraints, and protected revocation timestamps |
+| Confidentiality | Restricted network exposure and authenticated operations |
+| Accountability | Structured audit records and denial events |
+| Availability | Container health checks and persistent storage |
+| Risk management | Explicit threat model, limitations, and residual risks |
+
+The implementation demonstrates that using cloud infrastructure does not remove the application developer's responsibility for securing application behavior and stored data.
+
+---
+
+## 15. Artificial Intelligence and Security
+
+Artificial intelligence supported software engineering, debugging, testing, and documentation.
+
+It does not operate as an authorization authority within the deployed application.
+
+### 15.1 Separation of AI and Authorization
 
 ```mermaid
 flowchart LR
 
-    subgraph DEVELOPMENT["AI-Assisted Engineering"]
-
-        STUDENT["Student Defines Requirements"]
+    subgraph DEV["Development Environment"]
 
         LLM["Cline / Gemma 4 / ChatGPT"]
 
-        REVIEW["Human Review and Technical Correction"]
+        REVIEW["Student Review"]
 
-        TESTS["Independent Tests"]
+        TEST["Independent Verification"]
 
-        VERIFIED["Verified Application Code"]
+        CODE["Verified Application Code"]
 
-        STUDENT --> LLM
         LLM --> REVIEW
-        REVIEW --> TESTS
-        TESTS --> VERIFIED
+        REVIEW --> TEST
+        TEST --> CODE
 
     end
 
-    subgraph RUNTIME["Runtime Authorization"]
+    subgraph RUNTIME["Security-Sensitive Runtime"]
 
         REQUEST["Authenticated Request"]
 
         ENGINE["Deterministic Consent Engine"]
 
-        DATABASE[("PostgreSQL")]
+        DB[("PostgreSQL")]
 
         DECISION["ALLOW / DENY"]
 
         REQUEST --> ENGINE
-        ENGINE <--> DATABASE
+        ENGINE <--> DB
         ENGINE --> DECISION
 
     end
 
-    VERIFIED -.->|"Versioned application implementation"| ENGINE
+    CODE -.->|"Versioned implementation"| ENGINE
 ```
 
-There is no runtime connection between the LLM and the authorization decision.
+No runtime LLM output influences the consent authorization decision.
 
-### 11.1 AI-Assisted Engineering Responsibilities
+### 15.2 AI-Related Engineering Risks
 
-LLMs supported:
+| Risk | Project Response |
+| --- | --- |
+| Incorrect generated architecture | Compare suggestions against technical requirements |
+| Insecure generated code | Review implementation and execute negative tests |
+| Incorrect assumptions about persistence | Verify actual database-backed behavior |
+| Hallucinated successful deployment | Preserve real terminal and application evidence |
+| Incorrect security claims | Distinguish implemented controls from proposed capabilities |
+| Probabilistic authorization behavior | Exclude LLMs from the runtime decision path |
 
-- Architectural analysis.
-- Implementation suggestions.
-- Source code review.
-- Debugging.
-- Test development.
-- Deployment troubleshooting.
-- Interface development.
-- Documentation refinement.
+### 15.3 Independent Validation
 
-### 11.2 Independent Validation
-
-An earlier LLM-generated storage implementation did not satisfy the intended PostgreSQL architecture because it used SQLite.
+An earlier LLM-generated storage implementation used SQLite rather than satisfying the intended PostgreSQL architecture.
 
 The discrepancy was identified and corrected.
 
-The resulting PostgreSQL implementation was subsequently validated through automated integration tests, database security checks, and live cloud application testing.
+The resulting PostgreSQL implementation was independently tested through integration tests, database security verification, and live cloud application smoke testing.
 
-This demonstrates why AI-generated code must be evaluated against explicit technical requirements rather than accepted without verification.
+The project therefore treats AI-generated output as an engineering suggestion requiring validation.
 
-### 11.3 AI Safety Boundary
+### 15.4 Future Advisory AI Integration
 
-The consent engine remains responsible for all authorization decisions.
+A future consent-language interpretation component could help identify possible processing purposes or ambiguous consent descriptions.
 
-An LLM cannot:
+Any such component would require:
 
-- Grant consent.
-- Revoke consent.
-- Assign application roles.
-- Override a denied authorization.
-- Independently modify consent policy.
+- Structured output validation.
+- Human review.
+- Restricted access to sensitive information.
+- Prompt-injection evaluation.
+- Predictable mock-service testing.
+- Explicit separation from authorization decisions.
 
-A future runtime LLM adapter could assist with interpreting consent language, but its outputs would require validation and human review.
-
-That adapter is not part of the implemented class prototype.
+This advisory component has not been implemented in the final class prototype.
 
 ---
 
-## 12. Architecture Verification
+## 16. Security Testing and Verification
 
-The implemented architecture was evaluated through both automated software tests and live cloud verification.
+Security controls were evaluated through automated tests and live cloud verification.
 
-### 12.1 Verified Application Revision
+### 16.1 Automated Security Coverage
+
+The complete local automated regression and integration suite contained 101 successful tests.
+
+Relevant security coverage included:
+
+- Invalid authentication rejection.
+- Unauthorized role rejection.
+- Subject ownership enforcement.
+- Client-purpose restrictions.
+- Duplicate consent protection.
+- Revocation enforcement.
+- Audit-event consistency.
+- Concurrent consent operations.
+- Transaction rollback.
+- PostgreSQL integration.
+
+The 101 tests represent the complete regression and integration suite, not exclusively security-specific tests.
+
+### 16.2 Live PostgreSQL Security Verification
+
+Sixteen database security checks passed against the restricted PostgreSQL test environment deployed on Jetstream2.
+
+| No. | Security Verification | Result |
+| --- | --- | --- |
+| 1 | Restricted Psycopg connection | PASS |
+| 2 | Consent insertion with generated identity | PASS |
+| 3 | Audit insertion with generated sequence | PASS |
+| 4 | Duplicate active consent blocked | PASS |
+| 5 | Subject identity modification blocked | PASS |
+| 6 | Consent deletion blocked | PASS |
+| 7 | Consent truncation blocked | PASS |
+| 8 | Audit modification blocked | PASS |
+| 9 | Audit deletion blocked | PASS |
+| 10 | Audit truncation blocked | PASS |
+| 11 | Authorized database revocation update | PASS |
+| 12 | Unauthorized consent reactivation blocked | PASS |
+| 13 | Revocation timestamp modification blocked | PASS |
+| 14 | Database owner role assumption blocked | PASS |
+| 15 | Unauthorized schema creation blocked | PASS |
+| 16 | Synthetic test records rolled back | PASS |
 
 ```text
-65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1
+ALL 16 DATABASE SECURITY CHECKS PASSED
+Exit code: 0
 ```
 
-### 12.2 Deployed Source Fingerprint
+### 16.3 PostgreSQL Error Codes
+
+The database security verification recorded specific PostgreSQL error codes.
+
+| SQLSTATE | Meaning in Verification |
+| --- | --- |
+| 23505 | Duplicate active consent rejected by uniqueness enforcement |
+| 42501 | Operation rejected because of insufficient privileges |
+| 23514 | Revocation integrity safeguard rejected the modification |
+
+These responses provide evidence of database-level enforcement rather than relying exclusively on application-interface restrictions.
+
+### 16.4 Live Application Security Verification
+
+The final Jetstream2 application smoke test completed 21 successful checks.
+
+Security-related results included:
+
+| Operation | Verified Result |
+| --- | --- |
+| Restricted application database connection | PASS |
+| Unauthenticated grant rejection | PASS |
+| Default or revoked consent denial | PASS |
+| Authenticated consent creation | PASS |
+| Authorized processing | PASS |
+| Unauthorized processing purpose denial | PASS |
+| Duplicate active consent rejection | PASS |
+| Administrator override rejection | PASS |
+| Administrator audit-access rejection | PASS |
+| Consent preservation after denied administrator action | PASS |
+| Authorized revocation | PASS |
+| Revoked consent denial | PASS |
+| Required denial audit events | PASS |
+| Audit history persistence | PASS |
+| Revocation timestamp preservation | PASS |
+
+These checks form part of the complete 21-check cloud smoke procedure.
 
 ```text
-738373f0efd7
+Total checks passed: 21
+Elapsed seconds: 5.77
+ALL LIVE CLOUD APPLICATION SMOKE CHECKS PASSED
+Exit code: 0
 ```
 
-This fingerprint identifies packaged application source and web assets. It is not a Git commit hash.
+### 16.5 Security Evidence
 
-### 12.3 Verification Evidence
-
-- [Final tested application source](https://github.com/cloudmesh-ai-luc/AnieWall/tree/65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1)
-- [Automated regression and integration results](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-063535-mvp3e-nWFY7y)
-- [Cloud PostgreSQL security evidence](https://github.com/cloudmesh-ai-luc/AnieWall/tree/mvp4-verified/assignments/reports/evidence/2026-12-09-biometric-mvp4)
-- [Final live cloud verification evidence](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-biometric-final)
-- [Live cloud smoke-test implementation](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/scripts/smoke-cloud.py)
-- [Database schema](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/migrations/mvp3/schema.sql)
-- [Database privileges](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/migrations/mvp3/grants.sql)
-- [Docker Compose configuration](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/compose.yaml)
+- [Complete automated regression results](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-063535-mvp3e-nWFY7y)
+- [Live PostgreSQL security verification](https://github.com/cloudmesh-ai-luc/AnieWall/blob/mvp4-verified/assignments/reports/evidence/2026-12-09-biometric-mvp4/bioconsent-evidence/cloud-postgres-security.txt)
+- [Final cloud smoke-test results](https://github.com/cloudmesh-ai-luc/AnieWall/blob/285203a/assignments/reports/evidence/2026-12-09-biometric-final/smoke-cloud.txt)
+- [Initial credential rotation verification](https://github.com/cloudmesh-ai-luc/AnieWall/blob/285203a/assignments/reports/evidence/2026-12-09-biometric-final/token-rotation-verification.txt)
+- [Final deployment evidence archive](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-biometric-final)
 
 ---
 
-## 13. Current Architecture and Future Research
+## 17. Implemented Controls and Remaining Limitations
 
-The implemented class project establishes a working foundation for the broader Biometric Contracts research.
+The following table distinguishes verified implementation from future production requirements.
 
-The future research direction considers how consent governance could operate across multiple services and cloud infrastructure environments.
+| Security Capability | Status |
+| --- | --- |
+| Demonstration bearer authentication | Implemented |
+| Server-side role enforcement | Implemented and tested |
+| Subject ownership checks | Implemented and tested |
+| Purpose-specific authorization | Implemented and tested |
+| Default-deny consent verification | Implemented and tested |
+| Consent revocation | Implemented and tested |
+| Restricted database privileges | Implemented and tested |
+| Transactional consent and audit recording | Implemented and tested |
+| Duplicate active consent prevention | Implemented and tested |
+| Revocation timestamp protection | Implemented and tested |
+| Restricted audit modification | Implemented and tested |
+| Administrator override rejection | Implemented and tested |
+| SSH-tunneled browser access | Demonstrated |
+| Loopback-only application publication | Implemented |
+| Non-root application container | Configured |
+| Persistent database volume | Implemented and tested |
+| Initial credential invalidation | Verified |
+| Production identity provider | Not implemented |
+| Public HTTPS deployment | Not implemented |
+| Comprehensive database transport encryption | Not verified |
+| Comprehensive encryption at rest | Not verified |
+| Managed secrets infrastructure | Not implemented |
+| Cryptographic audit immutability | Not implemented |
+| Full infrastructure administrator resistance | Not implemented |
+| Distributed revocation propagation | Not implemented |
+| Disaster recovery | Not verified |
+| Independent penetration testing | Not performed |
+| Comprehensive legal compliance | Not established |
 
-```mermaid
-flowchart TB
+The current security evaluation supports the project's educational and research objectives.
 
-    SUBJECT["Data Subject"]
-
-    CONSENT["Consent Governance Service"]
-
-    POLICY["Authorization Service"]
-
-    subgraph DISTRIBUTED["Potential Distributed Infrastructure"]
-        PROCESSING["Biometric Processing Service"]
-        STORAGE[("Protected Biometric Storage")]
-        AUDIT[("Independent Audit Service")]
-    end
-
-    REVOCATION["Revocation Propagation"]
-
-    SUBJECT --> CONSENT
-    CONSENT --> POLICY
-    POLICY --> PROCESSING
-    PROCESSING --> STORAGE
-    POLICY --> AUDIT
-    PROCESSING --> AUDIT
-
-    CONSENT --> REVOCATION
-    REVOCATION -.-> PROCESSING
-    REVOCATION -.-> STORAGE
-    REVOCATION -.-> AUDIT
-```
-
-**This diagram represents a future research architecture, not the current deployed system.**
-
-Potential research extensions include:
-
-- Distributed consent enforcement.
-- Cross-service revocation propagation.
-- Standards-based consent interoperability.
-- Privacy-preserving biometric references.
-- Independent audit infrastructure.
-- Stronger administrator-resistant security.
-- Managed identity and secrets infrastructure.
-- High availability and disaster recovery.
-
-The class implementation provides the deterministic consent, authentication, persistence, and verification mechanisms upon which these extensions could be developed.
+It does not establish production readiness.
 
 ---
 
-## 14. Architecture Summary
+## 18. Security Summary
 
-The implemented platform demonstrates the integration of:
+The Cloud-Native Biometric Consent and Audit Platform demonstrates how security and privacy controls can be integrated into a working cloud application.
 
-- Cloudmesh-managed cloud infrastructure.
-- Jetstream2 OpenStack virtual machines.
-- Containerized application deployment.
-- Authenticated FastAPI interfaces.
-- Deterministic Python authorization rules.
-- Transactional PostgreSQL persistence.
-- Restricted database privileges.
-- Reproducible DevOps verification.
-- Responsible AI-assisted engineering.
+The implementation combines authentication, role-based authorization, deterministic policy enforcement, least-privilege database access, transactional integrity, restricted audit modification, and controlled cloud network exposure.
 
-The system demonstrates how biometric consent can become an operational authorization control within a cloud computing environment.
+The security architecture explicitly addresses administrative misuse while recognizing the continued trust placed in privileged infrastructure administrators.
 
-Its architecture preserves explicit distinctions between application security, infrastructure privileges, verified functionality, and future research objectives.
+Independent verification established that the application rejects unauthorized consent operations, enforces processing-purpose restrictions, preserves revocation integrity, restricts database privileges, and maintains audit history across container restarts.
+
+The use of synthetic data reduces the privacy risks associated with demonstrating biometric consent-management concepts.
+
+The platform establishes a technical foundation for future Biometric Contracts research into distributed consent enforcement, stronger audit integrity, privacy-preserving biometric processing, and administrator-resistant cloud architectures.
 
 ---
 
 ## Related Documentation
 
 - [Complete Project Report](project/project.md)
-- [Security and Privacy](security.md)
+- [System Architecture](architecture.md)
+- [Cloud Security and Shared Responsibility](cloud-security-shared-responsibility.md)
 - [GitHub Repository](https://github.com/cloudmesh-ai-luc/AnieWall)
 
 ---
