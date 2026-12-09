@@ -1,0 +1,129 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  111.1kB
+Step 1/11 : FROM python:3.15.2-slim-trixie
+3.15.2-slim-trixie: Pulling from library/python
+95e91f534ac4: Pulling fs layer
+f27677aa9900: Pulling fs layer
+40748add9f4f: Pulling fs layer
+56ea9ca2dc43: Pulling fs layer
+95e91f534ac4: Download complete
+f27677aa9900: Download complete
+611dbf87871e: Download complete
+4ba26514d899: Download complete
+56ea9ca2dc43: Download complete
+40748add9f4f: Download complete
+40748add9f4f: Pull complete
+f27677aa9900: Pull complete
+95e91f534ac4: Pull complete
+56ea9ca2dc43: Pull complete
+Digest: sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+Status: Downloaded newer image for python:3.15.2-slim-trixie
+ ---> 08a4c22c92b7
+Step 2/11 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> Running in 558b8ea9010f
+ ---> Removed intermediate container 558b8ea9010f
+ ---> a1e8a968e916
+Step 3/11 : WORKDIR /app
+ ---> Running in e321f57f6475
+ ---> Removed intermediate container e321f57f6475
+ ---> 6bbf575c9369
+Step 4/11 : RUN groupadd --system bioconsent     && useradd --system        --gid bioconsent        --no-create-home bioconsent
+ ---> Running in 4e6b810f7ae2
+ ---> Removed intermediate container 4e6b810f7ae2
+ ---> 9a8e06da53d9
+Step 5/11 : COPY pyproject.toml README.md LICENSE ./
+ ---> ac5c4b2c4c48
+Step 6/11 : COPY src/biometric_consent/ ./src/biometric_consent/
+ ---> 1bcb062cc4b9
+Step 7/11 : RUN python -m pip install     --no-cache-dir     --only-binary=:all: .     && python -m pip check
+ ---> Running in d193ad83edf3
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting fastapi<1,>=0.115 (from cloud-native-biometric-consent-audit==0.1.0)
+  Downloading fastapi-0.166.0-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn<1,>=0.30 (from cloud-native-biometric-consent-audit==0.1.0)
+  Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting psycopg==3.3.10 (from psycopg[binary]==3.3.10->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+Collecting psycopg-binary==3.3.10 (from psycopg[binary]==3.3.10->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading psycopg_binary-3.3.10-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+Collecting starlette>=1.6.0 (from fastapi<1,>=0.115->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi<1,>=0.115->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting pydantic>=2.9.0 (from fastapi<1,>=0.115->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting typing-extensions>=4.8.0 (from fastapi<1,>=0.115->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.115->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.115->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.115->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting click>=7.0 (from uvicorn<1,>=0.30->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn<1,>=0.30->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting idna>=2.8 (from anyio>=4.1.0->fastapi<1,>=0.115->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi<1,>=0.115->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi<1,>=0.115->cloud-native-biometric-consent-audit==0.1.0)
+  Downloading pydantic_core-2.50.5-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+Downloading psycopg_binary-3.3.10-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 201.2 MB/s  0:00:00
+Downloading fastapi-0.166.0-py3-none-any.whl (161 kB)
+Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 369.6 MB/s  0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Building wheels for collected packages: cloud-native-biometric-consent-audit
+  Building wheel for cloud-native-biometric-consent-audit (pyproject.toml): started
+  Building wheel for cloud-native-biometric-consent-audit (pyproject.toml): finished with status 'done'
+  Created wheel for cloud-native-biometric-consent-audit: filename=cloud_native_biometric_consent_audit-0.1.0-py3-none-any.whl size=22556 sha256=df99c5be6b0a8460ca2ec7accd8532bd9d5e5059f4d4a9db51826be8402161e3
+  Stored in directory: /tmp/pip-ephem-wheel-cache-cvgimps3/wheels/e4/aa/2a/66e2fb583aba00cfa897eaefdb4530364853b5d6b6cc1ee740
+Successfully built cloud-native-biometric-consent-audit
+Installing collected packages: typing-extensions, psycopg-binary, psycopg, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, anyio, starlette, pydantic, fastapi, cloud-native-biometric-consent-audit
+
+Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 cloud-native-biometric-consent-audit-0.1.0 fastapi-0.166.0 h11-0.16.0 idna-3.21 opentelemetry-api-1.46.1 psycopg-3.3.10 psycopg-binary-3.3.10 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.56.0
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[0mNo broken requirements found.
+ ---> Removed intermediate container d193ad83edf3
+ ---> 98ef2f004c52
+Step 8/11 : COPY scripts/verify-postgres-security.py ./scripts/
+ ---> 6148676563d4
+Step 9/11 : USER bioconsent
+ ---> Running in bebf508c14e1
+ ---> Removed intermediate container bebf508c14e1
+ ---> b2cf54de4363
+Step 10/11 : EXPOSE 8000
+ ---> Running in 81973b480433
+ ---> Removed intermediate container 81973b480433
+ ---> 3bab8f603284
+Step 11/11 : CMD ["python", "-m", "uvicorn",      "biometric_consent.api:create_demo_app",      "--factory", "--host", "0.0.0.0",      "--port", "8000", "--workers", "1"]
+ ---> Running in 0b570fc26cd3
+ ---> Removed intermediate container 0b570fc26cd3
+ ---> 8725dda50d55
+Successfully built 8725dda50d55
+Successfully tagged bioconsent-app:mvp4
+Exit code: 0

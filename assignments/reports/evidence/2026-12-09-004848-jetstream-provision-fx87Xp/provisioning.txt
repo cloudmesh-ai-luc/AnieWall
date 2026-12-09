@@ -1,0 +1,18 @@
+2026-12-09 00:48:51 - cloudmesh - WARNING - cloud_name argument is ignored for JetstreamManager – it is fixed to 'jetstream'
+PASS: VM name available
+PASS: Local SSH key file exists
+PASS: Cloud SSH key registered
+Provider: jetstream
+VM name: swallace6-bioconsent-mvp4
+Requested image: Featured-Ubuntu24
+Requested flavor: m3.small
+SSH username: ubuntu
+Security group: remotelogin
+Starting VM through Cloudmesh...
+2026-12-09 00:49:11 - cloudmesh - INFO - Waiting for VM swallace6-bioconsent-mvp4 to become active/running...
+2026-12-09 00:49:34 - cloudmesh - INFO - VM swallace6-bioconsent-mvp4 is now active (status: active).
+2026-12-09 00:49:35 - cloudmesh - INFO - Waiting for VM swallace6-bioconsent-mvp4 to become active/running...
+2026-12-09 00:49:36 - cloudmesh - INFO - VM swallace6-bioconsent-mvp4 is now active (status: active).
+2026-12-09 00:49:40 - cloudmesh - INFO - Successfully assigned FIP [REDACTED-PUBLIC-IP] to swallace6-bioconsent-mvp4 via Network API.
+2026-12-09 00:49:40 - cloudmesh - INFO - Floating IP [REDACTED-PUBLIC-IP] attached to VM swallace6-bioconsent-mvp4. Verifying SSH...
+2026-12-09 00:49:40 - cloudmesh - INFO - Waiting for SSH login to be available on VM swallace6-bioconsent-mvp4 using command 'uptime'...
