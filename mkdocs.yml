@@ -1,5 +1,7 @@
 site_name: "Biometric Contracts | AnieWall"
 
+site_url: https://cloudmesh-ai-luc.github.io/AnieWall/
+
 site_description: >
   Cloud-Native Biometric Consent and Audit Platform.
   Cloud Computing, DevOps, and AI course project
@@ -9,6 +11,8 @@ site_author: Stephanie Wallace
 
 repo_name: cloudmesh-ai-luc/AnieWall
 repo_url: https://github.com/cloudmesh-ai-luc/AnieWall
+
+docs_dir: docs
 
 theme:
   name: material
@@ -38,12 +42,16 @@ theme:
     - content.code.copy
     - toc.follow
 
+plugins:
+  - search
+
 extra_css:
   - stylesheets/extra.css
 
 markdown_extensions:
   - admonition
   - attr_list
+  - md_in_html
   - tables
   - pymdownx.details
   - pymdownx.highlight:
@@ -57,9 +65,23 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+
   - Project Report: project/project.md
+
   - Architecture: architecture.md
-  - Security and Privacy: security.md
+
+  - Security:
+      - Security and Privacy: security.md
+      - Cloud Shared Responsibility: cloud-security-shared-responsibility.md
+
+  - Deployment and DevOps:
+      - Cloud Deployment: cloud-deployment.md
+      - DevOps and Reproducibility: devops.md
+
+  - Development History:
+      - MVP 1 - Consent Lifecycle: mvp1-consent-lifecycle.md
+      - MVP 2 - Authenticated API: mvp2-authenticated-api.md
+
   - Shared Contributions: contributions.md
 
 copyright: Copyright &copy; 2026 Stephanie Wallace
