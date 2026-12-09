@@ -5,11 +5,278 @@
 **Course:** CS 388/488 — Cloud Computing, DevOps, and AI  
 **Instructor:** Professor Gregor von Laszewski  
 **Individual Project:** Cloud-Native Biometric Consent and Audit Platform  
-**Last Updated:** November 19, 2026
+**Last Updated:** December 9, 2026
 
 ---
 
-## 1. Overall Development Status
+## cloudmesh-ai-vm
+
+* due Thus Nov 19/26: 
+    * What concrete progress did you make in your local cloud
+       * include urls to pull requests and/or issues
+    * What progress have you made in chameleon and/or jetstream
+       * include urls to pull requests and/or issues
+     * What progress have you made in your public cloud such as aws, azure, gcp
+        * include urls to pull requests and/or issues
+* due Thus Dec 03: 
+    * What concrete progress did you make in your local cloud
+       * include urls to pull requests and/or issues
+        * include the link to your smoke test results in cloudmesh-ai-vm-results
+    * What progress have you made in chameleon and/or jetstream
+        * include urls to pull requests and/or issues
+        * include the link to your smoke test results in cloudmesh-ai-vm-results
+     * What progress have you made in your public cloud such as aws, azure, gcp
+        * include urls to pull requests and/or issues
+        * include the link to your smoke test results in cloudmesh-ai-vm-results
+* due Thus Dec 10: 
+    * What concrete progress did you make in your local cloud
+       * include urls to pull requests and/or issues
+        * include the link to your smoke test results in cloudmesh-ai-vm-results
+    * What progress have you made in chameleon and/or jetstream
+        * include urls to pull requests and/or issues
+        * include the link to your smoke test results in cloudmesh-ai-vm-results
+     * What progress have you made in your public cloud such as aws, azure, gcp
+        * include urls to pull requests and/or issues
+        * include the link to your smoke test results in cloudmesh-ai-vm-results
+      
+## Final Weekly Status — December 4–10, 2026
+
+### Local Cloud — Multipass
+
+The Multipass guest execution error-handling correction
+remains documented in:
+
+- [PR #190 — Propagate Multipass Guest Execution Failures](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/190)
+
+The implementation ensures that failed guest execution raises an appropriate provider exception rather than
+being interpreted as successful command output.
+
+Verification:
+
+- Multipass unit tests: 32 passed.
+- VM command regression tests: 24 passed.
+- Combined post-rebase verification: 56 passed.
+- Execution duration: 15.16 seconds.
+- Git diff validation: passed.
+
+The underlying Windows Hyper-V/Multipass networking issue remains unresolved.
+
+Successful live guest execution has not been established for this correction.
+
+PR #190 remains open as of December 9, 2026.
+
+### OpenStack Cloud — Jetstream2
+
+Following Professor Gregor's revised instruction to focus
+on one cloud provider and prioritize the individual final
+project, Jetstream2 was selected for the final weekly
+provider smoke-test submission.
+
+The official upstream CLI smoke tests were successfully
+executed on December 4, 2026.
+
+| Verification | Recorded Result |
+| --- | --- |
+| Provider | Jetstream2 |
+| Cloudmesh branch | dev4 |
+| Python version | 3.15.2 |
+| pytest version | 9.2.0 |
+| Upstream CLI smoke tests | 2 passed |
+| Native benchmark operations | 15/15 successful |
+| Execution duration | 216.32 seconds |
+| Exit code | 0 |
+| Supplementary lifecycle test | PASS |
+| Supplementary execution duration | 204 seconds |
+| Temporary VM cleanup | Verified |
+
+The verified Cloudmesh source revision was:
+
+`93efff4f9b57eb1ed0aba91d25a92ad464299b61`
+
+#### Official Smoke-Test Submission
+
+- [Cloudmesh VM Results PR #8](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/pull/8)
+- [Supporting Coursework Documentation PR #6](https://github.com/cloudmesh-ai-luc/AnieWall/pull/6)
+
+The native benchmark artifacts were compared against
+the professor's reference results.
+
+Independent verification confirmed matching operation
+coverage, successful operation statuses, and consistency
+between the TXT and JSON benchmark artifacts.
+
+Both pull requests remain open as of December 9, 2026.
+Successful test execution and submission are established;
+instructor acceptance has not yet been confirmed.
+
+### OpenStack Cloud — Chameleon
+
+The previously documented Chameleon VM lifecycle
+interruption remains unresolved.
+
+Related references:
+
+- [Issue #123](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/123)
+- [Merged PR #132](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/132)
+
+The final weekly provider verification focused on
+Jetstream2 under the instructor's revised guidance.
+
+No additional successful Chameleon lifecycle test is
+claimed for this reporting period.
+
+### Public Cloud — Microsoft Azure
+
+The Azure student subscription and portal access were
+successfully established.
+
+A feasibility assessment examined the Cloudmesh Azure
+provider configuration and deployment requirements.
+
+The assessment identified additional authentication
+and Azure-specific provisioning requirements.
+
+A successful live Azure VM lifecycle smoke test was
+not established.
+
+Azure deployment was therefore deferred in favor of
+completing the verified Jetstream2 provider submission
+and the individual course project.
+
+### LLM-Assisted Engineering
+
+Cline, configured with Gemma 4, and OpenAI ChatGPT
+supported:
+
+- Source code investigation.
+- Provider troubleshooting.
+- Regression test preparation.
+- Smoke-test development.
+- Benchmark comparison.
+- Application implementation.
+- Cloud deployment diagnostics.
+- Technical documentation.
+
+Generated suggestions were independently evaluated
+against the implemented source code and observed
+execution results.
+
+Unverified model-generated findings were not treated
+as established technical results.
+
+### Individual Final Project — Biometric Contracts
+
+**Cloud-Native Biometric Consent and Audit Platform**
+
+The individual project progressed from a local
+deterministic consent engine to an authenticated,
+PostgreSQL-backed, containerized cloud application.
+
+Completed implementation milestones:
+
+- Deterministic consent lifecycle.
+- Authenticated FastAPI application.
+- Server-side role and ownership enforcement.
+- Purpose-specific authorization.
+- Consent revocation.
+- Transactional PostgreSQL persistence.
+- Restricted database privileges.
+- Protected audit records.
+- Jetstream2 cloud deployment.
+- Role-based operational browser interface.
+- Live application and persistence verification.
+
+The final application operates on a Jetstream2
+OpenStack virtual machine provisioned using Cloudmesh.
+
+Docker Compose manages separate application and
+PostgreSQL containers.
+
+The browser accesses the application through an
+SSH tunnel.
+
+All demonstration data is synthetic.
+
+No LLM participates in runtime consent authorization.
+
+#### Project Verification
+
+| Verification Category | Recorded Result |
+| --- | --- |
+| Complete automated regression and integration suite | 101 passed |
+| Live PostgreSQL security verification | 16 checks passed |
+| Final live cloud application smoke test | 21 checks passed |
+| Final cloud smoke-test duration | 5.77 seconds |
+| Application restart persistence | Verified |
+| PostgreSQL restart persistence | Verified |
+| Administrator override rejection | Verified |
+| Original audit history preservation | Verified |
+| Authenticated browser lifecycle | Manually demonstrated |
+
+The application-specific verification is separate
+from the Cloudmesh provider smoke-test submission.
+
+The verified application source revision is:
+
+`65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1`
+
+#### Project Documentation and Evidence
+
+- [Official Project Report](../project/project.md)
+- [Expanded Project Documentation](../docs/project/project.md)
+- [System Architecture](../docs/architecture.md)
+- [Security and Privacy](../docs/security.md)
+- [Cloud Deployment](../docs/cloud-deployment.md)
+- [DevOps and Reproducibility](../docs/devops.md)
+- [Cloud Security and Shared Responsibility](../docs/cloud-security-shared-responsibility.md)
+- [Repository README](../README.md)
+- [Automated Regression Evidence](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-063535-mvp3e-nWFY7y)
+- [Final Cloud Deployment Evidence](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-biometric-final)
+
+#### Instructor Feedback
+
+The project report was revised following Professor
+Gregor's feedback in Piazza #260.
+
+Detailed verification statistics were removed from
+the Executive Summary and relocated to Appendix A.
+
+The revised Executive Summary focuses on the project
+purpose, implemented architecture, principal
+achievements, and technical contribution.
+
+### Remaining Activities
+
+- Complete final MkDocs navigation.
+- Validate the documentation through a strict build.
+- Confirm GitHub Pages publication.
+- Complete the final technical presentation.
+- Review remaining deployment automation limitations.
+- Invalidate exposed demonstration credentials.
+- Release project-specific cloud resources when no
+  longer required.
+
+Complete non-interactive recreation of the entire
+cloud environment has not yet been independently
+demonstrated.
+
+### Overall Status — December 9, 2026
+
+The selected Jetstream2 weekly provider smoke tests
+were successfully executed and submitted.
+
+The individual Biometric Contracts application was
+implemented, deployed on Jetstream2, and independently
+verified through automated tests, database security
+checks, and live application smoke testing.
+
+The remaining priorities are final documentation
+publication, technical presentation, and responsible
+resource cleanup.
+
+---
+
+## Overall Development Status
 
 The Cloudmesh development environment has been configured and tested using separate Python virtual environments for different development and verification activities.
 
@@ -19,7 +286,7 @@ A separate Python 3.11.9 environment was retained for earlier development and ta
 
 On November 19, 2026, I independently reproduced 207 passing unit tests after integrating Khalidou Bass's conflict resolution for Chameleon Issue #123. The associated PR #132 was subsequently merged into the official `dev3` branch by Professor Gregor von Laszewski.
 
-### 1.1 Development Verification Summary
+### Development Verification Summary
 
 | Activity | Python Version | Result |
 |---|---|---|
@@ -40,6 +307,64 @@ On November 19, 2026, I independently reproduced 207 passing unit tests after in
 The testing results establish successful execution of the specified workflows. They do not constitute exhaustive production verification of every provider or deployment configuration.
 
 ---
+
+## 1. Week of November 30 – December 3, 2026
+
+### Local Cloud — Multipass
+
+Investigated a Windows Hyper-V/Multipass networking failure that produced `IP not available` during VM execution.
+
+Identified and corrected a Cloudmesh guest-command error-handling problem. The fix ensures failed guest execution raises `VMProviderError` instead of being interpreted as successful command output.
+
+**PR:** [#190 — Propagate Multipass Guest Execution Failures](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/190)
+
+**Verification:**
+- Multipass unit tests: 32 passed
+- VM CLI regression tests: 24 passed
+- Combined post-rebase verification: 56 passed
+
+**Status:** PR open; automated tests passed. The underlying Windows networking problem remains unresolved, and successful live guest execution was not confirmed.
+
+### Jetstream2
+
+Authenticated access to Jetstream2 was verified through Cloudmesh, and VM listing returned existing instances.
+
+The OpenStack provider unit-test suite also completed with 17 passing tests.
+
+**Status:** Provider access and listing verified. A complete new VM lifecycle smoke test has not been established for this reporting period.
+
+### Chameleon KVM@TACC
+
+Performed a live provisioning smoke test using a one-hour reservation.
+
+Cloudmesh reported successful VM creation, but the instance disappeared from subsequent provider queries.
+
+Read-only investigation using Nova instance-action records confirmed that the VM was deleted approximately one minute after creation, before the expected lease expiration.
+
+The CREATE and DELETE actions were attributed to different Keystone identities within the same OpenStack project.
+
+The initiating service or process remains unidentified.
+
+**Published Smoke-Test and Verification Evidence:**
+
+- [October 15 — Multipass Smoke-Test JSON/TXT Results](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/tree/main/swallace6/smoke)
+- [November 4 — Historical Multi-Cloud Lifecycle Verification](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/main/swallace6/smoke/multicloud-lifecycle-verification-swallace6-2026-11-04.md)
+- [December 2 — Provider Verification and Partial Smoke Tests](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/main/swallace6/smoke/provider-verification-swallace6-2026-12-02.md)
+- [December 2 Chameleon Incident Report](reports/2026-12-02-chameleon-kvm-tacc-incident.md)
+
+**Related work:** [Issue #123](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/123) and [merged PR #132](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/132).
+
+The original issue #123 deletion-safety fix remains present in `dev3`. The December 2 incident does not establish a regression.
+
+**Status:** Live VM provisioning confirmed; complete lifecycle test interrupted by premature deletion. Root cause unresolved.
+
+### Public Cloud and Smoke-Test Results
+
+No new AWS, Azure, or GCP smoke-test result has been verified for this reporting period.
+
+Links to any published results in `cloudmesh-ai/cloudmesh-ai-vm-results` must be added once their corresponding test artifacts have been confirmed.
+
+**Overall:** Completed a verified Multipass code contribution, Jetstream2 provider-access testing, and a documented Chameleon incident investigation. Full current-week smoke-test coverage across all required cloud categories remains incomplete.
 
 ## 2. Week of November 16–22, 2026
 
@@ -542,7 +867,7 @@ The implementation will continue to use synthetic test data.
 
 ## 6. Outstanding Activities
 
-The following activities remain open or require further verification:
+| Current-week live Chameleon smoke test | PARTIAL — VM provisioning verified; lifecycle interrupted by premature deletion |
 
 | Activity | Status |
 |---|---|
@@ -579,7 +904,8 @@ Previously completed tests remain documented as historical evidence. New weekly 
 - [GitHub Issue #99 — Python Compatibility](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/99)
 - [GitHub Issue #109 — WSL2 Manager](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/109)
 - [GitHub Issue #117 — Chameleon Doctor](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/117)
-
+- [October 15 — Published Multipass Smoke-Test Results](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/tree/main/swallace6/smoke)
+  
 ### Chameleon Collaboration
 
 - [Issue #123 — Unsafe Chameleon VM Deletion](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/123)
@@ -621,7 +947,7 @@ Future biometric application development will prioritize privacy, authorization 
 
 ---
 
-## 9. Overall Status — November 19, 2026
+## 9. Overall Status — November 19 Historical Summary
 
 The current reporting period establishes substantial progress across Cloudmesh provider development, collaborative DevOps work, proficiency demonstrations, and the individual biometric project.
 
