@@ -1,59 +1,26 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Biometric Consent | Research Prototype</title>
-  <link rel="stylesheet" href="/static/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biometric Contracts</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/static/styles.css">
+<script src="/static/workspace.js" defer></script>
 </head>
-
 <body>
-  <header class="container">
-    <div class="brand">BIOMETRIC / CONSENT</div>
-    <div class="label">Research Prototype · 2026</div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div class="label">Consent Management System</div>
-      <h1>Consent should be enforceable, not assumed.</h1>
-      <p class="intro">
-        A cloud-native approach to managing, verifying, and
-        auditing purpose-specific biometric consent.
-      </p>
-    </section>
-
-    <section class="features">
-      <article>
-        <div class="label">01 / Grant</div>
-        <h2>Record consent</h2>
-        <p>Document explicit authorization for a defined purpose.</p>
-      </article>
-
-      <article>
-        <div class="label">02 / Verify</div>
-        <h2>Evaluate permission</h2>
-        <p>Check whether processing is currently authorized.</p>
-      </article>
-
-      <article>
-        <div class="label">03 / Revoke</div>
-        <h2>Withdraw consent</h2>
-        <p>Prevent future authorized processing after withdrawal.</p>
-      </article>
-
-      <article>
-        <div class="label">04 / Audit</div>
-        <h2>Review decisions</h2>
-        <p>Examine permitted consent and authorization events.</p>
-      </article>
-    </section>
-  </main>
-
-  <footer class="container">
-    Educational prototype · Synthetic identities only ·
-    <a href="/docs">Technical API reference</a>
-  </footer>
-</body>
-</html>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<header class="top"><strong>Biometric Contracts</strong><div><span id="role">No active session</span><span class="warning">Synthetic data, not for real biometrics</span></div></header>
+<div class="layout">
+<aside><nav aria-label="Workspace"><button data-page="grant" disabled>Grant</button><button data-page="verify" disabled>Verify</button><button data-page="revoke" disabled>Revoke</button><button data-page="audit" disabled>Audit</button><hr><button data-page="session" aria-current="page">Session</button><a href="/docs">API reference</a></nav></aside>
+<main id="workspace" tabindex="-1">
+<section id="session" data-panel><h1>Session</h1><p>Authenticate with a demonstration bearer token. The API determines your identity and permissions.</p>
+<form id="login"><label for="token">Bearer token</label><input id="token" type="password" required autocomplete="off" spellcheck="false"><button>Authenticate</button></form>
+<p id="session-result" role="status" aria-live="polite">No active session.</p><h2>Authenticated demo sessions</h2><div id="sessions"></div><p class="hint">Tokens stay in this page's memory only. Reloading or clearing sessions removes them. Do not use real biometric data.</p><button id="clear" class="secondary" type="button">Clear all sessions</button></section>
+<section id="grant" data-panel hidden><h1>Grant consent</h1><p>Confirm the authenticated subject ID and select a purpose. A duplicate active consent is rejected.</p><form id="grant-form"><label for="grant-subject">Subject ID (authenticated)</label><input id="grant-subject" readonly class="mono"><label for="grant-purpose">Processing purpose</label><select id="grant-purpose"><option value="account-authentication">Account authentication</option><option value="advertising">Advertising</option></select><button>Submit consent</button></form><div id="grant-result" class="result" aria-live="polite" hidden></div></section>
+<section id="verify" data-panel hidden><h1>Verify permission</h1><p>Enter a synthetic subject ID and processing purpose. The API evaluates current authorization.</p><form id="verify-form"><label for="verify-subject">Subject ID</label><input id="verify-subject" required class="mono" spellcheck="false"><label for="verify-purpose">Processing purpose</label><select id="verify-purpose"><option value="account-authentication">Account authentication</option><option value="advertising">Advertising</option></select><button>Verify permission</button></form><div id="verify-result" class="result" aria-live="polite" hidden></div></section>
+<section id="revoke" data-panel hidden><h1>Revoke consent</h1><p>Find a consent record by ID, then confirm withdrawal. Verify again as the relying client to observe the denial.</p><form id="revoke-form"><label for="consent-id">Consent ID</label><input id="consent-id" class="mono" required spellcheck="false"><div class="actions"><button name="operation" value="read" class="secondary">Find record</button><button name="operation" value="revoke">Revoke consent</button></div></form><div id="revoke-result" class="result" aria-live="polite" hidden></div></section>
+<section id="audit" data-panel hidden><h1>Audit history</h1><p>Retrieve recorded events using an authenticated auditor session. Filters and sorting apply to the retrieved snapshot.</p><button id="audit-load">Load audit events</button><div id="audit-result" class="result" aria-live="polite" hidden></div><div id="audit-controls" hidden><div class="filters"><div><label for="filter-subject">Subject ID</label><input id="filter-subject" class="mono"></div><div><label for="filter-outcome">Outcome</label><select id="filter-outcome"><option value="">All</option><option value="allow">ALLOW</option><option value="deny">DENY</option></select></div><div><label for="filter-action">Action</label><select id="filter-action"><option value="">All</option></select></div></div><p id="audit-count" role="status"></p><div class="table-wrap" tabindex="0" aria-label="Scrollable audit events"><table><caption>Recorded audit events</caption><thead><tr id="audit-head"></tr></thead><tbody id="audit-body"></tbody></table></div></div></section>
+</main></div>
+<footer><span id="storage">Storage: unknown</span><span id="health">API liveness: checking</span><span id="build" class="mono">Build: unknown</span><button id="refresh-status" class="secondary">Refresh status</button></footer>
+</body></html>

@@ -9,6 +9,7 @@ rate limiting, durable storage, and protected audit infrastructure.
 from __future__ import annotations
 
 import os
+import hashlib
 import secrets
 from dataclasses import asdict
 from typing import Mapping
@@ -43,7 +44,8 @@ class VerifyRequest(BaseModel):
     purpose: str = Field(min_length=1)
 
 
-def create_app(*, service: ConsentService, token_principals: Mapping[str, Principal]) -> FastAPI:
+def create_app(*, service: ConsentService, token_principals: Mapping[str, Principal],
+               storage_backend: str = "unspecified") -> FastAPI:
     """Build the API from trusted, server-side credentials (never request JSON).
 
     The token registry is copied at startup; clients cannot supply their role,
@@ -59,9 +61,9 @@ def create_app(*, service: ConsentService, token_principals: Mapping[str, Princi
     registry = dict(token_principals)
     bearer = HTTPBearer(auto_error=False)
     app = FastAPI(
-        title="Biometric Consent & Audit (MVP 3)",
-        description="Local synthetic-data educational prototype; not production authentication.",
-        version="0.3.0",
+        title="Biometric Contracts | Consent and Audit API",
+        description="Synthetic-data educational prototype; restricted access only. Not production authentication.",
+        version="0.4.1",
     )
     
     app.mount("/static", StaticFiles(directory=Path(__file__).parent / "web"), name="static")
@@ -81,6 +83,29 @@ def create_app(*, service: ConsentService, token_principals: Mapping[str, Princi
             if secrets.compare_digest(authorization.credentials, expected_token):
                 return principal
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Unauthorized")
+
+    # A deterministic fingerprint of shipped source and web assets, not a Git SHA.
+    package_dir = Path(__file__).parent
+    digest = hashlib.sha256()
+    for item in sorted(list(package_dir.glob("*.py")) + list((package_dir / "web").glob("*"))):
+        if item.is_file():
+            digest.update(item.relative_to(package_dir).as_posix().encode("utf-8") + b"\0")
+            digest.update(item.read_bytes())
+            digest.update(b"\0")
+    build = digest.hexdigest()[:12]
+
+    @app.get("/favicon.ico", include_in_schema=False)
+    def favicon() -> FileResponse:
+        return FileResponse(package_dir / "web" / "favicon.ico", media_type="image/x-icon")
+
+    @app.get("/session", tags=["system"])
+    def session(actor: Principal = Depends(get_principal)) -> dict:
+        return {"actor_id": actor.actor_id, "role": actor.role.value,
+                "subject_id": actor.subject_id}
+
+    @app.get("/system/info", tags=["system"])
+    def system_info() -> dict[str, str]:
+        return {"storage": storage_backend, "build": build}
 
     def require_role(
         actor: Principal,
@@ -221,4 +246,5 @@ def create_demo_app() -> FastAPI:
     return create_app(
         service=service,
         token_principals=principals,
+        storage_backend=os.environ.get("BIOCONSENT_STORAGE", "memory"),
     )

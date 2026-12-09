@@ -60,7 +60,8 @@ def test_homepage_loads(api):
 
     assert response.status_code == 200
     assert "text/html" in response.headers["content-type"]
-    assert "Consent should be enforceable" in response.text
+    assert "Biometric Contracts" in response.text
+    assert 'src="/static/workspace.js"' in response.text
     assert 'href="/static/styles.css"' in response.text
 
 
@@ -175,3 +176,54 @@ def test_demo_app_requires_server_credentials(monkeypatch):
         monkeypatch.delenv(name, raising=False)
     with pytest.raises(RuntimeError):
         create_demo_app()
+
+
+def test_workspace_assets(api):
+    response = api.get("/static/workspace.js")
+    assert response.status_code == 200
+    assert "javascript" in response.headers["content-type"]
+    assert "/session" in response.text
+    assert "/verifications" in response.text
+    assert "/audit/events" in response.text
+    icon = api.get("/favicon.ico")
+    assert icon.status_code == 200
+    assert icon.content[:4] == bytes((0, 0, 1, 0))
+
+
+def test_session_requires_authentication(api):
+    assert api.get("/session").status_code == 401
+    assert api.get("/session", headers=auth("invalid-token")).status_code == 401
+
+
+@pytest.mark.parametrize("token,role,subject", [
+    ("fake-alice-token", "subject", "synthetic-alice"),
+    ("fake-client-token", "relying-client", None),
+    ("fake-admin-token", "administrator", None),
+    ("fake-auditor-token", "auditor", None),
+])
+def test_session_returns_trusted_identity(api, token, role, subject):
+    response = api.get("/session", headers=auth(token))
+    assert response.status_code == 200
+    assert set(response.json()) == {"actor_id", "role", "subject_id"}
+    assert response.json()["role"] == role
+    assert response.json()["subject_id"] == subject
+    assert token not in response.text
+
+
+def test_system_info_has_no_credentials(api):
+    response = api.get("/system/info")
+    assert response.status_code == 200
+    assert set(response.json()) == {"storage", "build"}
+    assert response.json()["storage"] == "unspecified"
+    assert len(response.json()["build"]) == 12
+    int(response.json()["build"], 16)
+
+
+def test_demo_storage_metadata(monkeypatch):
+    for i, name in enumerate(("BIOCONSENT_SUBJECT_TOKEN", "BIOCONSENT_CLIENT_TOKEN", "BIOCONSENT_AUDITOR_TOKEN")):
+        monkeypatch.setenv(name, str(i) * 32)
+    monkeypatch.delenv("BIOCONSENT_ADMIN_TOKEN", raising=False)
+    monkeypatch.setenv("BIOCONSENT_STORAGE", "memory")
+    monkeypatch.setenv("BIOCONSENT_SUBJECT_ID", "synthetic-metadata-test")
+    with TestClient(create_demo_app()) as client:
+        assert client.get("/system/info").json()["storage"] == "memory"
