@@ -1,0 +1,12 @@
+CREDENTIAL ROTATION VERIFICATION
+2026-12-09T14:26:08.097281+00:00
+PASS: Old SUBJECT rejected (401)
+PASS: New SUBJECT authenticated (200)
+PASS: Correct role: subject
+PASS: Old CLIENT rejected (401)
+PASS: New CLIENT authenticated (200)
+PASS: Correct role: relying-client
+PASS: Old AUDITOR rejected (401)
+PASS: New AUDITOR authenticated (200)
+PASS: Correct role: auditor
+ALL CREDENTIAL ROTATION CHECKS PASSED

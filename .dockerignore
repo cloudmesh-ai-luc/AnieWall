@@ -1,0 +1,16 @@
+**
+
+!Dockerfile
+!pyproject.toml
+!README.md
+!LICENSE
+
+!src/
+!src/biometric_consent/
+!src/biometric_consent/**
+
+!scripts/
+!scripts/verify-postgres-security.py
+
+**/__pycache__/
+**/*.pyc

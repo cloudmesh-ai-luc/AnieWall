@@ -1,105 +1,50 @@
 # Cloud-Native Biometric Consent and Audit Platform
 
-**A Secure, Auditable, Cloud-Based Consent Management System**
+## Biometric Contracts
 
-| Project Information | Details |
-|---|---|
-| **Student** | Stephanie Wallace |
-| **Course** | CS 388/488 — Cloud Computing, DevOps, and AI |
-| **Instructor** | Professor Gregor von Laszewski |
-| **GitHub Repository** | [cloudmesh-ai-luc/AnieWall](https://github.com/cloudmesh-ai-luc/AnieWall) |
-| **Original Proposal** | October 15, 2026 |
-| **Last Revised** | November 18, 2026 |
-| **Development Status** | MVP 1 implemented and tested; subsequent milestones in development |
-| **Current Pull Request** | [PR #4 — Biometric Consent Lifecycle Engine](https://github.com/cloudmesh-ai-luc/AnieWall/pull/4) |
+**Student:** Stephanie Wallace  
+**Course:** CS 388/488 — Cloud Computing, DevOps, and AI  
+**Instructor:** Professor Gregor von Laszewski  
+**Institution:** Loyola University Chicago  
+**Date:** December 9, 2026  
+**Status:** Implemented, deployed, and technically verified
+
+[GitHub Repository](https://github.com/cloudmesh-ai-luc/AnieWall)
 
 ---
 
-## Project Overview
+## 1. Executive Summary
 
-The **Cloud-Native Biometric Consent and Audit Platform** is a security-focused application designed to demonstrate how biometric consent can be transformed from a legal or administrative record into an enforceable technical control.
+The Cloud-Native Biometric Consent and Audit Platform investigates how biometric consent can be transformed from a documented administrative requirement into an enforceable and auditable technical authorization control.
 
-The platform will enable individuals to grant, verify, review, and revoke consent for specific biometric-processing purposes while generating auditable records of consent-related activities.
+The project addresses the challenge of ensuring that biometric-processing requests respect the purpose, validity, and withdrawal of an individual's consent while maintaining accountability throughout the consent lifecycle.
 
-It combines:
+The implemented platform integrates an authenticated FastAPI application, a deterministic Python consent engine,  a role-based browser interface, and transactional PostgreSQL storage. The application operates within a containerized environment deployed on a Jetstream2 OpenStack virtual machine provisioned using Cloudmesh.
 
-- **Cloud Computing:** Deployment of containerized services on a non-local cloud infrastructure.
-- **DevOps:** Reproducible installation, testing, infrastructure management, version control, and deployment automation.
-- **Cybersecurity:** Authentication, authorization, least-privilege access, encryption, audit integrity, and privacy safeguards.
-- **Artificial Intelligence:** LLM-assisted interpretation of consent-related language without delegating authorization decisions to AI.
-- **Biometric Privacy Research:** Consent lifecycle management informed by privacy law, technical standards, and the Biometric Contracts research.
+The implementation applies Cloud Computing through remote infrastructure provisioning, DevOps through reproducible deployment and independent technical verification, and
+Artificial Intelligence through assisted software engineering. Security principles are incorporated through role-based access control, least-privilege database permissions, restricted network exposure, and protected audit records.
 
-**Current implementation:** The first executable consent-management engine has been developed and validated locally using synthetic data. Its automated tests and demonstration confirm purpose-specific authorization, revocation, and in-memory audit behavior.
+The completed prototype demonstrates authenticated consent creation, purpose-specific authorization, revocation, administrator access restrictions, and persistent auditability within a functioning cloud environment.
 
-**Deployment clarification:** Professor Gregor's November 15 guidance requires the individual class project to run on at least one non-local cloud. The separate weekly `cloudmesh-ai-vm` assignments continue to require work across the prescribed providers.
+All demonstration data is synthetic, and the authorization mechanism remains independent of LLM inference.
 
----
+The project establishes a technical foundation for continued Biometric Contracts research into secure, enforceable, auditable, and distributed biometric consent governance.
 
-## Table of Contents
-
-1. [Abstract](#1-abstract)
-2. [Problem and Research Motivation](#2-problem-and-research-motivation)
-3. [Project Objectives](#3-project-objectives)
-4. [System Users and Roles](#4-system-users-and-roles)
-5. [Consent Lifecycle Management](#5-consent-lifecycle-management)
-6. [Cloud Architecture](#6-cloud-architecture)
-7. [Application Components and Repository Structure](#7-application-components-and-repository-structure)
-8. [Data Architecture and Consent Retention](#8-data-architecture-and-consent-retention)
-9. [LLM Integration and Model Safety](#9-llm-integration-and-model-safety)
-10. [Security Architecture and Threat Model](#10-security-architecture-and-threat-model)
-11. [Cloud Shared Responsibility and DevOps](#11-cloud-shared-responsibility-and-devops)
-12. [Implementation Roadmap](#12-implementation-roadmap)
-13. [Testing and Evaluation](#13-testing-and-evaluation)
-14. [Risks and Constraints](#14-risks-and-constraints)
-15. [Expected Deliverables](#15-expected-deliverables)
-16. [Relationship to Classroom Guidance](#16-relationship-to-classroom-guidance)
-17. [Repository Evidence and Documentation](#17-repository-evidence-and-documentation)
-18. [Current Project Status and Next Steps](#18-current-project-status-and-next-steps)
+Detailed verification results and supporting technical evidence are provided in [Appendix A](#appendix-a-verified-results-and-evidence).
 
 ---
 
-## 1. Abstract
+## 2. Problem Statement and Research Motivation
 
-Biometric systems increasingly rely on sensitive physiological or behavioral characteristics to identify and authenticate individuals. Although consent is often obtained before collecting biometric information, many systems lack reliable mechanisms to enforce the conditions of that consent throughout the data lifecycle.
+The project builds upon the ongoing Biometric Contracts research, which investigates the relationship between consent governance, privacy requirements, and technical enforcement in biometric systems.
 
-This project develops a **Cloud-Native Biometric Consent and Audit Platform** that demonstrates how consent can be expressed, evaluated, revoked, and audited through software-enforced controls.
-
-The proposed application combines a deterministic consent-management engine with authenticated interfaces, persistent storage, protected audit records, containerized deployment, and LLM-assisted interpretation of consent language.
-
-The platform will initially operate using synthetic subjects and simulated biometric-processing requests to avoid exposing real biometric information.
-
-The ultimate objective is to demonstrate that biometric consent can function as an **enforceable and auditable authorization requirement**, rather than simply a signed document or database entry.
-
----
-
-## 2. Problem and Research Motivation
-
-### 2.1 The Problem
-
-Traditional consent management frequently emphasizes obtaining and recording an individual's consent.
-
-However, recording consent does not necessarily guarantee that a system will respect its limitations.
-
-Important questions include:
-
-- How does a system establish whether consent remains valid?
-- How can processing be restricted to the precise purpose authorized?
-- What happens when an individual withdraws consent?
-- How can unauthorized applications or administrators be prevented from bypassing consent restrictions?
-- How can consent decisions be reconstructed during an audit?
-- How should retained audit evidence be reconciled with privacy and deletion requirements?
-
-These questions are particularly important in biometric applications because compromised biometric characteristics cannot readily be replaced like passwords.
-
-### 2.2 Research Question
+The central research question is:
 
 > How can we design biometric systems in which consent is not merely documented, but translated into enforceable technical controls that remain auditable throughout the data lifecycle?
 
-### 2.3 Research Foundation
+The prototype demonstrates how an application can evaluate whether a synthetic subject has authorized a particular processing purpose and whether that authorization remains valid at the time of verification.
 
-This project builds upon the ongoing **Biometric Contracts** research, which examines consent governance, technical enforceability, privacy safeguards, and the relationship between legal consent requirements and biometric-system implementation.
-
-Relevant regulatory and technical references include:
+Relevant research foundations include:
 
 - General Data Protection Regulation (GDPR)
 - Illinois Biometric Information Privacy Act (BIPA)
@@ -108,778 +53,884 @@ Relevant regulatory and technical references include:
 - ISO/IEC 24745 — Biometric information protection
 - ISO/IEC 23894 — Artificial intelligence risk management
 
-These references inform the system design. The educational prototype does not claim regulatory certification or complete legal compliance.
+These frameworks inform the design. The prototype does not claim regulatory certification or comprehensive legal compliance.
 
 ---
 
-## 3. Project Objectives
+## 3. Implemented System Architecture
 
-The project has eight primary objectives.
+The final deployment uses four architectural layers.
 
-| Objective | Description | Success Criterion |
-|---|---|---|
-| **Consent creation** | Allow subjects to authorize specific processing purposes | Valid purpose-specific consent is recorded |
-| **Consent verification** | Evaluate authorization before simulated processing | Deterministic `ALLOW` or `DENY` |
-| **Consent revocation** | Allow subjects to withdraw authorization | Subsequent requests are denied |
-| **Access control** | Separate subject, client, auditor, and administrator permissions | Unauthorized actions are rejected |
-| **Auditability** | Record relevant authorization and lifecycle events | Reviewable audit history |
-| **Cloud deployment** | Deploy the application on a non-local cloud | Running service with verified access and health checks |
-| **LLM integration** | Assist with interpreting consent language | Human-reviewed structured suggestions |
-| **DevOps automation** | Support reliable development and maintenance | Repeatable installation, tests, deployment, and documentation |
+| Layer | Implementation | Responsibility |
+| --- | --- | --- |
+| Presentation | HTML, CSS, JavaScript | Role-based operational interface |
+| Application | FastAPI and Python | Authentication and consent authorization |
+| Persistence | PostgreSQL 17 and Psycopg | Transactional consent and audit storage |
+| Infrastructure | Jetstream2, OpenStack, Docker Compose | Cloud execution and service isolation |
 
-The first four objectives and basic in-memory auditability are implemented in MVP 1.
-
-The remaining capabilities will be developed incrementally.
-
----
-
-## 4. System Users and Roles
-
-The platform distinguishes four principal actors.
-
-| Role | Responsibilities | Restrictions |
-|---|---|---|
-| **Data Subject** | Grant, inspect, and revoke their own consent | Cannot modify another subject's consent |
-| **Relying Client** | Verify whether a registered processing purpose is authorized | Cannot create or revoke consent |
-| **Administrator** | Maintain application services and infrastructure | Cannot override the subject's consent decisions |
-| **Auditor** | Review permitted consent and authorization events | Cannot modify consent or rewrite audit records |
-
-### 4.1 Separation of Duties
-
-The architecture separates infrastructure administration from biometric-consent authorization.
-
-For example, permission to restart a cloud virtual machine must not automatically grant permission to approve biometric processing.
-
-This distinction responds directly to Professor Gregor's concern about how administrators might exploit sensitive biometric data.
-
-### 4.2 Current Implementation Limitation
-
-MVP 1 uses programmatically created `Principal` objects to represent subjects, clients, and administrators.
-
-These objects are not yet connected to a real authentication mechanism.
-
-Therefore, **MVP 1 must not be exposed as a publicly accessible authorization API**.
-
-MVP 2 will introduce authenticated identities, trusted server-side role assignment, and subject-to-client authorization checks.
-
----
-
-## 5. Consent Lifecycle Management
-
-Consent lifecycle management is the core functionality of the platform.
-
-### 5.1 Lifecycle Stages
-
-The proposed lifecycle consists of six stages:
-
-1. **Grant:** A subject explicitly authorizes a registered purpose.
-2. **Record:** The platform records the consent and its relevant metadata.
-3. **Verify:** A relying client requests authorization for a processing operation.
-4. **Enforce:** The system permits or denies the operation based on deterministic policy rules.
-5. **Revoke:** The subject withdraws an existing authorization.
-6. **Audit:** Authorized auditors inspect permitted records of lifecycle activities.
-
-### 5.2 Consent Enforcement Workflow
+### 3.1 Deployment Architecture
 
 ```text
-Data Subject
-    |
-    v
-Grant Purpose-Specific Consent
-    |
-    v
-Consent Record Created
-    |
-    v
-Relying Client Requests Verification
-    |
-    v
-Consent Policy Engine
-    |
-    +-- Valid Subject and Authorized Purpose
-    |       |
-    |       v
-    |      ALLOW
-    |
-    +-- Missing, Invalid, or Revoked Consent
-            |
-            v
-           DENY
+LOCAL CLIENT ENVIRONMENT
 
-Relevant actions generate audit events.
+    Subject / Relying Client / Auditor
+                    |
+             Browser Interface
+             localhost:18000
+                    |
+             Encrypted SSH Tunnel
+                    |
+================================================
+JETSTREAM2 OPENSTACK CLOUD
+
+    Ubuntu 24.04 Virtual Machine
+    Docker Compose
+                    |
+    Application Container
+    Host loopback port 8000
+                    |
+    FastAPI Authentication Boundary
+                    |
+    Deterministic Consent Engine
+                    |
+    Transactional Storage Interface
+                    |
+    Restricted PostgreSQL Connection
+                    |
+    PostgreSQL 17 Container
+       |                    |
+    Consent Records      Audit Events
+       |                    |
+       +--------------------+
+                    |
+          Persistent Docker Volume
+================================================
+
+ENGINEERING TOOLCHAIN
+
+Cloudmesh | GitHub | pytest | Docker | Cline | LLMs
 ```
 
-The policy engine uses structured, deterministic authorization rules rather than relying on free-form LLM judgments.
+### 3.2 Architectural Boundaries
 
-### 5.3 MVP 1 Demonstration Results
+The application is accessed through an SSH tunnel rather than a publicly published application endpoint.
 
-The first executable demonstration was completed on November 18, 2026.
+The database container is not published to the VM's external network interface.
 
-```text
-Cloud-Native Biometric Consent and Audit — MVP 1
+Both services run on one cloud virtual machine. This is a containerized cloud prototype rather than a geographically distributed or highly available production deployment.
 
-All identifiers below are synthetic;
-no biometric data is stored.
+The architecture separates application authentication, consent enforcement, persistent storage, and infrastructure administration.
 
-Approved purpose before revocation:
-ALLOW (active-purpose-matched)
-
-Different purpose:
-DENY (no-consent)
-
-Approved purpose after revocation:
-DENY (revoked)
-
-Recorded audit events: 6
-```
-
-This demonstrates that authorization can depend on the current consent state and the exact intended purpose.
+LLMs belong to the engineering toolchain and are not part of the runtime authorization path.
 
 ---
 
-## 6. Cloud Architecture
+## 4. Application Design and Consent Lifecycle
 
-### 6.1 Deployment Strategy
+The application separates authenticated identities from user-supplied processing requests.
 
-The initial class project will prioritize **one non-local cloud deployment**.
+### 4.1 System Roles
 
-Chameleon is the preferred candidate, subject to available resources, access permissions, and successful infrastructure validation.
+| Role | Authorized Operations |
+| --- | --- |
+| Subject | Grant, inspect, and revoke own consent |
+| Relying client | Verify permission for registered purposes |
+| Auditor | Retrieve authorized audit records |
+| Application administrator | No consent override or audit-reading privileges |
 
-| Infrastructure | Proposed Use |
-|---|---|
-| **Local Windows environment** | Development, Git Bash, VS Code, Python tests, and debugging |
-| **Chameleon Cloud** | Preferred deployment environment for the containerized application |
-| **Docker** | Packaging the application and its supporting services |
-| **PostgreSQL** | Persistent consent and audit-related data |
-| **Jetstream LLM** | LLM-assisted development and optional consent-language interpretation |
-| **Cloudmesh `cmx vm`** | Infrastructure provisioning, inspection, and cleanup where supported |
-| **Kubernetes / Heat** | Optional extensions after a successful initial deployment |
+### 4.2 Consent Lifecycle
 
-This deployment strategy reflects Professor Gregor's instruction to simplify the class project while preserving the separate multi-provider assignments.
+1. A subject authenticates.
+2. The subject grants consent for a registered purpose.
+3. The consent record and associated audit event are committed.
+4. A relying client requests authorization.
+5. The engine evaluates the current consent state and purpose.
+6. The engine returns a deterministic ALLOW or DENY.
+7. The subject may withdraw consent.
+8. Subsequent verification evaluates the revoked state.
+9. Authorized auditors inspect recorded lifecycle events.
 
-### 6.2 Proposed System Architecture
+### 4.3 Demonstrated Authorization Decisions
 
-The following diagram represents the **target architecture**, not a claim that every component is already operational.
+| Scenario | Decision | Reason |
+| --- | --- | --- |
+| Active account authentication consent | ALLOW | `active-purpose-matched` |
+| Client requests advertising | DENY | `client-purpose-not-permitted` |
+| Previously authorized purpose after revocation | DENY | `revoked` |
+| Unauthorized administrator override | Rejected | Role restriction |
 
-```mermaid
-flowchart TB
-    SUBJECT["Data Subject"]
-    CLIENT["Relying Client"]
-    AUDITOR["Auditor"]
+Consent verification is not biometric recognition. It determines permission for a simulated processing operation before that operation is performed.
 
-    subgraph CLOUD["Non-Local Cloud — Chameleon Candidate"]
-        API["Authenticated FastAPI Service"]
-        ENGINE["Deterministic Consent Engine"]
-        DB[("PostgreSQL Consent Database")]
-        LOG[("Protected Audit Storage")]
-
-        API --> ENGINE
-        ENGINE --> DB
-        ENGINE --> LOG
-    end
-
-    SUBJECT --> API
-    CLIENT --> API
-    AUDITOR --> API
-
-    LLM["Jetstream LLM / Mock Adapter"]
-    API -. "Advisory suggestions only" .-> LLM
-
-    DEVOPS["Git, pytest, Docker, cmx vm"]
-    DEVOPS -. "Build, test and deploy" .-> CLOUD
-```
-
-### 6.3 Architectural Principles
-
-The architecture will follow these principles:
-
-- Separate application authentication from infrastructure permissions.
-- Enforce consent decisions through deterministic policy rules.
-- Restrict access to persistent consent records.
-- Protect audit events from unauthorized modification.
-- Use encryption for sensitive data in transit and at rest.
-- Keep external LLM services outside the final authorization decision.
-- Use reproducible deployment and testing workflows.
+An external relying application must actually respect the returned decision for enforcement to be effective.
 
 ---
 
-## 7. Application Components and Repository Structure
+## 5. Source Code Architecture
 
-### 7.1 Main Application Components
+The implementation separates business logic, HTTP interfaces, storage, deployment, and verification.
 
-The application will be organized into independently testable components.
+| Source Component | Responsibility |
+| --- | --- |
+| `src/biometric_consent/consent.py` | Deterministic consent policies |
+| `src/biometric_consent/api.py` | FastAPI authentication and endpoints |
+| `src/biometric_consent/storage.py` | Storage and transaction contracts |
+| `src/biometric_consent/memory_store.py` | In-memory storage implementation |
+| `src/biometric_consent/postgres_store.py` | Transactional PostgreSQL implementation |
+| `src/biometric_consent/config.py` | Storage configuration |
+| `src/biometric_consent/web/` | Browser-based operational interface |
+| `migrations/mvp3/` | Database schema, roles, and privileges |
+| `Dockerfile` | Application container packaging |
+| `compose.yaml` | Application and database orchestration |
+| `scripts/` | Provisioning and verification procedures |
+| `tests/` | Automated application and integration tests |
 
-| Component | Function | Development Stage |
-|---|---|---|
-| Consent Engine | Grant, verify, and revoke consent | MVP 1 |
-| Audit Engine | Record consent and authorization events | Basic version in MVP 1 |
-| Authentication API | Verify subjects, clients, and auditors | MVP 2 |
-| Persistent Storage | Store consent and supporting metadata | MVP 3 |
-| Protected Audit Storage | Maintain durable, restricted audit records | MVP 3 |
-| Containerized Deployment | Package and deploy services | MVP 4 |
-| LLM Adapter | Interpret or suggest consent-related purpose mappings | MVP 5 |
+### 5.1 Application Programming Interface
 
-### 7.2 Repository Organization
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Application liveness |
+| GET | `/system/info` | Storage backend and source fingerprint |
+| GET | `/session` | Authenticated identity and role |
+| POST | `/consents` | Create consent |
+| GET | `/consents/{id}` | Retrieve consent |
+| POST | `/consents/{id}/revoke` | Withdraw consent |
+| POST | `/verifications` | Evaluate processing authorization |
+| GET | `/audit/events` | Retrieve audit history |
 
-The project follows the structure recommended in the Cloud Computing and DevOps course.
+Authentication uses demonstration bearer credentials mapped to trusted server-side identities.
+
+The client cannot assign its own role by submitting a role value in a request.
+
+### 5.2 Repository Structure
 
 ```text
 AnieWall/
 |
 |-- assignments/
 |   |-- STATUS.md
+|   |-- reports/
+|       |-- evidence/
 |
 |-- project/
 |   |-- project.md
-|   |-- 2026-11-18-scope-and-feedback.md
 |   |-- presentation/
 |
 |-- docs/
-|   |-- mvp1-consent-lifecycle.md
-|   |-- cloud-security-shared-responsibility.md
+|   |-- index.md
+|   |-- architecture.md
+|   |-- security.md
+|   |-- project/
+|       |-- project.md
 |
 |-- src/
 |   |-- biometric_consent/
+|       |-- api.py
 |       |-- consent.py
+|       |-- config.py
 |       |-- demo.py
+|       |-- storage.py
+|       |-- memory_store.py
+|       |-- postgres_store.py
+|       |-- web/
 |
+|-- migrations/
+|   |-- mvp3/
+|
+|-- deploy/
+|   |-- postgres/
+|
+|-- scripts/
 |-- tests/
-|   |-- test_consent.py
-|
+|-- Dockerfile
+|-- compose.yaml
 |-- Makefile
 |-- mkdocs.yml
 |-- pyproject.toml
 |-- README.md
 ```
 
-Future modules will be introduced for FastAPI endpoints, database models, migrations, cloud deployment, and LLM integration.
+---
 
-The `cloudmesh-ai-llm-mock` project provides a reference for mocking an external service and testing behavior without requiring a live cloud model.
+## 6. Persistent Data Architecture
+
+PostgreSQL was selected to support durable storage, transaction management, database role separation, concurrency controls, and explicit access privileges.
+
+The in-memory implementation remains available for isolated development and repeatable testing.
+
+### 6.1 Transactional Consistency
+
+Consent operations and their corresponding audit events are committed within the same transaction.
+
+If an audit operation fails, the associated transaction can be rolled back rather than leaving an incomplete consent lifecycle record.
+
+PostgreSQL advisory transaction locks serialize cooperating consent transactions. Database constraints also prevent duplicate active consent records.
+
+The implementation was tested for:
+
+- Concurrent consent grants.
+- Duplicate active consent rejection.
+- Idempotent revocation.
+- Transaction rollback.
+- Shared storage across service instances.
+- Audit-event persistence.
+
+### 6.2 Consent Records
+
+Consent records contain structured information necessary to evaluate the authorization state, including:
+
+- Consent identifier.
+- Synthetic subject identifier.
+- Approved processing purpose.
+- Creation timestamp.
+- Revocation timestamp.
+
+### 6.3 Audit Records
+
+Audit records provide evidence of consent-related operations and authorization decisions.
+
+They contain structured information concerning the action, actor, role, subject, purpose, outcome, reason, and relevant timestamps.
+
+The audit mechanism supports reconstruction of the consent lifecycle without storing actual biometric samples.
+
+### 6.4 Persistence Boundary
+
+The PostgreSQL database uses a named Docker volume.
+
+The live cloud verification confirmed that consent state, revocation timestamps, and audit history survived application and database container restarts.
+
+Recovery following complete VM or storage loss has not been demonstrated.
 
 ---
 
-## 8. Data Architecture and Consent Retention
+## 7. Cloud Computing Implementation
 
-### 8.1 Current Implementation
+### 7.1 Deployment Environment
 
-MVP 1 stores consent records and audit events in memory.
+| Component | Configuration |
+| --- | --- |
+| Cloud provider | Jetstream2 |
+| Infrastructure platform | OpenStack |
+| Provisioning framework | Cloudmesh |
+| Instance flavor | m3.small |
+| Guest operating system | Ubuntu 24.04 |
+| Application runtime | Python 3.15.2 |
+| Database | PostgreSQL 17 |
+| Database driver | Psycopg 3.3.10 |
+| Container orchestration | Docker Compose |
+| Application access | SSH local port forwarding |
 
-Each consent record represents information such as:
+### 7.2 Cloudmesh Infrastructure Management
 
-- Consent identifier
-- Synthetic subject identifier
-- Approved purpose
-- Consent status
-- Relevant timestamps
-- Associated lifecycle events
+Cloudmesh provided the infrastructure-management layer. The project used its Jetstream provider to provision the cloud virtual machine.
 
-All records are lost when the application process terminates.
+The application deployment is independently verifiable through the cloud VM, Docker Compose, HTTP endpoints, and database-backed lifecycle tests.
 
-No real biometric images, fingerprints, facial templates, or iris templates are stored.
+### 7.3 Containerization
 
-### 8.2 Planned Persistent Storage
+The Dockerfile packages the application and its runtime dependencies into a container image.
 
-MVP 3 will introduce PostgreSQL for persistent consent records.
+Docker Compose coordinates the application and PostgreSQL services, including:
 
-The planned database design will support:
+- Service dependencies.
+- Container health checks.
+- Externalized environment configuration.
+- Internal service communication.
+- Restricted host-port publication.
+- Persistent database storage.
 
-- Subject and relying-client references
-- Registered processing purposes
-- Consent grants and revocations
-- Controlled access to audit metadata
-- Database role separation
-- Schema migrations and backup procedures
-- Consistent authorization decisions across service restarts
+The application container operates independently of the database container, allowing controlled application replacement without restarting PostgreSQL.
 
-### 8.3 Revocation and Retention
+### 7.4 Deployment Scope
 
-Revocation must prevent further authorized processing under the withdrawn consent.
+The original proposal considered Chameleon, Azure, and multi-cloud deployment.
 
-However, audit evidence may need to be preserved for accountability and dispute resolution.
+The final implementation prioritized one verified non-local cloud environment, consistent with the simplified class project scope.
 
-The design must therefore distinguish between:
-
-1. Data that should no longer be processed after revocation.
-2. Data that must be deleted under applicable retention requirements.
-3. Limited audit evidence that may need to be retained under a lawful and documented retention policy.
-
-Access to retained audit records must remain restricted.
-
----
-
-## 9. LLM Integration and Model Safety
-
-### 9.1 Role of Artificial Intelligence
-
-The LLM will support the application through advisory functions such as:
-
-- Identifying possible consent purposes from natural-language statements.
-- Highlighting ambiguous or incomplete consent descriptions.
-- Suggesting clearer consent wording.
-- Explaining authorization outcomes in understandable language.
-- Supporting code review, testing, and documentation development.
-
-### 9.2 Authorization Boundary
-
-**The LLM will not independently grant, revoke, or approve biometric consent.**
-
-Its outputs must be validated before being incorporated into structured policy records.
-
-The final authorization decision remains the responsibility of the deterministic consent engine.
-
-### 9.3 Mock Service Integration
-
-The Cloudmesh LLM mock-service approach will guide the design of a predictable testing environment.
-
-This is important because tests should remain reproducible even when a live model endpoint is unavailable.
-
-The implementation will compare expected structured results against model-generated suggestions and document any errors requiring human correction.
-
-### 9.4 Current Progress
-
-Jetstream LLM inference has already been demonstrated in separate course activities using Cline and Python.
-
-However, the LLM has not yet been integrated into the biometric consent application.
-
-That integration remains a future milestone.
+Azure and Chameleon are not part of the final application deployment.
 
 ---
 
-## 10. Security Architecture and Threat Model
+## 8. Security Architecture and Administrator Misuse
 
-Security is a central requirement because biometric consent systems may ultimately protect highly sensitive personal information.
+The security model separates application authorization, database privileges, and infrastructure administration.
 
-The project will apply a defense-in-depth approach.
+### 8.1 Implemented Controls
 
-### 10.1 Security Objectives
+- Trusted server-side identity and role mapping.
+- Purpose-specific deterministic authorization.
+- Denial of unauthorized consent operations.
+- Restricted application database roles.
+- Transactional consent and audit recording.
+- Prevention of duplicate active consent records.
+- Restricted database modification privileges.
+- Revocation and reactivation safeguards.
+- Loopback-only application port publication.
+- Database isolation from external port publication.
+- Non-root application container execution.
+- Externalized credentials excluded from source control.
+- Synthetic data throughout the demonstration.
 
-The system will be designed to provide:
+### 8.2 Database Audit Protection
 
-- Identity authentication
-- Role-based authorization
-- Least-privilege access
-- Purpose-specific processing restrictions
-- Secure credential management
-- Protected consent records
-- Encryption in transit and at rest
-- Audit logging and integrity safeguards
-- Revocation enforcement
-- Secure deployment configuration
-- Dependency and code security checks
+The restricted application database role can read and append audit events but cannot update, delete, or truncate them.
 
-### 10.2 Threat Model
+Consent modification is restricted to permitted revocation operations.
 
-| Threat | Proposed Mitigation |
-|---|---|
-| Unauthorized consent creation | Subject authentication and server-side authorization |
-| Administrator consent override | Separation of duties and explicit authorization restrictions |
-| Unauthorized access to subject records | Least-privilege roles and restricted database access |
-| Processing for unapproved purposes | Exact purpose matching and default denial |
-| Continued processing after revocation | Current-state verification and transactional revocation |
-| Audit-log manipulation | Restricted writers, integrity checks, and protected storage |
-| Credential exposure | Secret management outside source control |
-| Network interception | TLS and appropriately configured cloud security groups |
-| LLM hallucination or manipulation | Structured validation and deterministic authorization |
-| Insecure deployment | Container hardening, restricted interfaces, and automated security tests |
+Database safeguards prevent unauthorized reactivation and revocation timestamp modification.
 
-### 10.3 Administrator Access and Biometric Protection
+The live security checks used a restricted test database role with the corresponding schema and privilege configuration.
 
-An important design concern raised by Professor Gregor is whether an administrator could exploit privileged infrastructure access to obtain biometric information.
+### 8.3 Administrator Misuse
 
-The system will address this through:
+An application administrator cannot override consent or retrieve restricted audit records through the API.
 
-- Separation of infrastructure and application responsibilities.
-- Restricted database access.
-- Encryption and key-management controls.
-- Minimal exposure of sensitive information.
-- Audit trails for privileged operations.
-- Explicit denial of administrator consent overrides.
-- Additional infrastructure-level restrictions where technically feasible.
+However, a fully privileged VM administrator or PostgreSQL superuser remains outside this application security boundary.
 
-**Important limitation:** Application-level authorization alone cannot guarantee protection against a fully privileged infrastructure administrator. Stronger protections require careful key management, infrastructure isolation, and an explicit trust model.
+The audit architecture is privilege-protected, not cryptographically immutable against all infrastructure administrators.
 
-### 10.4 Secret Management
+This distinction addresses the concern raised during classroom discussions regarding the potential misuse of privileged administrative access.
 
-Credentials must not be stored in GitHub or embedded directly in source code.
+### 8.4 Threat Model
 
-The application will use appropriately protected local configuration under `~/.config/...` or a cloud-managed secrets mechanism.
+| Threat | Implemented Mitigation | Remaining Limitation |
+| --- | --- | --- |
+| Unauthorized consent creation | Authenticated subject role | Demonstration credentials |
+| Processing for an unapproved purpose | Deterministic purpose checks | External clients must respect decisions |
+| Processing after revocation | Current-state verification | External processing is simulated |
+| Duplicate active consent | Database uniqueness constraint | No distributed database deployment |
+| Audit modification | Restricted database privileges | Superusers remain trusted |
+| Administrator override | Application role enforcement | VM administrators retain infrastructure privileges |
+| Credential exposure | Externalized configuration and rotation procedures | Production secrets management not implemented |
+| Network exposure | SSH tunneling and loopback port publication | Public HTTPS deployment not implemented |
+| LLM-generated authorization errors | LLM excluded from authorization path | Runtime advisory integration remains future work |
 
-Private keys, API tokens, `.env` files containing secrets, and real biometric data must never be committed.
+### 8.5 Credential Management
+
+Demonstration credentials are supplied through environment configuration outside source control.
+
+Following an accidental credential disclosure during development, three demonstration tokens were rotated and the application container recreated.
+
+The first rotation was verified by confirming that the old tokens returned HTTP 401 and their replacements authenticated with the correct roles.
+
+A subsequent disclosure in development conversation was identified, and another rotation was deferred.
+
+These demonstration credentials must not be reused for production purposes and should be rotated or invalidated before any broader access is permitted.
+
+### 8.6 Cloud Shared Responsibility
+
+The infrastructure provider supplies the underlying cloud computing environment.
+
+The application developer remains responsible for application authentication, authorization, guest operating system configuration, application security, database access restrictions, credential management, and consent enforcement.
+
+The project therefore treats cloud infrastructure security and application security as related but distinct responsibilities.
 
 ---
 
-## 11. Cloud Shared Responsibility and DevOps
+## 9. DevOps and Reproducibility
 
-### 11.1 Cloud Shared Responsibility
+The engineering workflow combines:
 
-Professor Abuhamad's Cloud Security lecture introduced the division of responsibilities between cloud infrastructure providers and application developers.
+- Git and GitHub version control.
+- Incremental implementation and regression checkpoints.
+- Isolated Python virtual environments.
+- Automated pytest verification.
+- Explicit PostgreSQL migrations.
+- Docker-based application packaging.
+- Docker Compose service configuration.
+- Cloudmesh infrastructure provisioning.
+- Live application smoke testing.
+- Timestamped verification evidence.
+- SHA-256 evidence integrity manifests.
+- MkDocs technical documentation.
 
-For the proposed IaaS deployment, the responsibilities can be summarized as follows.
-
-| Responsibility | Infrastructure Provider | Application Developer |
-|---|---|---|
-| Physical data-center security | Primary responsibility | No direct control |
-| Underlying physical hardware | Primary responsibility | No direct control |
-| Guest operating system | Limited provider support | Configuration and hardening |
-| Application code | Not responsible | Primary responsibility |
-| User authentication | Not responsible for custom application users | Primary responsibility |
-| Consent enforcement | Not responsible | Primary responsibility |
-| Data access controls | Shared underlying capabilities | Policy design and implementation |
-| Network security groups | Provides mechanisms | Configures required restrictions |
-| Application audit records | Provides infrastructure capabilities | Implements and protects records |
-| Secret and encryption-key management | May provide services | Responsible for correct application use |
-
-These responsibilities must be checked against the actual chosen cloud service and deployment model.
-
-### 11.2 DevOps Workflow
-
-The development process will use:
-
-- Git and GitHub for version control.
-- Feature branches and pull requests for controlled changes.
-- Python virtual environments for dependency isolation.
-- `pytest` for repeatable automated tests.
-- Makefiles for standardized development commands.
-- Docker for deployment packaging.
-- Cloudmesh tooling for supported infrastructure lifecycle activities.
-- MkDocs for technical documentation.
-- Screenshots and terminal evidence for demonstrations.
-
-### 11.3 Current Local Verification Commands
+### 9.1 Reproducible Development Commands
 
 ```bash
-cd ~/work/AnieWall
-
-source .venv/Scripts/activate
-
-python -m pip install -e '.[dev]'
-
+python -m pip install -e ".[dev,docs]"
 python -m pytest -q
-
-python -m biometric_consent.demo
-
 python -m pip check
+python -m mkdocs build --strict
 ```
 
-### 11.4 Separate Cloudmesh VM Assignments
+The full PostgreSQL integration suite requires the separately configured test database and restricted test role.
 
-Weekly `cloudmesh-ai-vm` development tasks remain distinct from this project.
+### 9.2 Deployment and Health Inspection
 
-Those tasks continue to involve provider development, testing, LLM-assisted review, and cross-provider regression verification on the required development branch.
+```bash
+sudo docker compose ps
+```
 
-Completing those assignments does not establish that the biometric application has already been deployed to those cloud providers.
+```bash
+curl --fail --silent http://127.0.0.1:8000/health
+```
 
----
+```bash
+curl --fail --silent http://127.0.0.1:8000/system/info
+```
 
-## 12. Implementation Roadmap
+The repository includes deployment configuration, database initialization scripts, and verification procedures.
 
-Development will follow six incremental milestones.
+The full deployment requires cloud access, SSH configuration, Docker, and privately generated environment credentials.
 
-| Milestone | Deliverable | Current Status |
-|---|---|---|
-| **MVP 1** | Deterministic Consent Lifecycle Engine | Completed locally; PR #4 open |
-| **MVP 2** | Authenticated FastAPI Consent Service | Not started |
-| **MVP 3** | PostgreSQL Persistence and Protected Audit Storage | Not started |
-| **MVP 4** | Docker and Non-Local Cloud Deployment | Not started |
-| **MVP 5** | LLM Consent-Language Adapter and Mock Service | Planned |
-| **MVP 6** | Final Documentation, Security Evaluation, and Presentation | Planned |
+### 9.3 Implementation Milestones
 
-### MVP 1 — Consent Lifecycle Engine
+| Milestone | Implementation | Status |
+| --- | --- | --- |
+| MVP 1 | Deterministic consent lifecycle engine | Completed |
+| MVP 2 | Authenticated FastAPI application | Completed |
+| MVP 3 | PostgreSQL persistence and protected audit storage | Completed |
+| MVP 4 | Containerized Jetstream2 deployment | Completed |
+| Final enhancement | Role-based operational interface and cloud revalidation | Completed |
+| Runtime LLM adapter | Consent-language interpretation | Deferred to future research |
+| Final delivery | Technical documentation and classroom walkthrough | In progress |
 
-**Completed:**
+### 9.4 Version Control and Recovery Checkpoints
 
-- Consent creation and verification
-- Exact-purpose authorization
-- Consent revocation
-- Basic access restrictions
-- In-memory audit events
-- Automated lifecycle tests
-- Executable synthetic-data demonstration
+Git feature branches and verification tags were used to preserve independently tested implementation milestones.
 
-**Verified results:** 21 consent-specific tests and 22 total project tests passed locally.
+The original verified MVP 4 checkpoint remains available through the `mvp4-verified` tag.
 
-### MVP 2 — Authenticated FastAPI Service
+The final interface implementation was subsequently tested locally and redeployed to Jetstream2.
 
-**Planned implementation:**
-
-- API endpoints for consent grant, verification, and revocation
-- Authentication of subjects and relying clients
-- Trusted server-side role assignment
-- Subject-to-client authorization checks
-- Request validation and structured error responses
-- API integration and security tests
-
-### MVP 3 — Persistent Data and Audit System
-
-**Planned implementation:**
-
-- PostgreSQL database
-- Schema migrations
-- Transactional revocation
-- Protected audit storage
-- Database access restrictions
-- Persistence and recovery testing
-
-### MVP 4 — Cloud Deployment
-
-**Planned implementation:**
-
-- Docker packaging
-- Deployment to one non-local cloud
-- Secure network configuration
-- Health and connectivity checks
-- Infrastructure provisioning and cleanup
-- Deployment screenshots and documentation
-
-### MVP 5 — LLM Integration
-
-**Planned implementation:**
-
-- Jetstream-compatible inference adapter
-- Mock-service implementation for testing
-- Consent-language interpretation
-- Structured output validation
-- Human confirmation of suggested purposes
-- Security and failure-mode evaluation
-
-### MVP 6 — Final Demonstration and Documentation
-
-**Planned implementation:**
-
-- Complete architecture documentation
-- Test and evaluation results
-- Threat-model review
-- Cloud deployment evidence
-- Final presentation
-- Reproducible installation and demonstration guide
-- Known limitations and future research directions
+Evidence was archived separately from the tested application source so that documentation updates do not alter the identity of the verified application revision.
 
 ---
 
-## 13. Testing and Evaluation
+## 10. Testing and Technical Validation
 
-The project will combine automated testing, negative security cases, and live demonstrations.
+Three distinct verification categories were used.
 
-### 13.1 MVP 1 Test Results
+### 10.1 Automated Regression and Integration Testing
 
-| Test Category | Verified Result |
-|---|---|
-| Consent grant and verification | Passed |
-| Unapproved purpose denial | Passed |
-| Revocation enforcement | Passed |
-| Unauthorized-client restrictions | Passed |
-| Administrator restrictions | Passed |
-| Audit-event generation | Passed |
-| Consent-specific automated tests | **21 passed** |
-| Full project regression tests | **22 passed** |
-| Dependency verification | No broken requirements found |
+The final local suite completed with:
 
-These results were observed locally on November 18, 2026.
+```text
+101 passed in 12.10s
+Exit code: 0
+```
 
-### 13.2 Future Integration Tests
+The suite includes consent lifecycle behavior, authentication, API validation, storage contracts, concurrency, transaction rollback, and PostgreSQL integration.
 
-Later milestones will test:
+### 10.2 Live Cloud Database Security Verification
 
-- Authentication failures
-- Cross-subject authorization attempts
-- API input validation
-- Concurrent consent updates
-- Persistence after application restart
-- Database access restrictions
-- Audit integrity
-- Cloud connectivity and service health
-- Recovery after service interruption
-- LLM error handling and invalid suggestions
+Sixteen checks passed against the PostgreSQL deployment using the restricted test database role.
 
-### 13.3 Final Demonstration Acceptance Criteria
+These included:
 
-The final system should demonstrate that:
+- Restricted database connection.
+- Consent and audit insertion.
+- Duplicate active consent rejection.
+- Unauthorized subject identity modification.
+- Consent deletion and truncation restrictions.
+- Audit modification, deletion, and truncation restrictions.
+- Authorized revocation.
+- Unauthorized reactivation rejection.
+- Revocation timestamp protection.
+- Database owner role assumption restrictions.
+- Unauthorized schema creation restrictions.
+- Synthetic test-record rollback.
 
-1. A subject grants consent for a registered purpose.
-2. An authorized client receives `ALLOW`.
-3. An unrelated purpose receives `DENY`.
-4. The subject revokes previously granted consent.
-5. Subsequent verification returns `DENY`.
-6. Unauthorized administrators cannot change consent through the application.
-7. Authorized auditors can inspect permitted audit events.
-8. Persistent consent state survives application restart.
-9. The application runs on a non-local cloud.
-10. LLM output remains advisory and cannot override consent policy.
+```text
+ALL 16 DATABASE SECURITY CHECKS PASSED
+Exit code: 0
+```
 
-Each result should be supported by code, tests, screenshots, or a documented demonstration.
+### 10.3 Live Cloud Application Smoke Testing
 
----
+The final cloud smoke test was executed on December 9, 2026, against the deployed Jetstream2 application.
 
-## 14. Risks and Constraints
+All 21 checks passed in 5.77 seconds with exit code 0.
 
-| Risk or Constraint | Planned Response |
-|---|---|
-| Limited cloud resources | Prefer a modest single-cloud deployment |
-| Chameleon access or lease limitations | Validate access early and document an approved alternative |
-| Security complexity | Implement controls incrementally with negative tests |
-| Administrator privilege abuse | Define explicit trust boundaries and evaluate infrastructure access |
-| Persistent-data consistency | Test transactions, revocation, and recovery |
-| Sensitive information exposure | Use synthetic data and restrictive access controls |
-| LLM inaccuracies | Validate outputs and require human confirmation |
-| Dependency conflicts | Use isolated environments and dependency checks |
-| Deployment failures | Maintain reproducible procedures and cleanup commands |
-| Time constraints | Prioritize an executable, secure core over unnecessary infrastructure complexity |
+The verification included:
 
-The final implementation will clearly distinguish verified capabilities from proposed future work.
+- Restricted database connectivity.
+- Live application availability.
+- Homepage and stylesheet availability.
+- Unauthenticated request rejection.
+- Authenticated consent creation.
+- Authorized and unauthorized processing decisions.
+- Duplicate consent rejection.
+- Administrator override and audit-access rejection.
+- Application restart persistence.
+- Consent revocation enforcement.
+- Database restart persistence.
+- Preservation of audit history and revocation timestamps.
 
----
+```text
+Total checks passed: 21
+Elapsed seconds: 5.77
+ALL LIVE CLOUD APPLICATION SMOKE CHECKS PASSED
+Exit code: 0
+```
 
-## 15. Expected Deliverables
+### 10.4 Testing Methodology
 
-The completed class project is expected to include:
+| Testing Category | Purpose |
+| --- | --- |
+| Unit testing | Validate individual software components |
+| Regression testing | Detect unintended behavior changes |
+| Integration testing | Validate interactions between application and database components |
+| Security testing | Verify authentication, authorization, and database restrictions |
+| Live smoke testing | Verify essential behavior in the deployed cloud environment |
+| Manual browser testing | Validate the authenticated operational interface |
 
-- A functioning biometric consent-management application.
-- Authenticated consent-management interfaces.
-- Persistent consent and audit-related data storage.
-- Security and privacy architecture documentation.
-- A containerized deployment on one non-local cloud.
-- An LLM-assisted component with independent mock testing.
-- Automated tests and reproducible execution commands.
-- GitHub commits and development history.
-- MkDocs documentation and system diagrams.
-- Terminal screenshots showing functional and security verification.
-- A final project presentation with implementation results and limitations.
+Automated component tests and live deployment smoke tests address different technical risks.
 
-Videos are not required for the current screenshot-based project evidence plan unless Professor Gregor provides a separate instruction.
+A successful unit test alone does not establish that a cloud deployment operates correctly.
 
----
+### 10.5 Verified Application Revision
 
-## 16. Relationship to Classroom Guidance
+```text
+65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1
+```
 
-This project incorporates relevant academic and technical feedback from multiple sources.
+The application's source fingerprint returned by the deployed API is:
 
-### Professor Gregor von Laszewski — Cloud Computing and DevOps
+```text
+738373f0efd7
+```
 
-Key guidance incorporated:
+The source fingerprint identifies packaged application files and is not a Git commit hash.
 
-- Prioritize a working executable application.
-- Use a single non-local cloud for the individual project.
-- Continue the separate multi-provider VM assignments.
-- Demonstrate LLM integration and review model-generated suggestions.
-- Explain how administrators might exploit sensitive information.
-- Use modular architecture, clear documentation, and reproducible development processes.
-- Consider Chameleon and Heat orchestration where appropriate, without assuming they are required or available.
+### 10.6 Evidence Integrity
 
-### Professor Abuhamad — Computer and Cloud Security
+The final deployment evidence includes a SHA-256 manifest to support verification of the archived files.
 
-Relevant concepts include:
+Windows and Linux line-ending differences were normalized before the final evidence hashes were generated.
 
-- Cloud shared responsibility
-- Network security groups
-- Least-privilege access
-- Defense in depth
-- Identity and access management
-- Secure infrastructure configuration
-- Encryption and key management
-- Security monitoring and auditability
-
-### Kbass Project Reference
-
-The Kbass repository provides useful examples of:
-
-- Modular project organization
-- Incremental development
-- Clear documentation
-- Working implementation evidence
-- Repeatable technical workflows
-
-Reference: [Kbass Project](https://github.com/cloudmesh-ai-luc/kbass/tree/main/project)
-
-### Sam Stewart Project Reference
-
-Sam Stewart's project provides examples of:
-
-- Clear presentation structure
-- Explicit technical objectives
-- Architecture communication
-- Implementation milestones
-- Acceptance criteria
-- Security and deployment evidence
-
-Reference: [Sam Stewart Project](https://github.com/cloudmesh-ai-luc/sstewart/tree/main/project)
-
-These projects serve as structural and presentation references. The biometric platform maintains its own independent research objectives, architecture, and source code.
+The original raw evidence was retained separately.
 
 ---
 
-## 17. Repository Evidence and Documentation
+## 11. Responsible Use of Artificial Intelligence
 
-### Implementation and Project Records
+Cline, Gemma 4, and ChatGPT supported implementation, technical analysis, debugging, test preparation, and documentation.
 
-| Resource | Description |
-|---|---|
-| [PR #4 — Consent Lifecycle MVP 1](https://github.com/cloudmesh-ai-luc/AnieWall/pull/4) | First executable consent-management implementation |
-| [Consent Lifecycle Documentation](../docs/mvp1-consent-lifecycle.md) | MVP 1 behavior and verification |
-| [Cloud Security Documentation](../docs/cloud-security-shared-responsibility.md) | Shared-responsibility model and security considerations |
-| [Project Scope and Feedback](2026-11-18-scope-and-feedback.md) | November 18 development decisions |
-| [Assignment Status](../assignments/STATUS.md) | Course activities, progress, and evidence |
-| [Main Repository](https://github.com/cloudmesh-ai-luc/AnieWall) | Project code and development history |
+Model-generated suggestions were treated as proposals requiring independent technical validation.
 
-### Relevant Course Resources
+### 11.1 AI-Assisted Engineering
 
-- [Cloudmesh Assignment and Project Notes](https://cloudmesh-ai.github.io/cloudmesh-ai-lecture/lecture/assignments/assignment-rest/)
-- [Cloudmesh Lecture Resources](https://cloudmesh-ai.github.io/cloudmesh-ai-lecture/)
-- [Piazza — Main Assignment](https://piazza.com/class/mt5rkdsycb31c3/post/191)
-- [Piazza — Jetstream LLM Setup](https://piazza.com/class/mt5rkdsycb31c3/post/149)
-- [Piazza — Smoke Testing](https://piazza.com/class/mt5rkdsycb31c3/post/155)
+Artificial intelligence supported activities including:
+
+- Architectural analysis.
+- Source code review.
+- Implementation suggestions.
+- Test preparation.
+- Error diagnosis.
+- Deployment troubleshooting.
+- Documentation refinement.
+- Interface development.
+
+### 11.2 Independent Verification
+
+An earlier storage implementation proposed SQLite rather than satisfying the intended PostgreSQL architecture.
+
+The discrepancy was identified and corrected, followed by PostgreSQL integration and security verification.
+
+This illustrates the importance of understanding generated code rather than accepting it solely because an LLM produced it.
+
+The engineering approach therefore emphasized:
+
+1. Defining the intended technical requirements.
+2. Reviewing model-generated suggestions.
+3. Identifying architectural or implementation discrepancies.
+4. Correcting unsuitable implementations.
+5. Executing independent automated and live tests.
+6. Preserving reproducible verification evidence.
+
+### 11.3 AI Authorization Boundary
+
+The implemented application does not use an LLM to grant, revoke, or authorize biometric consent.
+
+The final authorization mechanism is deterministic and independently testable.
+
+A runtime consent-language interpretation adapter remains a possible future research extension. It is not an implemented capability of the final class prototype.
+
+This design avoids introducing probabilistic model behavior into a security-sensitive authorization decision.
+
+### 11.4 AI Acknowledgment
+
+Cline, Gemma 4, and OpenAI ChatGPT were used to support software development, technical troubleshooting, code review, test preparation, and documentation.
+
+The student retains responsibility for understanding the implementation, validating generated suggestions, evaluating the verification results, and accurately reporting the project's capabilities and limitations.
 
 ---
 
-## 18. Current Project Status and Next Steps
+## 12. Engineering Challenges and Resolutions
 
-### 18.1 Current Status — November 18, 2026
+| Challenge | Resolution |
+| --- | --- |
+| LLM-generated storage architecture mismatch | PostgreSQL implementation and independent validation |
+| Local Windows port reuse | Separate dynamically selected verification ports |
+| Cloudmesh automated SSH verification stalled | Independent VM inspection and direct SSH validation |
+| Docker Buildx unavailable | Successful legacy Docker builder fallback |
+| Package mirror availability | Preserved working Docker installation |
+| Credential exposure during development | Initial rotation and invalidation verification |
+| Windows and Linux line-ending differences | Normalized evidence and explicit LF attributes |
 
-The first executable milestone of the Cloud-Native Biometric Consent and Audit Platform has been completed and tested locally.
+These challenges were documented rather than excluded from the engineering record.
 
-**Confirmed achievements:**
+The cause of the stalled automated SSH verification was not conclusively established.
 
-- Python consent lifecycle engine implemented.
-- Purpose-specific authorization demonstrated.
-- Consent revocation enforced in the local prototype.
-- Basic administrator and client restrictions tested.
-- In-memory audit events recorded.
-- 21 consent-specific tests passed.
-- 22 total project tests passed.
-- Python development environment verified.
-- Initial security and project documentation prepared.
-- MVP 1 published through GitHub PR #4.
+The successful deployment was independently verified through direct SSH connectivity, container health inspection, authenticated application requests, and persistent database behavior.
 
-### 18.2 Immediate Next Steps
+---
 
-1. Review and merge MVP 1 through PR #4.
-2. Synchronize the local development repository.
-3. Update `assignments/STATUS.md` with the implementation milestone.
-4. Create a separate feature branch for MVP 2.
-5. Develop the authenticated FastAPI consent-management service.
-6. Add API-level security and authorization tests.
-7. Continue documentation and milestone verification.
-8. Prepare the application for persistent storage and eventual cloud deployment.
+## 13. Limitations and Future Research
 
-### 18.3 Long-Term Research Direction
+The final project is a functioning educational prototype with explicit limitations.
 
-The broader research objective is to demonstrate how consent governance can be embedded within biometric systems through enforceable, privacy-aware, and auditable technical controls.
+It does not provide:
 
-Beyond the class project, future work may investigate:
+- Actual biometric recognition or template storage.
+- Production identity management.
+- Public HTTPS application deployment.
+- Cryptographic audit immutability.
+- Protection against every privileged administrator.
+- Multi-cloud application distribution.
+- High availability or automatic failover.
+- Verified disaster recovery following VM loss.
+- A runtime LLM consent-language interpreter.
+- Comprehensive regulatory compliance.
 
+### 13.1 Future Research Directions
+
+Future research could investigate:
+
+- Distributed consent enforcement across cloud services.
 - Standards-based consent interoperability.
-- Verifiable consent and revocation records.
 - Privacy-preserving biometric references.
-- Policy enforcement across distributed services.
+- Cryptographically verifiable consent records.
 - Cryptographic audit integrity.
-- Administrator-resistant architectures.
-- Consent enforcement across multiple cloud environments.
+- Stronger administrator-resistant architectures.
+- Managed identity and secrets infrastructure.
+- Distributed revocation propagation.
+- Backup, recovery, and high-availability mechanisms.
+- Human-reviewed LLM-assisted consent-language interpretation.
 
-The class project provides an executable technical foundation for these longer-term investigations.
+The class implementation establishes a technical foundation for these research extensions.
 
 ---
 
-**Project Status:** MVP 1 completed locally; subsequent milestones planned.
+## 14. Live Technical Walkthrough
 
-**Next Development Milestone:** MVP 2 — Authenticated FastAPI Consent Management Service.
+The final classroom walkthrough demonstrates:
 
-**Repository:** [cloudmesh-ai-luc/AnieWall](https://github.com/cloudmesh-ai-luc/AnieWall)
+1. Published MkDocs technical documentation.
+2. Implemented architecture and trust boundaries.
+3. Deterministic consent and authentication code.
+4. PostgreSQL persistence and restricted privileges.
+5. The live Jetstream2 application.
+6. Consent grant, verification, denial, and revocation.
+7. Authorized audit retrieval.
+8. Docker deployment and verification evidence.
+9. Responsible AI-assisted engineering.
+
+The live browser demonstration uses an SSH tunnel and privately authenticated synthetic identities.
+
+### 14.1 Demonstration Sequence
+
+| Step | Role | Operation | Expected Outcome |
+| --- | --- | --- | --- |
+| 1 | Subject | Authenticate | Trusted subject identity |
+| 2 | Subject | Grant account authentication consent | HTTP 201 — Consent active |
+| 3 | Relying client | Verify account authentication | ALLOW |
+| 4 | Relying client | Verify advertising | DENY |
+| 5 | Subject | Revoke consent | HTTP 200 — Consent revoked |
+| 6 | Relying client | Verify account authentication again | DENY |
+| 7 | Auditor | Retrieve audit records | HTTP 200 |
+| 8 | Auditor | Filter authorization events | Relevant audit evidence displayed |
+
+### 14.2 Classroom Walkthrough Schedule
+
+| Time | Technical Focus |
+| --- | --- |
+| 00:00–01:00 | Project introduction and research motivation |
+| 01:00–03:00 | System architecture and cloud infrastructure |
+| 03:00–04:30 | Source code and implementation |
+| 04:30–07:30 | Live application demonstration |
+| 07:30–09:00 | DevOps and technical validation |
+| 09:00–10:00 | Responsible AI use and conclusion |
+
+The ten-minute walkthrough is followed by a five-minute technical question-and-answer session.
+
+---
+
+## 15. Repository Evidence
+
+### 15.1 Tested Source
+
+- [Final tested application revision](https://github.com/cloudmesh-ai-luc/AnieWall/tree/65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1)
+- [Original MVP 4 verified checkpoint](https://github.com/cloudmesh-ai-luc/AnieWall/tree/mvp4-verified)
+
+### 15.2 Verification Evidence
+
+- [Final automated regression results](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-063535-mvp3e-nWFY7y)
+- [Original MVP 4 cloud deployment and security evidence](https://github.com/cloudmesh-ai-luc/AnieWall/tree/mvp4-verified/assignments/reports/evidence/2026-12-09-biometric-mvp4)
+- [Final cloud deployment and smoke-test evidence](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-biometric-final)
+
+### 15.3 Source Code References
+
+- [Deterministic consent engine](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/consent.py)
+- [FastAPI application](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/api.py)
+- [PostgreSQL storage implementation](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/postgres_store.py)
+- [Database privileges](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/migrations/mvp3/grants.sql)
+- [Dockerfile](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/Dockerfile)
+- [Docker Compose configuration](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/compose.yaml)
+- [Live cloud smoke-test script](https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/scripts/smoke-cloud.py)
+
+### 15.4 Course Resources
+
+- [Cloudmesh VM Framework](https://github.com/cloudmesh-ai/cloudmesh-ai-vm)
+- [Cloud Computing Course Resources](https://cloudmesh-ai.github.io/cloudmesh-ai-lecture/)
+- [MkDocs Documentation](https://www.mkdocs.org/)
+
+---
+
+## 16. Conclusion
+
+The project demonstrates that biometric consent can be represented as an executable authorization control rather than solely as a documented administrative decision.
+
+The integration of deterministic policy enforcement, authenticated interfaces, transactional PostgreSQL storage, restricted audit privileges, and verified Jetstream2 deployment establishes a working technical foundation for continued Biometric Contracts research.
+
+The implementation applies Cloud Computing, DevOps, and AI-assisted engineering while maintaining clear distinctions between proposed capabilities, verified results, and unresolved security limitations.
+
+Through independent verification, reproducible deployment practices, and explicit security boundaries, the project demonstrates how consent governance can be translated into an operational cloud computing application.
+
+---
+
+## Appendix A. Verified Results and Evidence
+
+This appendix presents the detailed technical verification results supporting the implemented Cloud-Native Biometric
+Consent and Audit Platform.
+
+### A.1 Verification Summary
+
+| Verification Category | Result |
+| --- | --- |
+| Complete automated regression and integration suite | 101 passed |
+| Automated regression and integration execution time | 12.10 seconds |
+| Live cloud PostgreSQL security checks | 16 passed |
+| Final live Jetstream2 application smoke checks | 21 passed |
+| Final cloud smoke-test execution time | 5.77 seconds |
+| Application restart persistence | Verified |
+| PostgreSQL restart persistence | Verified |
+| Administrator override rejection | Verified |
+| Restricted audit access | Verified |
+| Original audit history preservation | Verified |
+| Revocation timestamp preservation | Verified |
+| Authenticated browser lifecycle | Manually demonstrated |
+| Initial credential rotation and invalidation | Verified |
+
+The automated regression suite, database security checks, and live application smoke tests represent distinct
+verification procedures.
+
+Their execution times describe the recorded verification procedures and should not be interpreted as production
+performance benchmarks.
+
+### A.2 Automated Regression and Integration Results
+
+```text
+101 passed in 12.10s
+Exit code: 0
+```
+
+The automated suite evaluated the consent lifecycle, authentication, authorization, API behavior, storage contracts, transactional consistency, concurrency, and PostgreSQL integration.
+
+[View automated regression and integration evidence](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-063535-mvp3e-nWFY7y)
+
+### A.3 Live PostgreSQL Security Verification
+
+```text
+ALL 16 DATABASE SECURITY CHECKS PASSED
+Exit code: 0
+```
+
+The verification evaluated database privileges, duplicate consent prevention, restricted audit modification,
+revocation integrity, unauthorized role assumption, and transaction rollback.
+
+These checks were executed using the restricted PostgreSQL test database role.
+
+[View PostgreSQL security verification evidence](https://github.com/cloudmesh-ai-luc/AnieWall/blob/mvp4-verified/assignments/reports/evidence/2026-12-09-biometric-mvp4/bioconsent-evidence/cloud-postgres-security.txt)
+
+### A.4 Final Live Cloud Application Smoke Test
+
+```text
+Total checks passed: 21
+Elapsed seconds: 5.77
+ALL LIVE CLOUD APPLICATION SMOKE CHECKS PASSED
+Exit code: 0
+```
+
+The final cloud verification was executed on December 9, 2026, against the Jetstream2 deployment.
+
+The procedure verified essential application behavior, authorization restrictions, consent revocation,
+application restart persistence, and PostgreSQL restart persistence.
+
+[View final cloud smoke-test results](https://github.com/cloudmesh-ai-luc/AnieWall/blob/285203a/assignments/reports/evidence/2026-12-09-biometric-final/smoke-cloud.txt)
+
+### A.5 Verified Deployment Information
+
+| Deployment Component | Recorded Value |
+| --- | --- |
+| Cloud provider | Jetstream2 |
+| Infrastructure platform | OpenStack |
+| Application container | bioconsent-app-1 |
+| Database container | bioconsent-db-1 |
+| Application health | Healthy |
+| PostgreSQL health | Healthy |
+| Storage backend | PostgreSQL |
+| Application source fingerprint | 738373f0efd7 |
+| Final evidence commit | 285203a |
+
+The exact application source revision tested on Jetstream2 was:
+
+```text
+65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1
+```
+
+The application source fingerprint is distinct from the Git commit identifier.
+
+[View deployed application source](https://github.com/cloudmesh-ai-luc/AnieWall/tree/65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1)
+
+[View final health verification](https://github.com/cloudmesh-ai-luc/AnieWall/blob/285203a/assignments/reports/evidence/2026-12-09-biometric-final/final-health-verification.txt)
+
+### A.6 Credential Rotation Verification
+
+The initial credential rotation procedure verified that
+the previous demonstration credentials were rejected
+and their replacements authenticated with the appropriate
+application roles.
+
+| Credential | Previous Credential | Replacement Credential |
+| --- | --- | --- |
+| Subject | HTTP 401 | HTTP 200 |
+| Relying client | HTTP 401 | HTTP 200 |
+| Auditor | HTTP 401 | HTTP 200 |
+
+```text
+ALL CREDENTIAL ROTATION CHECKS PASSED
+```
+
+These results document the initial rotation only. They do not establish the continued confidentiality of replacement credentials following a subsequent credential-handling incident.
+
+[View initial credential rotation verification](https://github.com/cloudmesh-ai-luc/AnieWall/blob/285203a/assignments/reports/evidence/2026-12-09-biometric-final/token-rotation-verification.txt)
+
+### A.7 Evidence Archive
+
+The final deployment evidence is maintained in:
+
+```text
+assignments/reports/evidence/2026-12-09-biometric-final/
+```
+
+The archive contains application build evidence, deployment verification, cloud smoke-test results,
+service health information, credential rotation verification, and a SHA-256 integrity manifest.
+
+[View complete final deployment evidence archive](https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-biometric-final)
+
+---
+**Stephanie Wallace**  
+M.S. Computer Science  
+Loyola University Chicago  
+December 2026

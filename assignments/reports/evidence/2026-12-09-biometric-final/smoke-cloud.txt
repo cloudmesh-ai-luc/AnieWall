@@ -1,0 +1,52 @@
+LIVE JETSTREAM2 APPLICATION SMOKE TEST
+Timestamp: 2026-12-09T13:09:04.421366+00:00
+Synthetic subject: synthetic-cloud-demo-001
+Git commit: 65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1
+SHA256 Dockerfile 0d28faf2b140fdfbaa4c2db3f7950fc3b66ecaf15a9b7e20cb2f1ad753423a32
+SHA256 compose.yaml bf92b2fa385ea5bc55d1a73f889b4eb8c4bea4dedceb3e6660e68000fa1973fd
+SHA256 scripts/smoke-cloud.py b9005eeb808422ff53f4bb542bcf6a8ca371374975da293bf0ee5eb8ae599ada
+SHA256 src/biometric_consent/consent.py 7adcb85995019960a56262fca72241228e56e75e04191ed190edb42f1d509cce
+SHA256 src/biometric_consent/postgres_store.py 3bc61628d0cbd6cdb5c7fed5c489ca10260492cce9943765b1e03d3b64972baf
+NAME               IMAGE                  COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+bioconsent-app-1   bioconsent-app:mvp4    "python -m uvicorn b…"   app       About a minute ago   Up About a minute (healthy)   127.0.0.1:8000->8000/tcp
+bioconsent-db-1    postgres:17-bookworm   "docker-entrypoint.s…"   db        5 hours ago          Up 5 hours (healthy)          5432/tcp
+Database before restart: {'role': 'bioconsent_app', 'database': 'bioconsent_dev', 'started_at': '2026-12-09T08:30:15.621504+00:00'}
+PASS: Restricted development database connection
+PASS: Live cloud application health
+PASS: Homepage and stylesheet available
+PASS: Unauthenticated grant rejected
+Initial consent reason: revoked
+PASS: Default or previously revoked consent denied
+Consent identifier: e0db2948-35ed-4043-84ba-9407f08e16a0
+PASS: Authenticated consent grant committed
+PASS: Authorized processing allowed
+PASS: Unauthorized processing purpose denied
+PASS: Duplicate active consent rejected
+PASS: Administrator override rejected
+PASS: Administrator audit access rejected
+PASS: Denied administrator action preserved consent
+Application started before: 2026-12-09T13:07:35.353179409Z
+ Container bioconsent-app-1  Restarting
+ Container bioconsent-app-1  Started
+
+Application started after: 2026-12-09T13:09:06.077534697Z
+PASS: Application container restart confirmed
+PASS: Active consent survived application restart
+PASS: Authorized revocation committed
+PASS: Revoked consent denied
+PASS: Required consent and denial audit events committed
+ Container bioconsent-db-1  Restarting
+ Container bioconsent-db-1  Started
+
+Database after restart: {'role': 'bioconsent_app', 'database': 'bioconsent_dev', 'started_at': '2026-12-09T13:09:09.109726+00:00'}
+PASS: PostgreSQL process and container restart confirmed
+PASS: Revocation survived PostgreSQL restart
+PASS: Original audit history survived database restart
+PASS: Original revocation timestamp preserved
+NAME               IMAGE                  COMMAND                  SERVICE   CREATED              STATUS                            PORTS
+bioconsent-app-1   bioconsent-app:mvp4    "python -m uvicorn b…"   app       About a minute ago   Up 4 seconds (health: starting)   127.0.0.1:8000->8000/tcp
+bioconsent-db-1    postgres:17-bookworm   "docker-entrypoint.s…"   db        5 hours ago          Up 1 second (health: starting)    5432/tcp
+Total checks passed: 21
+Elapsed seconds: 5.77
+ALL LIVE CLOUD APPLICATION SMOKE CHECKS PASSED
+Exit code: 0

@@ -1,0 +1,7 @@
+Wed Dec  9 13:51:21 UTC 2026
+65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1
+NAME               IMAGE                  COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+bioconsent-app-1   bioconsent-app:mvp4    "python -m uvicorn b…"   app       43 minutes ago   Up 42 minutes (healthy)   127.0.0.1:8000->8000/tcp
+bioconsent-db-1    postgres:17-bookworm   "docker-entrypoint.s…"   db        6 hours ago      Up 42 minutes (healthy)   5432/tcp
+{"status":"ok"}
+{"storage":"postgres","build":"738373f0efd7"}

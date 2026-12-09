@@ -1,0 +1,7 @@
+Wed Dec  9 08:44:44 UTC 2026
+662136f26d7868cb9d5ba12b1ffe9196a7fe1176
+sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e ["python:3.15.2-slim-trixie"] ["python@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"]
+sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7 ["postgres:17-bookworm"] ["postgres@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7"]
+sha256:8725dda50d559cc023547548a503934800bc5ed916590f989963e0fb8aac5b4d ["bioconsent-app:mvp4"] ["bioconsent-app@sha256:8725dda50d559cc023547548a503934800bc5ed916590f989963e0fb8aac5b4d"]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        19G   13G  5.9G  69% /

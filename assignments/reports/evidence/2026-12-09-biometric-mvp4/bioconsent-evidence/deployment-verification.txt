@@ -1,0 +1,12 @@
+Wed Dec  9 08:17:23 UTC 2026
+NAME               IMAGE                  COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+bioconsent-app-1   bioconsent-app:mvp4    "python -m uvicorn b…"   app       25 seconds ago   Up 19 seconds (healthy)   127.0.0.1:8000->8000/tcp
+bioconsent-db-1    postgres:17-bookworm   "docker-entrypoint.s…"   db        26 seconds ago   Up 25 seconds (healthy)   5432/tcp
+=== Application health ===
+{"status":"ok"}
+=== Persistent database volume ===
+DRIVER    VOLUME NAME
+local     bioconsent_postgres_data
+=== Available disk ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        19G   13G  5.9G  69% /

@@ -1,0 +1,35 @@
+LIVE LOCAL APPLICATION SMOKE TEST
+Timestamp: 2026-12-09T05:18:48.479447+00:00
+Python: 3.15.2
+Psycopg: 3.3.10
+Synthetic subject: synthetic-smoke-3e489afb7b3a4884a8aa09dce5440516
+Git commit: fb91ea11ef40115257d2f251bee78c991f88d028
+SHA256 src/biometric_consent/api.py: 87f0bb1ed00e3c8baad93bdd5ee254fb6f00c6d3cbee6a171c88600303ddd271
+SHA256 src/biometric_consent/consent.py: e76c764c0edef2cbff27203e92fb4ba8a3ada34087af523e84367eb2feba7300
+SHA256 src/biometric_consent/config.py: dffbf22777c50e8dd1bf0047c1c0f53fe90a8a3ad32a0772d9457d4d0d0cc64a
+SHA256 src/biometric_consent/postgres_store.py: f8a429fd8814b9538debf325ddc7e045addc2fe5e0a9dede88ce00a52e2b5cab
+SHA256 scripts/smoke-local.py: 75f23c428a345b2fd5208112f235f61f6c2f747e086a698cde2e39accd476f4e
+PASS: Restricted development database connection
+Started server 1; PID=15984
+PASS: Server 1 health endpoint
+PASS: Web interface and stylesheet available
+PASS: Unauthenticated grant rejected
+PASS: Missing consent denied
+PASS: Authenticated consent grant committed
+PASS: Authorized processing allowed
+PASS: Duplicate grant rejected
+PASS: Administrator override rejected
+PASS: Administrator audit access rejected
+PASS: Denied administrator action preserved consent
+Stopped server 1; PID=15984
+Traceback (most recent call last):
+  File "C:\Users\Stephanie Wallace\work\AnieWall\scripts\smoke-local.py", line 314, in <module>
+    with running_server("2") as api:
+         ~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\Stephanie Wallace\AppData\Local\Programs\Python\Python315\Lib\contextlib.py", line 203, in __enter__
+    return next(self.gen)
+  File "C:\Users\Stephanie Wallace\work\AnieWall\scripts\smoke-local.py", line 121, in running_server
+    probe.bind((HOST, PORT))
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+OSError: [WinError 10048] Only one usage of each socket address (protocol/network address/port) is normally permitted
+Exit code: 1

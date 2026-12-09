@@ -1,0 +1,9 @@
+2026-12-08 23:31:57 CST
+feature/biometric-consent-mvp3-persistence
+fb1f2694c0f4802a0048bd8dc601b4bb5f9d0911
+Python 3.15.2
+e289ad6887bbd5af5ea535917adda6bb4621233850994dae887156224351fd4b *migrations/mvp3/roles.sql
+a758391e1ea57b2a96769f2e0eda38f335f7813c5db247259d252f7442a20d35 *migrations/mvp3/schema.sql
+83b552930b65c54d9b1c4a79d3c42dcd3861ea7731c0208031566b0a256fe69e *migrations/mvp3/grants.sql
+f2ee2ab802675ba75ecc544146b66f4b9a16b4a4e5c129b80ddce36f84d64714 *scripts/verify-postgres-security.py
+3439f53feacdac5771d7c5aedbc3c6964c9500c97c797761fe4ddd58fe8655d5 *scripts/verify-postgres-security.sh

@@ -1,0 +1,26 @@
+2026-12-09 06:35:35 CST
+feature/biometric-consent-ui
+f0419d249ad7f1d65161c70933c30019abb7bf61
+ M pyproject.toml
+ M src/biometric_consent/api.py
+ M src/biometric_consent/web/index.html
+ M src/biometric_consent/web/styles.css
+ M tests/test_api.py
+?? assignments/reports/evidence/2026-12-09-063535-mvp3e-nWFY7y/
+?? project/evidence/
+?? src/biometric_consent/web/favicon.ico
+?? src/biometric_consent/web/workspace.js
+Python 3.15.2
+pytest 9.2.0
+Psycopg: 3.3.10
+No broken requirements found.
+448f40227a2cf68b96e8fabf9f8950d0a8cc839c57ddff742de2d2dd632559c1 *pyproject.toml
+e76c764c0edef2cbff27203e92fb4ba8a3ada34087af523e84367eb2feba7300 *src/biometric_consent/consent.py
+2b4e3a7fb57a675f3d65de431c161a95438d1c3082994112cf78a35c67aebfcf *src/biometric_consent/api.py
+dffbf22777c50e8dd1bf0047c1c0f53fe90a8a3ad32a0772d9457d4d0d0cc64a *src/biometric_consent/config.py
+a652e9cfcffed1750ef8644422e2e5395b2c7acc23a8837b8014f72606bd97ff *src/biometric_consent/storage.py
+6fc77a26bd64ff6fd88da1fb62c649ea0826234809e980f297b5127a449f8030 *src/biometric_consent/memory_store.py
+f8a429fd8814b9538debf325ddc7e045addc2fe5e0a9dede88ce00a52e2b5cab *src/biometric_consent/postgres_store.py
+bdecfa5a4ad548fea87d9258a72fd3e087f625fa5d788e395e91f191ea432108 *tests/test_api_persistence.py
+91736bffe2698d2beb7e9d246bc4fbf461df4082d07c2e9ec48dfa0b9de97019 *tests/test_persistence_behavior.py
+2a6f5e15c4845e8ca7b449c915e9ad0f50a524edce194a3d79f8c5187c60b7c0 *scripts/verify-mvp3e.sh

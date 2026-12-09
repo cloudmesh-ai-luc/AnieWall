@@ -1,0 +1,24 @@
+LIVE POSTGRESQL SECURITY VERIFICATION
+Timestamp: 2026-12-09T08:24:56.846005+00:00
+Psycopg: 3.3.10
+PASS: Restricted Psycopg connection
+Database: bioconsent_test
+Role: bioconsent_test_app
+PASS: Consent insertion with generated identity
+PASS: Audit insertion with generated sequence
+PASS: Duplicate active consent blocked (SQLSTATE 23505)
+PASS: Subject identity modification blocked (SQLSTATE 42501)
+PASS: Consent deletion blocked (SQLSTATE 42501)
+PASS: Consent truncation blocked (SQLSTATE 42501)
+PASS: Audit modification blocked (SQLSTATE 42501)
+PASS: Audit deletion blocked (SQLSTATE 42501)
+PASS: Audit truncation blocked (SQLSTATE 42501)
+PASS: Authorized database revocation update
+PASS: Unauthorized reactivation blocked (SQLSTATE 23514)
+PASS: Revocation timestamp modification blocked (SQLSTATE 23514)
+PASS: Database owner role assumption blocked (SQLSTATE 42501)
+PASS: Unauthorized schema creation blocked (SQLSTATE 42501)
+PASS: Synthetic test records rolled back
+
+ALL 16 DATABASE SECURITY CHECKS PASSED
+Exit code: 0

@@ -1,0 +1,6 @@
+Cloud-Native Biometric Consent and Audit — MVP 1
+All identifiers below are synthetic; no biometric data is stored.
+Approved purpose before revocation: ALLOW (active-purpose-matched)
+Different purpose: DENY (no-consent)
+Approved purpose after revocation: DENY (revoked)
+Recorded audit events: 6

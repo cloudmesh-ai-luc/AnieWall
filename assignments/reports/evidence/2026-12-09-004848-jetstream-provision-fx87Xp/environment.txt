@@ -1,0 +1,8 @@
+JETSTREAM2 VM PROVISIONING
+2026-12-09 00:48:48 CST
+Application commit:
+662136f26d7868cb9d5ba12b1ffe9196a7fe1176
+Cloudmesh commit:
+93efff4f9b57eb1ed0aba91d25a92ad464299b61
+Python 3.15.2
+1756bffd639e63ad295606e762ecfaaaf18cddccad48e6e870c96c340ab03b86 *scripts/provision-jetstream.sh
