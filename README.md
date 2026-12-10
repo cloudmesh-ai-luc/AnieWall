@@ -1,9 +1,5 @@
 # Stephanie Wallace — Cloud Computing, DevOps, and AI
 
-## Biometric Contracts
-
-### Cloud-Native Biometric Consent and Audit Platform
-
 **Student:** Stephanie Wallace  
 **GitHub ID:** AnieWall  
 **Course:** CS 388/488 — Cloud Computing, DevOps, and AI  
