@@ -1,0 +1,2827 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Cloud-Native Biometric Consent and Audit Platform. Cloud Computing, DevOps, and AI course project by Stephanie Wallace at Loyola University Chicago.
+">
+      
+      
+        <meta name="author" content="Stephanie Wallace">
+      
+      
+        <link rel="canonical" href="https://cloudmesh-ai-luc.github.io/AnieWall/devops/">
+      
+      
+        <link rel="prev" href="../cloud-deployment/">
+      
+      
+        <link rel="next" href="../mvp1-consent-lifecycle/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>DevOps and Reproducibility - Biometric Contracts | AnieWall</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#devops-and-reproducibility" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Biometric Contracts | AnieWall" class="md-header__button md-logo" aria-label="Biometric Contracts | AnieWall" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Biometric Contracts | AnieWall
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DevOps and Reproducibility
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cloudmesh-ai-luc/AnieWall" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cloudmesh-ai-luc/AnieWall
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../project/project/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Project Report
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../summary-student/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Student Summary
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../security/" class="md-tabs__link">
+          
+  
+  
+  Security
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../cloud-deployment/" class="md-tabs__link">
+          
+  
+  
+  Deployment and DevOps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../mvp1-consent-lifecycle/" class="md-tabs__link">
+          
+  
+  
+  Development History
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../contributions/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Shared Contributions
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Biometric Contracts | AnieWall" class="md-nav__button md-logo" aria-label="Biometric Contracts | AnieWall" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Biometric Contracts | AnieWall
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cloudmesh-ai-luc/AnieWall" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cloudmesh-ai-luc/AnieWall
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project/project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../summary-student/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Student Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security and Privacy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-security-shared-responsibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Shared Responsibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment and DevOps
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deployment and DevOps
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps and Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps and Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cloud-native-biometric-consent-and-audit-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud-Native Biometric Consent and Audit Platform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-devops-engineering-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DevOps Engineering Workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-development-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Development Environment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-version-control-and-incremental-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Version Control and Incremental Development
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Version Control and Incremental Development">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-reproducibility-checkpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Reproducibility Checkpoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-reproducible-local-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Reproducible Local Development
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Reproducible Local Development">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-repository-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Repository Setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-python-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Python Environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-makefile-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Makefile Automation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-verification-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Verification Strategy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Verification Strategy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-unit-testing-versus-smoke-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Unit Testing Versus Smoke Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-verification-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Verification Layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-automated-verification-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Automated Verification Scripts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Automated Verification Scripts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-automated-regression-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Automated Regression Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-test-environment-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Test Environment Isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-infrastructure-and-deployment-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Infrastructure and Deployment Automation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-containerized-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Containerized Deployment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Containerized Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-application-packaging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Application Packaging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-controlled-application-redeployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Controlled Application Redeployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-persistent-service-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Persistent Service Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-live-cloud-application-smoke-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Live Cloud Application Smoke Testing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Live Cloud Application Smoke Testing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-smoke-test-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Smoke-Test Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-execution-preconditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Execution Preconditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-verification-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Verification Evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-distinction-from-cloudmesh-provider-smoke-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 Distinction from Cloudmesh Provider Smoke Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-evidence-management-and-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Evidence Management and Integrity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Evidence Management and Integrity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-evidence-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Evidence Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-responsible-ai-assisted-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Responsible AI-Assisted Engineering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-documentation-and-continuous-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Documentation and Continuous Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Documentation and Continuous Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-local-documentation-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.1 Local Documentation Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-github-actions-publishing-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.2 GitHub Actions Publishing Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-engineering-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Engineering Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#technical-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technical References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development History
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development History
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvp1-consent-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVP 1 - Consent Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvp2-authenticated-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVP 2 - Authenticated API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared Contributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cloud-native-biometric-consent-and-audit-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud-Native Biometric Consent and Audit Platform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-devops-engineering-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DevOps Engineering Workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-development-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Development Environment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-version-control-and-incremental-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Version Control and Incremental Development
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Version Control and Incremental Development">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-reproducibility-checkpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Reproducibility Checkpoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-reproducible-local-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Reproducible Local Development
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Reproducible Local Development">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-repository-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Repository Setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-python-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Python Environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-makefile-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Makefile Automation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-verification-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Verification Strategy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Verification Strategy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-unit-testing-versus-smoke-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Unit Testing Versus Smoke Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-verification-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Verification Layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-automated-verification-scripts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Automated Verification Scripts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Automated Verification Scripts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-automated-regression-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Automated Regression Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-test-environment-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Test Environment Isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-infrastructure-and-deployment-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Infrastructure and Deployment Automation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-containerized-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Containerized Deployment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Containerized Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-application-packaging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Application Packaging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-controlled-application-redeployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Controlled Application Redeployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-persistent-service-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Persistent Service Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-live-cloud-application-smoke-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Live Cloud Application Smoke Testing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Live Cloud Application Smoke Testing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-smoke-test-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Smoke-Test Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-execution-preconditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Execution Preconditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-verification-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Verification Evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-distinction-from-cloudmesh-provider-smoke-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 Distinction from Cloudmesh Provider Smoke Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-evidence-management-and-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Evidence Management and Integrity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Evidence Management and Integrity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-evidence-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Evidence Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-responsible-ai-assisted-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Responsible AI-Assisted Engineering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-documentation-and-continuous-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Documentation and Continuous Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Documentation and Continuous Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-local-documentation-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.1 Local Documentation Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-github-actions-publishing-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.2 GitHub Actions Publishing Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-engineering-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Engineering Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#technical-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technical References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="devops-and-reproducibility">DevOps and Reproducibility</h1>
+<h2 id="cloud-native-biometric-consent-and-audit-platform">Cloud-Native Biometric Consent and Audit Platform</h2>
+<p><strong>Project:</strong> Biometric Contracts<br />
+<strong>Author:</strong> Stephanie Wallace<br />
+<strong>Course:</strong> CS 388/488 — Cloud Computing, DevOps, and AI<br />
+<strong>Institution:</strong> Loyola University Chicago<br />
+<strong>Last Updated:</strong> December 9, 2026</p>
+<hr />
+<h2 id="1-overview">1. Overview</h2>
+<p>The Biometric Contracts project applies DevOps principles through
+version-controlled development, automated testing, containerized
+deployment, infrastructure management, independent verification,
+and reproducible technical documentation.</p>
+<p>The engineering objective was not merely to produce functional
+source code, but to establish that the application operates
+correctly within an actual cloud environment.</p>
+<p>The workflow distinguishes software correctness, infrastructure
+availability, application readiness, and deployed application
+behavior.</p>
+<hr />
+<h2 id="2-devops-engineering-workflow">2. DevOps Engineering Workflow</h2>
+<pre class="mermaid"><code>flowchart TD
+
+    REQUIREMENTS["Technical Requirements"]
+
+    DEVELOPMENT["Development and AI-Assisted Review"]
+
+    TESTS["Automated Unit and Integration Tests"]
+
+    SECURITY["Database Security Verification"]
+
+    CHECK{"Verification Successful?"}
+
+    FIX["Diagnose and Correct"]
+
+    VERSION["Version-Controlled Checkpoint"]
+
+    BUILD["Docker Image Build"]
+
+    DEPLOY["Jetstream2 Deployment"]
+
+    SMOKE["Live Cloud Application Smoke Test"]
+
+    CLOUDCHECK{"Cloud Verification Successful?"}
+
+    EVIDENCE["Archive Verification Evidence"]
+
+    DOCS["MkDocs Technical Documentation"]
+
+    REQUIREMENTS --&gt; DEVELOPMENT
+    DEVELOPMENT --&gt; TESTS
+    TESTS --&gt; SECURITY
+    SECURITY --&gt; CHECK
+
+    CHECK --&gt;|"No"| FIX
+    FIX --&gt; DEVELOPMENT
+
+    CHECK --&gt;|"Yes"| VERSION
+    VERSION --&gt; BUILD
+    BUILD --&gt; DEPLOY
+    DEPLOY --&gt; SMOKE
+    SMOKE --&gt; CLOUDCHECK
+
+    CLOUDCHECK --&gt;|"No"| FIX
+    CLOUDCHECK --&gt;|"Yes"| EVIDENCE
+
+    EVIDENCE --&gt; DOCS
+
+    classDef verified fill:#e0eee7,stroke:#39765c,color:#173b2b
+    classDef correction fill:#fff0d9,stroke:#a47735,color:#5d411b
+
+    class VERSION,EVIDENCE,DOCS verified
+    class FIX correction</code></pre>
+<p>Verification was performed at successive stages rather than
+only after the final deployment.</p>
+<p>Unsuccessful operations were investigated and corrected before
+the relevant implementation was considered verified.</p>
+<hr />
+<h2 id="3-development-environment">3. Development Environment</h2>
+<p>The project was developed using Visual Studio Code and Git Bash
+on Windows, with separate Python virtual environments for
+application development and Cloudmesh infrastructure management.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Engineering Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visual Studio Code</td>
+<td>Source code development</td>
+</tr>
+<tr>
+<td>Git Bash</td>
+<td>Command execution and automation</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>Application implementation</td>
+</tr>
+<tr>
+<td>Virtual environments</td>
+<td>Dependency isolation</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Version control</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Source publication and collaboration</td>
+</tr>
+<tr>
+<td>pytest</td>
+<td>Automated software verification</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Persistent transactional storage</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>Application packaging</td>
+</tr>
+<tr>
+<td>Docker Compose</td>
+<td>Container service orchestration</td>
+</tr>
+<tr>
+<td>Cloudmesh</td>
+<td>Cloud infrastructure management</td>
+</tr>
+<tr>
+<td>Cline and LLMs</td>
+<td>Assisted engineering and troubleshooting</td>
+</tr>
+<tr>
+<td>MkDocs</td>
+<td>Technical documentation</td>
+</tr>
+</tbody>
+</table>
+<p>The tested application environment used Python 3.15.2
+and Psycopg 3.3.10.</p>
+<hr />
+<h2 id="4-version-control-and-incremental-development">4. Version Control and Incremental Development</h2>
+<p>The implementation was divided into independently verifiable
+development milestones.</p>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Technical Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MVP 1</td>
+<td>Deterministic consent lifecycle</td>
+</tr>
+<tr>
+<td>MVP 2</td>
+<td>Authenticated FastAPI interface</td>
+</tr>
+<tr>
+<td>MVP 3</td>
+<td>PostgreSQL persistence and database security</td>
+</tr>
+<tr>
+<td>MVP 4</td>
+<td>Containerized Jetstream2 deployment</td>
+</tr>
+<tr>
+<td>Final enhancement</td>
+<td>Role-based browser interface and cloud revalidation</td>
+</tr>
+</tbody>
+</table>
+<p>Feature branches, commits, and verification tags were used
+to preserve implementation checkpoints.</p>
+<p>The original verified MVP 4 checkpoint remains available
+through the <code>mvp4-verified</code> Git tag.</p>
+<p>The final browser-interface enhancement was developed on
+the <code>feature/biometric-consent-ui</code> branch and independently
+verified before cloud redeployment.</p>
+<h3 id="41-reproducibility-checkpoints">4.1 Reproducibility Checkpoints</h3>
+<table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloudmesh infrastructure revision</td>
+<td>93efff4</td>
+</tr>
+<tr>
+<td>Verified MVP 2 checkpoint</td>
+<td>mvp2-verified</td>
+</tr>
+<tr>
+<td>Original cloud deployment checkpoint</td>
+<td>mvp4-verified</td>
+</tr>
+<tr>
+<td>Final tested application revision</td>
+<td>65b2f20</td>
+</tr>
+<tr>
+<td>Final cloud evidence commit</td>
+<td>285203a</td>
+</tr>
+</tbody>
+</table>
+<p>The application source revision and evidence commit serve
+different purposes.</p>
+<p>The application revision identifies the implementation tested
+on Jetstream2. The evidence commit records the subsequently
+collected verification artifacts.</p>
+<p>Documentation-only changes do not require application
+redeployment unless they alter packaged runtime content.</p>
+<hr />
+<h2 id="5-reproducible-local-development">5. Reproducible Local Development</h2>
+<h3 id="51-repository-setup">5.1 Repository Setup</h3>
+<p>A development environment requires Git, a suitable Python
+installation, and access to the project repository.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/cloudmesh-ai-luc/AnieWall.git
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">cd</span><span class="w"> </span>AnieWall
+</code></pre></div>
+<p>To reproduce the final tested application, the following
+revision may be checked out in a separate clean repository:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>65b2f20d3eec2fd29f418b4c52fe77ab84ae50e1
+</code></pre></div>
+<p>This historical revision should not be checked out over
+uncommitted work in an active development repository.</p>
+<h3 id="52-python-environment">5.2 Python Environment</h3>
+<p>Create an isolated environment using the intended Python version:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+</code></pre></div>
+<p>For Windows Git Bash:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">source</span><span class="w"> </span>.venv/Scripts/activate
+</code></pre></div>
+<p>For Linux:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</code></pre></div>
+<p>Install development and documentation dependencies:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,docs]"</span>
+</code></pre></div>
+<p>Verify dependency consistency:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>check
+</code></pre></div>
+<p>The recorded verification environment used Python 3.15.2.</p>
+<p>Dependencies are defined in <code>pyproject.toml</code>. Some dependencies
+use version ranges, so future installations may resolve
+different compatible package versions.</p>
+<h3 id="53-makefile-automation">5.3 Makefile Automation</h3>
+<p>The repository provides a Makefile for common development
+operations.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make help</code></td>
+<td>Display development commands</td>
+</tr>
+<tr>
+<td><code>make install</code></td>
+<td>Install development and documentation dependencies</td>
+</tr>
+<tr>
+<td><code>make test</code></td>
+<td>Run the configured pytest suite</td>
+</tr>
+<tr>
+<td><code>make api-demo</code></td>
+<td>Start the local demonstration API</td>
+</tr>
+<tr>
+<td><code>make view</code></td>
+<td>Serve MkDocs documentation locally</td>
+</tr>
+<tr>
+<td><code>make clean</code></td>
+<td>Remove Python cache and test artifacts</td>
+</tr>
+</tbody>
+</table>
+<p>The API demonstration requires privately configured
+authentication credentials.</p>
+<p>The PostgreSQL integration tests require a separately
+configured test database and restricted test account.</p>
+<p><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/Makefile">View Makefile</a></p>
+<hr />
+<h2 id="6-verification-strategy">6. Verification Strategy</h2>
+<p>The project uses distinct verification procedures because
+different tests address different engineering risks.</p>
+<h3 id="61-unit-testing-versus-smoke-testing">6.1 Unit Testing Versus Smoke Testing</h3>
+<table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Unit Testing</th>
+<th>Live Cloud Smoke Testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary purpose</td>
+<td>Verify individual software behavior</td>
+<td>Verify essential deployed application behavior</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Controlled development or test environment</td>
+<td>Actual deployed cloud environment</td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td>Often isolated or substituted</td>
+<td>Actual running application services</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Individual functions and components</td>
+<td>Critical operational workflows</td>
+</tr>
+<tr>
+<td>Typical failure</td>
+<td>Incorrect software logic</td>
+<td>Deployment, connectivity, configuration, or integration failure</td>
+</tr>
+<tr>
+<td>Project example</td>
+<td>Consent authorization rules</td>
+<td>Authenticated consent lifecycle on Jetstream2</td>
+</tr>
+</tbody>
+</table>
+<p>Passing unit tests does not establish that a cloud deployment
+is operational.</p>
+<p>Similarly, a successful smoke test does not establish
+exhaustive correctness of every software component.</p>
+<p>The two verification approaches are complementary.</p>
+<h3 id="62-verification-layers">6.2 Verification Layers</h3>
+<pre class="mermaid"><code>flowchart TB
+
+    UNIT["Unit and Component Tests"]
+
+    INTEGRATION["API and PostgreSQL Integration Tests"]
+
+    SECURITY["Restricted Database Security Checks"]
+
+    LOCAL["Local Application Smoke Tests"]
+
+    CLOUD["Live Jetstream2 Application Smoke Tests"]
+
+    BROWSER["Authenticated Browser Demonstration"]
+
+    UNIT --&gt; INTEGRATION
+    INTEGRATION --&gt; SECURITY
+    SECURITY --&gt; LOCAL
+    LOCAL --&gt; CLOUD
+    CLOUD --&gt; BROWSER</code></pre>
+<p>Each verification layer increases confidence in a different
+aspect of the implemented system.</p>
+<p>Detailed numerical results are provided in the project report's
+verification appendix.</p>
+<hr />
+<h2 id="7-automated-verification-scripts">7. Automated Verification Scripts</h2>
+<p>The repository preserves the actual scripts used during
+development and deployment verification.</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scripts/verify-mvp3d.sh</code></td>
+<td>Historical storage and PostgreSQL integration verification</td>
+</tr>
+<tr>
+<td><code>scripts/verify-mvp3e.sh</code></td>
+<td>Final regression and PostgreSQL HTTP integration verification</td>
+</tr>
+<tr>
+<td><code>scripts/verify-postgres-security.py</code></td>
+<td>Restricted database security checks</td>
+</tr>
+<tr>
+<td><code>scripts/verify-postgres-security.sh</code></td>
+<td>Database security verification wrapper</td>
+</tr>
+<tr>
+<td><code>scripts/smoke-local.py</code></td>
+<td>Local application lifecycle verification</td>
+</tr>
+<tr>
+<td><code>scripts/smoke-local.sh</code></td>
+<td>Local smoke-test orchestration</td>
+</tr>
+<tr>
+<td><code>scripts/provision-jetstream.sh</code></td>
+<td>Cloudmesh Jetstream2 provisioning procedure</td>
+</tr>
+<tr>
+<td><code>scripts/smoke-cloud.py</code></td>
+<td>Live cloud application lifecycle and restart verification</td>
+</tr>
+</tbody>
+</table>
+<h3 id="71-automated-regression-verification">7.1 Automated Regression Verification</h3>
+<p>The database-independent test suite can be executed using:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
+</code></pre></div>
+<p>The dedicated verification script additionally supports
+PostgreSQL integration testing:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>bash<span class="w"> </span>scripts/verify-mvp3e.sh
+</code></pre></div>
+<p>This script:</p>
+<ol>
+<li>Records the source revision and development environment.</li>
+<li>Checks dependency consistency.</li>
+<li>Records selected source-file integrity hashes.</li>
+<li>Executes the database-independent test suite.</li>
+<li>Privately requests the restricted test database password.</li>
+<li>Enables PostgreSQL integration tests.</li>
+<li>Executes the complete verification suite.</li>
+<li>Records test output and exit codes.</li>
+</ol>
+<p>The required PostgreSQL test database must already be
+configured before the complete verification is attempted.</p>
+<p>The script creates a timestamped evidence directory and
+removes the exported test password from its shell environment
+when execution ends.</p>
+<h3 id="72-test-environment-isolation">7.2 Test Environment Isolation</h3>
+<p>The PostgreSQL test environment uses a separate database
+and restricted account.</p>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Database</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Running application</td>
+<td>bioconsent_dev</td>
+<td>bioconsent_app</td>
+</tr>
+<tr>
+<td>Verification environment</td>
+<td>bioconsent_test</td>
+<td>bioconsent_test_app</td>
+</tr>
+</tbody>
+</table>
+<p>This separation reduces interference between the demonstration
+application and database integration testing.</p>
+<p>Historical verification scripts and evidence directories
+are retained for traceability. The latest verification script
+should be preferred for generating a new test record.</p>
+<p><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/scripts/verify-mvp3e.sh">View final regression verification script</a></p>
+<hr />
+<h2 id="8-infrastructure-and-deployment-automation">8. Infrastructure and Deployment Automation</h2>
+<p>Cloudmesh and Docker Compose serve separate functions
+within the deployment workflow.</p>
+<p>Cloudmesh manages the virtual machine infrastructure.
+Docker packages the application, while Docker Compose manages
+the application and database services inside the VM.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    SOURCE["GitHub Source"]
+
+    CMX["Cloudmesh"]
+
+    VM["Jetstream2 VM"]
+
+    BUILD["Docker Image"]
+
+    COMPOSE["Docker Compose"]
+
+    APP["FastAPI Application"]
+
+    DB[("PostgreSQL")]
+
+    CMX --&gt; VM
+
+    SOURCE --&gt; BUILD
+    BUILD --&gt; COMPOSE
+
+    VM --&gt; COMPOSE
+
+    COMPOSE --&gt; APP
+    COMPOSE --&gt; DB
+
+    APP --&gt; DB</code></pre>
+<p>The provisioning script checks for an existing virtual
+machine before attempting to create another instance.</p>
+<p>During actual provisioning, Cloudmesh created the virtual
+machine successfully, but its automated SSH verification
+stalled.</p>
+<p>Independent infrastructure inspection and direct SSH access
+were therefore used to verify the operational VM.</p>
+<p>The provisioning procedure should not be blindly repeated
+against an existing deployment.</p>
+<p>Further infrastructure details are provided in the
+<a href="../cloud-deployment/">Cloud Deployment and Infrastructure</a>
+documentation.</p>
+<hr />
+<h2 id="9-containerized-deployment">9. Containerized Deployment</h2>
+<h3 id="91-application-packaging">9.1 Application Packaging</h3>
+<p>The Dockerfile defines the application runtime, installs
+dependencies, packages the browser interface, and configures
+non-root application execution.</p>
+<p>The verified cloud build used the following fallback
+because Docker Buildx was unavailable:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>env<span class="w"> </span><span class="nv">DOCKER_BUILDKIT</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>bioconsent-app:mvp4<span class="w"> </span>.
+</code></pre></div>
+<p>This command represents the actual successful build method.</p>
+<p>It is not presented as the preferred long-term alternative
+to a maintained BuildKit environment.</p>
+<h3 id="92-controlled-application-redeployment">9.2 Controlled Application Redeployment</h3>
+<p>The updated browser interface was deployed by recreating
+only the application service.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span>--no-deps<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span>--no-build<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span>--pull<span class="w"> </span>never<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span>--force-recreate<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span>--wait<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span>--wait-timeout<span class="w"> </span><span class="m">120</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span>app
+</code></pre></div>
+<p>This procedure requires an existing healthy database service,
+a successfully built application image, and valid private
+environment configuration.</p>
+<p>The original PostgreSQL container was preserved during
+the application replacement.</p>
+<h3 id="93-persistent-service-architecture">9.3 Persistent Service Architecture</h3>
+<p>The application and database operate independently.</p>
+<p>The PostgreSQL database uses a named persistent volume,
+allowing application service replacement without intentionally
+deleting stored consent and audit records.</p>
+<p>Destructive volume removal is excluded from ordinary
+application redeployment procedures.</p>
+<p><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/compose.yaml">View Docker Compose configuration</a></p>
+<hr />
+<h2 id="10-live-cloud-application-smoke-testing">10. Live Cloud Application Smoke Testing</h2>
+<p>The application-specific smoke test is implemented in:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>scripts/smoke-cloud.py
+</code></pre></div>
+<p>The test communicates with the deployed FastAPI application
+through actual HTTP requests and authenticates using the
+privately configured demonstration identities.</p>
+<p>It also inspects the real Docker Compose services and
+verifies persistence across controlled service restarts.</p>
+<h3 id="101-smoke-test-workflow">10.1 Smoke-Test Workflow</h3>
+<pre class="mermaid"><code>flowchart TD
+
+    HEALTH["Verify Application and Database Availability"]
+
+    GRANT["Grant Synthetic Consent"]
+
+    VERIFY["Verify Authorized Processing"]
+
+    DENY["Reject Unauthorized Purpose and Administrator Access"]
+
+    RESTARTAPP["Restart Application Container"]
+
+    PERSIST["Verify Active Consent Persistence"]
+
+    REVOKE["Revoke Consent"]
+
+    POSTREVOKE["Verify Processing Denial"]
+
+    RESTARTDB["Restart PostgreSQL"]
+
+    AUDIT["Verify Revocation and Original Audit History"]
+
+    RESULT["Record Results and Exit Status"]
+
+    HEALTH --&gt; GRANT
+    GRANT --&gt; VERIFY
+    VERIFY --&gt; DENY
+    DENY --&gt; RESTARTAPP
+    RESTARTAPP --&gt; PERSIST
+    PERSIST --&gt; REVOKE
+    REVOKE --&gt; POSTREVOKE
+    POSTREVOKE --&gt; RESTARTDB
+    RESTARTDB --&gt; AUDIT
+    AUDIT --&gt; RESULT</code></pre>
+<h3 id="102-execution-preconditions">10.2 Execution Preconditions</h3>
+<p>The smoke test requires:</p>
+<ul>
+<li>An authorized and operational demonstration VM.</li>
+<li>Running application and PostgreSQL services.</li>
+<li>Valid private demonstration credentials.</li>
+<li>A synthetic subject identifier.</li>
+<li>Distinct authentication tokens for the configured roles.</li>
+<li>Permission to inspect and restart the Docker services.</li>
+<li>No existing active consent for the smoke-test subject
+  and tested purpose.</li>
+</ul>
+<p>The test creates and revokes consent records, generates
+audit events, and restarts the application and database.</p>
+<p>It must therefore be executed only against the intended
+educational demonstration environment.</p>
+<p>It is not a read-only production monitoring procedure.</p>
+<h3 id="103-verification-evidence">10.3 Verification Evidence</h3>
+<p>The final smoke-test procedure completed successfully on
+December 9, 2026.</p>
+<p>The recorded results are available in
+<a href="../project/project/#appendix-a-verified-results-and-evidence">Appendix A of the Project Report</a>.</p>
+<p><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/scripts/smoke-cloud.py">View the live cloud smoke-test implementation</a></p>
+<h3 id="104-distinction-from-cloudmesh-provider-smoke-tests">10.4 Distinction from Cloudmesh Provider Smoke Tests</h3>
+<p>The Cloudmesh provider assignments verify virtual machine
+management operations such as provisioning, starting,
+stopping, SSH connectivity, key management, and deletion.</p>
+<p>The Biometric Contracts application smoke test verifies
+application-specific behavior running within a cloud VM.</p>
+<p>These procedures have different technical scopes and should
+not be represented as interchangeable tests.</p>
+<hr />
+<h2 id="11-evidence-management-and-integrity">11. Evidence Management and Integrity</h2>
+<p>Reproducibility requires preserving the actual procedures
+and their observed outputs.</p>
+<p>The project maintains timestamped verification artifacts
+under:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>assignments/reports/evidence/
+</code></pre></div>
+<p>The final deployment evidence includes:</p>
+<ul>
+<li>Exact tested source revision.</li>
+<li>Docker build output.</li>
+<li>Application redeployment verification.</li>
+<li>Live cloud smoke-test output.</li>
+<li>Service health verification.</li>
+<li>Initial credential rotation verification.</li>
+<li>Evidence integrity manifest.</li>
+</ul>
+<p>Sensitive configuration values are excluded from the
+published evidence.</p>
+<p>Raw verification artifacts were retained separately
+from the reviewed and normalized repository copies.</p>
+<h3 id="111-evidence-integrity">11.1 Evidence Integrity</h3>
+<p>SHA-256 hashes were generated for the archived
+verification files.</p>
+<p>The evidence directory includes a <code>.gitattributes</code> file
+to preserve consistent LF line endings across platforms.</p>
+<p>From the repository root, the final archive can be checked
+using:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">cd</span><span class="w"> </span>assignments/reports/evidence/2026-12-09-biometric-final
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>sha256sum<span class="w"> </span>-c<span class="w"> </span>SHA256SUMS
+</code></pre></div>
+<p>Matching hashes establish consistency with the archived files.</p>
+<p>They do not independently establish the authenticity of
+the original test execution.</p>
+<p><a href="https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-biometric-final">View final deployment evidence archive</a></p>
+<hr />
+<h2 id="12-responsible-ai-assisted-engineering">12. Responsible AI-Assisted Engineering</h2>
+<p>Cline, Gemma 4, and ChatGPT supported architectural analysis,
+implementation, debugging, testing, and documentation.</p>
+<p>AI-generated suggestions were evaluated against explicit
+technical requirements.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    REQUIREMENTS["Student Requirements"]
+
+    AI["LLM-Assisted Suggestions"]
+
+    REVIEW["Technical Review"]
+
+    TEST["Independent Verification"]
+
+    CHECK{"Correct Implementation?"}
+
+    FIX["Revise Implementation"]
+
+    ACCEPT["Verified Source Code"]
+
+    REQUIREMENTS --&gt; AI
+    AI --&gt; REVIEW
+    REVIEW --&gt; TEST
+    TEST --&gt; CHECK
+
+    CHECK --&gt;|"No"| FIX
+    FIX --&gt; REVIEW
+
+    CHECK --&gt;|"Yes"| ACCEPT</code></pre>
+<p>An earlier LLM-assisted storage implementation proposed
+SQLite rather than the intended PostgreSQL architecture.</p>
+<p>The discrepancy was identified and corrected, followed by
+independent PostgreSQL integration and security verification.</p>
+<p>This demonstrates that AI-generated software must be
+understood and tested rather than accepted solely because
+it appears functional.</p>
+<p>The runtime authorization engine remains deterministic
+and independent of LLM inference.</p>
+<hr />
+<h2 id="13-documentation-and-continuous-integration">13. Documentation and Continuous Integration</h2>
+<p>MkDocs provides the technical documentation associated
+with the implemented application.</p>
+<p>The documentation is maintained alongside the application
+source and includes:</p>
+<ul>
+<li>Project report.</li>
+<li>System architecture.</li>
+<li>Security and privacy.</li>
+<li>Cloud deployment.</li>
+<li>DevOps and reproducibility.</li>
+<li>Technical verification evidence.</li>
+</ul>
+<h3 id="131-local-documentation-validation">13.1 Local Documentation Validation</h3>
+<p>The documentation can be built locally using:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>python<span class="w"> </span>-m<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</code></pre></div>
+<p>The strict build treats reported build warnings as errors.</p>
+<p>The documentation can also be served locally using:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>python<span class="w"> </span>-m<span class="w"> </span>mkdocs<span class="w"> </span>serve
+</code></pre></div>
+<p>Mermaid diagrams are configured through the Material for
+MkDocs theme and SuperFences extension.</p>
+<p>A successful documentation build should be supplemented
+by browser inspection to confirm that diagrams and
+navigation render correctly.</p>
+<h3 id="132-github-actions-publishing-workflow">13.2 GitHub Actions Publishing Workflow</h3>
+<p>The repository contains a GitHub Actions workflow for
+publishing MkDocs documentation following changes to
+the main branch.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    BRANCH["Documentation Feature Branch"]
+
+    REVIEW["Review and Strict Build"]
+
+    MAIN["Main Branch"]
+
+    ACTIONS["GitHub Actions"]
+
+    PAGES["Published GitHub Pages"]
+
+    BRANCH --&gt; REVIEW
+    REVIEW --&gt; MAIN
+    MAIN --&gt; ACTIONS
+    ACTIONS --&gt; PAGES</code></pre>
+<p><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/feature/biometric-consent-ui/.github/workflows/publish.yml">View documentation publishing workflow</a></p>
+<p>The documentation publication workflow is distinct
+from automated cloud application deployment.</p>
+<p>The project does not claim a fully automated continuous
+deployment pipeline for the Jetstream2 application.</p>
+<p>Final publication must be confirmed by inspecting the
+GitHub Actions result and the rendered website.</p>
+<hr />
+<h2 id="14-engineering-limitations">14. Engineering Limitations</h2>
+<p>The implemented workflow supports repeatable development,
+testing, packaging, and deployment verification.</p>
+<p>However, several capabilities remain outside the
+verified scope:</p>
+<ul>
+<li>Fully automated cloud infrastructure provisioning
+  without manual intervention.</li>
+<li>Automated application deployment triggered by every commit.</li>
+<li>Production-grade secrets management.</li>
+<li>Fully locked and reproducible dependency resolution.</li>
+<li>Infrastructure-wide security assessment.</li>
+<li>Automated backup and recovery verification.</li>
+<li>High availability and automatic failover.</li>
+<li>Production-scale performance testing.</li>
+</ul>
+<p>The project distinguishes reproducible documented procedures
+from complete production automation.</p>
+<hr />
+<h2 id="15-conclusion">15. Conclusion</h2>
+<p>The Biometric Contracts project demonstrates the practical
+application of DevOps through incremental development,
+version control, automated testing, container packaging,
+cloud infrastructure management, and independent deployment
+verification.</p>
+<p>The engineering workflow establishes that generating
+source code, passing unit tests, creating a virtual machine,
+and deploying a correct application are separate technical
+achievements requiring different verification methods.</p>
+<p>Through preserved scripts, versioned configuration, explicit
+engineering limitations, and archived verification evidence,
+the project provides a reproducible foundation for continued
+Biometric Contracts research.</p>
+<hr />
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="../project/project/">Complete Project Report</a></li>
+<li><a href="../architecture/">System Architecture</a></li>
+<li><a href="../security/">Security and Privacy</a></li>
+<li><a href="../cloud-deployment/">Cloud Deployment and Infrastructure</a></li>
+<li><a href="../cloud-security-shared-responsibility/">Cloud Security and Shared Responsibility</a></li>
+</ul>
+<h2 id="technical-references">Technical References</h2>
+<ul>
+<li><a href="https://github.com/cloudmesh-ai/cloudmesh-ai-vm">Cloudmesh VM Framework</a></li>
+<li><a href="https://cloudmesh-ai.github.io/cloudmesh-ai-lecture/">Cloud Computing Course Resources</a></li>
+<li><a href="https://docs.pytest.org/">pytest Documentation</a></li>
+<li><a href="https://docs.docker.com/">Docker Documentation</a></li>
+<li><a href="https://git-scm.com/doc">Git Documentation</a></li>
+<li><a href="https://www.mkdocs.org/">MkDocs Documentation</a></li>
+</ul>
+<hr />
+<p><strong>Stephanie Wallace</strong><br />
+M.S. Computer Science<br />
+Loyola University Chicago<br />
+December 2026</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../cloud-deployment/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Cloud Deployment">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Cloud Deployment
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../mvp1-consent-lifecycle/" class="md-footer__link md-footer__link--next" aria-label="Next: MVP 1 - Consent Lifecycle">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                MVP 1 - Consent Lifecycle
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Stephanie Wallace
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,5027 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Cloud-Native Biometric Consent and Audit Platform. Cloud Computing, DevOps, and AI course project by Stephanie Wallace at Loyola University Chicago.
+">
+      
+      
+        <meta name="author" content="Stephanie Wallace">
+      
+      
+        <link rel="canonical" href="https://cloudmesh-ai-luc.github.io/AnieWall/security/">
+      
+      
+        <link rel="prev" href="../architecture/">
+      
+      
+        <link rel="next" href="../cloud-security-shared-responsibility/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Security and Privacy - Biometric Contracts | AnieWall</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#security-and-privacy-architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Biometric Contracts | AnieWall" class="md-header__button md-logo" aria-label="Biometric Contracts | AnieWall" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Biometric Contracts | AnieWall
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Security and Privacy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cloudmesh-ai-luc/AnieWall" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cloudmesh-ai-luc/AnieWall
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../project/project/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Project Report
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../summary-student/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Student Summary
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Security
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../cloud-deployment/" class="md-tabs__link">
+          
+  
+  
+  Deployment and DevOps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../mvp1-consent-lifecycle/" class="md-tabs__link">
+          
+  
+  
+  Development History
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../contributions/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Shared Contributions
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Biometric Contracts | AnieWall" class="md-nav__button md-logo" aria-label="Biometric Contracts | AnieWall" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Biometric Contracts | AnieWall
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cloudmesh-ai-luc/AnieWall" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    cloudmesh-ai-luc/AnieWall
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project/project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../summary-student/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Student Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security and Privacy
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security and Privacy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cloud-native-biometric-consent-and-audit-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud-Native Biometric Consent and Audit Platform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-security-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Security Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Security Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-security-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Security Objectives
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-defense-in-depth-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Defense-in-Depth Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-threat-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Threat Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Threat Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-threats-and-mitigations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Threats and Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-trust-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Trust Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-authentication-and-identity-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Authentication and Identity Management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Authentication and Identity Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-trusted-principal-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Trusted Principal Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-authentication-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Authentication Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-authentication-status-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Authentication Status Codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-browser-session-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Browser Session Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-authentication-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Authentication Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-role-based-access-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Role-Based Access Control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Role-Based Access Control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-role-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Role Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-authorization-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Authorization Matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-server-side-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Server-Side Enforcement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-relevant-source-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Relevant Source Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-deterministic-consent-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Deterministic Consent Enforcement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Deterministic Consent Enforcement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-authorization-decision-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Authorization Decision Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-authorization-reasons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Authorization Reasons
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-purpose-limitation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Purpose Limitation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-revocation-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Revocation Enforcement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-enforcement-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Enforcement Boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-database-security-and-least-privilege" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Database Security and Least Privilege
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Database Security and Least Privilege">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-database-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Database Roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-database-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Database Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-database-permission-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Database Permission Matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-restricted-consent-modification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Restricted Consent Modification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-restricted-audit-modification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5 Restricted Audit Modification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-database-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6 Database Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-database-security-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7 Database Security Implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-transactional-integrity-and-concurrency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Transactional Integrity and Concurrency
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Transactional Integrity and Concurrency">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-transactional-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Transactional Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-duplicate-consent-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Duplicate Consent Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-revocation-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Revocation Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-concurrency-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Concurrency Controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-verified-integrity-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Verified Integrity Behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-administrator-misuse-and-separation-of-duties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Administrator Misuse and Separation of Duties
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Administrator Misuse and Separation of Duties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-administrative-trust-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Administrative Trust Boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-application-administrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Application Administrator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-restricted-database-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Restricted Database Account
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-privileged-infrastructure-administrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Privileged Infrastructure Administrator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-future-administrator-resistant-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Future Administrator-Resistant Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-auditability-and-accountability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Auditability and Accountability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Auditability and Accountability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-audit-event-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Audit Event Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-example-audit-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Example Audit History
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-audit-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Audit Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-audit-persistence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 Audit Persistence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#105-audit-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5 Audit Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-cloud-network-and-container-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Cloud Network and Container Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Cloud Network and Container Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-network-security-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Network Security Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-restricted-application-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Restricted Application Exposure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-database-network-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Database Network Isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-non-root-application-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 Non-Root Application Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#115-encryption-in-transit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5 Encryption in Transit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#116-encryption-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.6 Encryption at Rest
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-credential-and-secrets-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Credential and Secrets Management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Credential and Secrets Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-externalized-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Externalized Credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-repository-exclusion-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Repository Exclusion Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-verified-credential-rotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Verified Credential Rotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-secure-evidence-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.4 Secure Evidence Handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#125-production-secrets-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.5 Production Secrets Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-privacy-by-design-and-data-minimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Privacy by Design and Data Minimization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Privacy by Design and Data Minimization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-data-collected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.1 Data Collected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-purpose-limitation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.2 Purpose Limitation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-revocation-and-data-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.3 Revocation and Data Retention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#134-regulatory-and-standards-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4 Regulatory and Standards Context
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-cloud-shared-responsibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Cloud Shared Responsibility
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Cloud Shared Responsibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-shared-responsibility-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 Shared-Responsibility Matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-application-of-classroom-security-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 Application of Classroom Security Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-artificial-intelligence-and-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Artificial Intelligence and Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Artificial Intelligence and Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#151-separation-of-ai-and-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.1 Separation of AI and Authorization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#152-ai-related-engineering-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.2 AI-Related Engineering Risks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#153-independent-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.3 Independent Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#154-future-advisory-ai-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4 Future Advisory AI Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-security-testing-and-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Security Testing and Verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Security Testing and Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-automated-security-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.1 Automated Security Coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#162-live-postgresql-security-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.2 Live PostgreSQL Security Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#163-postgresql-error-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.3 PostgreSQL Error Codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#164-live-application-security-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.4 Live Application Security Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#165-security-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.5 Security Evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-implemented-controls-and-remaining-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Implemented Controls and Remaining Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-security-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Security Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-security-shared-responsibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Shared Responsibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment and DevOps
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deployment and DevOps
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cloud-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../devops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevOps and Reproducibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development History
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development History
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvp1-consent-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVP 1 - Consent Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvp2-authenticated-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVP 2 - Authenticated API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared Contributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cloud-native-biometric-consent-and-audit-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud-Native Biometric Consent and Audit Platform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-security-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Security Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Security Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-security-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Security Objectives
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-defense-in-depth-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Defense-in-Depth Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-threat-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Threat Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Threat Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-threats-and-mitigations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Threats and Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-trust-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Trust Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-authentication-and-identity-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Authentication and Identity Management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Authentication and Identity Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-trusted-principal-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Trusted Principal Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-authentication-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Authentication Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-authentication-status-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Authentication Status Codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-browser-session-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Browser Session Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-authentication-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Authentication Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-role-based-access-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Role-Based Access Control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Role-Based Access Control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-role-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Role Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-authorization-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Authorization Matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-server-side-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Server-Side Enforcement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-relevant-source-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Relevant Source Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-deterministic-consent-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Deterministic Consent Enforcement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Deterministic Consent Enforcement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-authorization-decision-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Authorization Decision Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-authorization-reasons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Authorization Reasons
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-purpose-limitation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Purpose Limitation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-revocation-enforcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Revocation Enforcement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-enforcement-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Enforcement Boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-database-security-and-least-privilege" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Database Security and Least Privilege
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Database Security and Least Privilege">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-database-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Database Roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-database-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Database Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-database-permission-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Database Permission Matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-restricted-consent-modification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Restricted Consent Modification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-restricted-audit-modification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.5 Restricted Audit Modification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-database-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.6 Database Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-database-security-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7 Database Security Implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-transactional-integrity-and-concurrency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Transactional Integrity and Concurrency
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Transactional Integrity and Concurrency">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-transactional-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Transactional Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-duplicate-consent-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Duplicate Consent Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-revocation-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Revocation Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-concurrency-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Concurrency Controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-verified-integrity-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Verified Integrity Behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-administrator-misuse-and-separation-of-duties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Administrator Misuse and Separation of Duties
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Administrator Misuse and Separation of Duties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-administrative-trust-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Administrative Trust Boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-application-administrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Application Administrator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-restricted-database-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Restricted Database Account
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-privileged-infrastructure-administrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Privileged Infrastructure Administrator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-future-administrator-resistant-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Future Administrator-Resistant Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-auditability-and-accountability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Auditability and Accountability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Auditability and Accountability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-audit-event-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Audit Event Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-example-audit-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Example Audit History
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-audit-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Audit Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-audit-persistence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 Audit Persistence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#105-audit-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5 Audit Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-cloud-network-and-container-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Cloud Network and Container Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Cloud Network and Container Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-network-security-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Network Security Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-restricted-application-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Restricted Application Exposure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-database-network-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Database Network Isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-non-root-application-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 Non-Root Application Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#115-encryption-in-transit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5 Encryption in Transit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#116-encryption-at-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.6 Encryption at Rest
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-credential-and-secrets-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Credential and Secrets Management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Credential and Secrets Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-externalized-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Externalized Credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-repository-exclusion-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Repository Exclusion Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-verified-credential-rotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Verified Credential Rotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-secure-evidence-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.4 Secure Evidence Handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#125-production-secrets-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.5 Production Secrets Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-privacy-by-design-and-data-minimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Privacy by Design and Data Minimization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Privacy by Design and Data Minimization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-data-collected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.1 Data Collected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-purpose-limitation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.2 Purpose Limitation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-revocation-and-data-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.3 Revocation and Data Retention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#134-regulatory-and-standards-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4 Regulatory and Standards Context
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-cloud-shared-responsibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Cloud Shared Responsibility
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Cloud Shared Responsibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-shared-responsibility-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 Shared-Responsibility Matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-application-of-classroom-security-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 Application of Classroom Security Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-artificial-intelligence-and-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Artificial Intelligence and Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Artificial Intelligence and Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#151-separation-of-ai-and-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.1 Separation of AI and Authorization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#152-ai-related-engineering-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.2 AI-Related Engineering Risks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#153-independent-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.3 Independent Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#154-future-advisory-ai-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4 Future Advisory AI Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-security-testing-and-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Security Testing and Verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Security Testing and Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-automated-security-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.1 Automated Security Coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#162-live-postgresql-security-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.2 Live PostgreSQL Security Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#163-postgresql-error-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.3 PostgreSQL Error Codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#164-live-application-security-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.4 Live Application Security Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#165-security-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.5 Security Evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-implemented-controls-and-remaining-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Implemented Controls and Remaining Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-security-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Security Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="security-and-privacy-architecture">Security and Privacy Architecture</h1>
+<h2 id="cloud-native-biometric-consent-and-audit-platform">Cloud-Native Biometric Consent and Audit Platform</h2>
+<p><strong>Project:</strong> Biometric Contracts<br />
+<strong>Author:</strong> Stephanie Wallace<br />
+<strong>Course:</strong> CS 388/488 — Cloud Computing, DevOps, and AI<br />
+<strong>Institution:</strong> Loyola University Chicago<br />
+<strong>Last Updated:</strong> December 9, 2026</p>
+<hr />
+<h2 id="1-security-overview">1. Security Overview</h2>
+<p>Security and privacy are fundamental architectural requirements of the Cloud-Native Biometric Consent and Audit Platform.</p>
+<p>Biometric characteristics are particularly sensitive because, unlike passwords, compromised physiological characteristics cannot readily be replaced.</p>
+<p>The platform investigates how biometric consent can be translated into enforceable technical controls while preserving accountability throughout the consent lifecycle.</p>
+<p>The implemented prototype combines:</p>
+<ul>
+<li>Authentication and trusted identity assignment.</li>
+<li>Role-based access control.</li>
+<li>Purpose-specific authorization.</li>
+<li>Deterministic consent enforcement.</li>
+<li>Transactional database operations.</li>
+<li>Least-privilege database access.</li>
+<li>Restricted audit modification.</li>
+<li>Network exposure reduction.</li>
+<li>Credential management.</li>
+<li>Synthetic data minimization.</li>
+<li>Independent security verification.</li>
+</ul>
+<p>The system operates on a Jetstream2 OpenStack virtual machine using separate application and PostgreSQL containers.</p>
+<p>No actual biometric images, fingerprints, facial templates, iris templates, or other biometric samples are stored.</p>
+<h3 id="11-security-objectives">1.1 Security Objectives</h3>
+<table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confidentiality</td>
+<td>Restricted application and database access</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Transactional operations, database constraints, and restricted modification privileges</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Container health checks and persistent storage</td>
+</tr>
+<tr>
+<td>Accountability</td>
+<td>Structured audit events and authenticated actor identities</td>
+</tr>
+<tr>
+<td>Purpose limitation</td>
+<td>Exact-purpose authorization</td>
+</tr>
+<tr>
+<td>Revocation enforcement</td>
+<td>Verification against current consent state</td>
+</tr>
+<tr>
+<td>Administrative separation</td>
+<td>Distinction between application and infrastructure privileges</td>
+</tr>
+<tr>
+<td>Data minimization</td>
+<td>Synthetic identifiers and limited consent metadata</td>
+</tr>
+<tr>
+<td>Reproducibility</td>
+<td>Automated security tests and archived verification evidence</td>
+</tr>
+</tbody>
+</table>
+<p>Availability controls in the current prototype do not constitute high availability, automatic failover, or disaster recovery.</p>
+<hr />
+<h2 id="2-defense-in-depth-architecture">2. Defense-in-Depth Architecture</h2>
+<p>The platform applies multiple security controls across different architectural layers.</p>
+<pre class="mermaid"><code>flowchart TB
+
+    USER["Authenticated Subject / Client / Auditor"]
+
+    NETWORK["Network Boundary&lt;br/&gt;SSH Tunnel and Loopback Binding"]
+
+    AUTH["Authentication Boundary&lt;br/&gt;Trusted Bearer Credentials"]
+
+    RBAC["Authorization Boundary&lt;br/&gt;Role and Ownership Checks"]
+
+    POLICY["Policy Boundary&lt;br/&gt;Deterministic Consent Engine"]
+
+    TRANSACTION["Consistency Boundary&lt;br/&gt;Transactional Storage"]
+
+    PRIVILEGES["Database Boundary&lt;br/&gt;Restricted PostgreSQL Role"]
+
+    DATA[("Consent Records and Audit Events")]
+
+    USER --&gt; NETWORK
+    NETWORK --&gt; AUTH
+    AUTH --&gt; RBAC
+    RBAC --&gt; POLICY
+    POLICY --&gt; TRANSACTION
+    TRANSACTION --&gt; PRIVILEGES
+    PRIVILEGES --&gt; DATA
+
+    classDef security fill:#dceaf5,stroke:#35658c,color:#172d43
+    classDef storage fill:#e0eee7,stroke:#39765c,color:#173b2b
+
+    class NETWORK,AUTH,RBAC,POLICY,TRANSACTION,PRIVILEGES security
+    class DATA storage</code></pre>
+<p>Each layer addresses a different security concern.</p>
+<p>The architecture does not rely exclusively on the browser interface or a single authorization mechanism.</p>
+<p>For example, hiding an operation in the browser does not prevent someone from attempting the corresponding API request. The application must independently enforce authorization at the server boundary.</p>
+<hr />
+<h2 id="3-threat-model">3. Threat Model</h2>
+<p>The threat model considers unauthorized users, relying applications, application administrators, compromised credentials, and privileged infrastructure actors.</p>
+<h3 id="31-threats-and-mitigations">3.1 Threats and Mitigations</h3>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Implemented Mitigation</th>
+<th>Residual Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unauthorized consent creation</td>
+<td>Trusted subject authentication</td>
+<td>Compromised subject credentials</td>
+</tr>
+<tr>
+<td>Cross-subject consent modification</td>
+<td>Subject ownership checks</td>
+<td>Privileged infrastructure access</td>
+</tr>
+<tr>
+<td>Unauthorized processing purpose</td>
+<td>Registered client-purpose restrictions</td>
+<td>External clients may disregard decisions</td>
+</tr>
+<tr>
+<td>Processing after consent withdrawal</td>
+<td>Current-state verification</td>
+<td>No distributed revocation propagation</td>
+</tr>
+<tr>
+<td>Duplicate active consent</td>
+<td>Partial unique database index</td>
+<td>No distributed database coordination</td>
+</tr>
+<tr>
+<td>Unauthorized consent reactivation</td>
+<td>Database revocation trigger</td>
+<td>Superuser bypass</td>
+</tr>
+<tr>
+<td>Audit modification</td>
+<td>Restricted database privileges</td>
+<td>Privileged database administration</td>
+</tr>
+<tr>
+<td>Administrator consent override</td>
+<td>Application role restrictions</td>
+<td>Infrastructure administrators remain trusted</td>
+</tr>
+<tr>
+<td>Credential exposure</td>
+<td>Externalized configuration and rotation procedures</td>
+<td>No production secrets manager</td>
+</tr>
+<tr>
+<td>Public application exposure</td>
+<td>SSH tunneling and loopback binding</td>
+<td>Compromised host or SSH access</td>
+</tr>
+<tr>
+<td>LLM-generated authorization errors</td>
+<td>LLM excluded from authorization decisions</td>
+<td>AI-generated development errors</td>
+</tr>
+<tr>
+<td>Application restart</td>
+<td>Persistent PostgreSQL storage</td>
+<td>Temporary service interruption</td>
+</tr>
+<tr>
+<td>Complete infrastructure loss</td>
+<td>Named persistent database volume</td>
+<td>Disaster recovery not demonstrated</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-trust-assumptions">3.2 Trust Assumptions</h3>
+<p>The prototype assumes that:</p>
+<ul>
+<li>The cloud virtual machine is under authorized project administration.</li>
+<li>The PostgreSQL superuser and database owner are trusted for infrastructure maintenance.</li>
+<li>Demonstration credentials are controlled by authorized operators.</li>
+<li>The application source and deployment configuration correspond to the verified implementation.</li>
+<li>Relying applications respect the authorization decision returned by the consent service.</li>
+<li>All demonstration data is synthetic.</li>
+</ul>
+<p>The platform does not claim protection against every possible action by a fully privileged or compromised infrastructure administrator.</p>
+<hr />
+<h2 id="4-authentication-and-identity-management">4. Authentication and Identity Management</h2>
+<h3 id="41-trusted-principal-model">4.1 Trusted Principal Model</h3>
+<p>The application represents authenticated identities using a trusted principal model.</p>
+<p>A principal contains:</p>
+<ul>
+<li>Actor identifier.</li>
+<li>Application role.</li>
+<li>Subject identifier, where applicable.</li>
+</ul>
+<p>The server maps demonstration bearer credentials to predefined trusted principals.</p>
+<p>The client cannot create an administrative or auditor identity by supplying a different role in an HTTP request.</p>
+<h3 id="42-authentication-workflow">4.2 Authentication Workflow</h3>
+<pre class="mermaid"><code>flowchart TD
+
+    REQUEST["Incoming HTTP Request"]
+
+    TOKEN{"Valid Bearer Credential?"}
+
+    DENY["HTTP 401 Unauthorized"]
+
+    IDENTITY["Resolve Server-Side Principal"]
+
+    ROLE["Determine Trusted Application Role"]
+
+    SESSION["Return Identity or Evaluate Requested Operation"]
+
+    REQUEST --&gt; TOKEN
+    TOKEN --&gt;|"No"| DENY
+    TOKEN --&gt;|"Yes"| IDENTITY
+    IDENTITY --&gt; ROLE
+    ROLE --&gt; SESSION
+
+    classDef denied fill:#f8e3e3,stroke:#ae4747,color:#641f1f
+    classDef trusted fill:#e0eee7,stroke:#39765c,color:#173b2b
+
+    class DENY denied
+    class IDENTITY,ROLE,SESSION trusted</code></pre>
+<p>The API compares supplied credentials against the configured trusted registry using <code>secrets.compare_digest()</code>.</p>
+<p>This avoids ordinary string comparison when checking bearer credentials.</p>
+<p>The token registry is established during application startup.</p>
+<p>Changing the configured demonstration credentials therefore requires recreating or restarting the application with the updated configuration.</p>
+<h3 id="43-authentication-status-codes">4.3 Authentication Status Codes</h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP 200</td>
+<td>Successful authenticated operation</td>
+</tr>
+<tr>
+<td>HTTP 201</td>
+<td>Consent successfully created</td>
+</tr>
+<tr>
+<td>HTTP 401</td>
+<td>Missing or invalid authentication credential</td>
+</tr>
+<tr>
+<td>HTTP 403</td>
+<td>Authenticated identity lacks required authorization</td>
+</tr>
+<tr>
+<td>HTTP 404</td>
+<td>Requested consent record not found</td>
+</tr>
+<tr>
+<td>HTTP 409</td>
+<td>Conflicting active consent</td>
+</tr>
+<tr>
+<td>HTTP 422</td>
+<td>Invalid request or unsupported input</td>
+</tr>
+</tbody>
+</table>
+<p>An authentication failure is distinct from an authorization failure.</p>
+<p>A valid credential establishes identity but does not automatically grant permission to perform every application operation.</p>
+<h3 id="44-browser-session-management">4.4 Browser Session Management</h3>
+<p>The operational browser interface maintains authenticated demonstration sessions in JavaScript memory.</p>
+<p>Users may switch between authenticated subject, relying-client, and auditor sessions.</p>
+<p>The interface does not intentionally persist bearer credentials in browser local storage.</p>
+<p>Refreshing the application clears its in-memory session state.</p>
+<p>The browser's role-based navigation improves usability, while the API independently enforces the actual authorization restrictions.</p>
+<h3 id="45-authentication-limitations">4.5 Authentication Limitations</h3>
+<p>The current authentication mechanism is suitable for a restricted educational demonstration.</p>
+<p>It does not implement:</p>
+<ul>
+<li>A production identity provider.</li>
+<li>OAuth 2.0 or OpenID Connect integration.</li>
+<li>Multi-factor authentication.</li>
+<li>Automatic token expiration.</li>
+<li>Enterprise identity federation.</li>
+<li>Production account recovery.</li>
+<li>Comprehensive session revocation management.</li>
+</ul>
+<p>These mechanisms remain relevant requirements for a production deployment.</p>
+<hr />
+<h2 id="5-role-based-access-control">5. Role-Based Access Control</h2>
+<p>The application distinguishes four principal roles.</p>
+<h3 id="51-role-responsibilities">5.1 Role Responsibilities</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subject</td>
+<td>Manage their own consent</td>
+</tr>
+<tr>
+<td>Relying client</td>
+<td>Verify authorization for registered processing purposes</td>
+</tr>
+<tr>
+<td>Auditor</td>
+<td>Retrieve authorized audit history</td>
+</tr>
+<tr>
+<td>Application administrator</td>
+<td>Represent an administrative identity without consent-override privileges</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-authorization-matrix">5.2 Authorization Matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Subject</th>
+<th>Relying Client</th>
+<th>Auditor</th>
+<th>Application Administrator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authenticate</td>
+<td>Allowed</td>
+<td>Allowed</td>
+<td>Allowed</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Grant own consent</td>
+<td>Allowed</td>
+<td>Denied</td>
+<td>Denied</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>Read own consent</td>
+<td>Allowed</td>
+<td>Denied</td>
+<td>Denied</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>Revoke own consent</td>
+<td>Allowed</td>
+<td>Denied</td>
+<td>Denied</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>Verify processing authorization</td>
+<td>Denied</td>
+<td>Allowed</td>
+<td>Denied</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>Retrieve audit records</td>
+<td>Denied</td>
+<td>Denied</td>
+<td>Allowed</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>Modify audit records through API</td>
+<td>Denied</td>
+<td>Denied</td>
+<td>Denied</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>Override another subject's consent</td>
+<td>Denied</td>
+<td>Denied</td>
+<td>Denied</td>
+<td>Denied</td>
+</tr>
+</tbody>
+</table>
+<p>Subject operations remain subject to ownership and input validation.</p>
+<p>Relying-client verification remains subject to registered processing purposes and current consent state.</p>
+<h3 id="53-server-side-enforcement">5.3 Server-Side Enforcement</h3>
+<p>Authorization is enforced through the FastAPI interface and the deterministic consent engine.</p>
+<p>The application evaluates:</p>
+<ol>
+<li>Whether the supplied credential is valid.</li>
+<li>Whether the authenticated actor has the required role.</li>
+<li>Whether the actor is permitted to access the specified consent.</li>
+<li>Whether the processing purpose is supported.</li>
+<li>Whether the requested operation satisfies current consent policy.</li>
+</ol>
+<p>Authenticated requests rejected by API role restrictions generate denial audit events.</p>
+<p>Unauthenticated requests are rejected before a trusted principal is established and are not represented as authenticated consent-lifecycle audit events.</p>
+<h3 id="54-relevant-source-code">5.4 Relevant Source Code</h3>
+<ul>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/api.py">FastAPI authentication and authorization</a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/consent.py">Deterministic consent engine</a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/web/workspace.js">Browser workspace</a></li>
+</ul>
+<hr />
+<h2 id="6-deterministic-consent-enforcement">6. Deterministic Consent Enforcement</h2>
+<p>The authorization mechanism evaluates explicit policy rules rather than probabilistic LLM-generated judgments.</p>
+<p>The consent engine follows a default-deny approach.</p>
+<p>A request is permitted only when the registered relying client, requested purpose, subject identifier, and current consent state satisfy the applicable rules.</p>
+<h3 id="61-authorization-decision-flow">6.1 Authorization Decision Flow</h3>
+<pre class="mermaid"><code>flowchart TD
+
+    REQUEST["Authenticated Verification Request"]
+
+    CLIENT{"Registered Client?"}
+
+    PURPOSE{"Client Permitted for Purpose?"}
+
+    VALID{"Valid Subject and Supported Purpose?"}
+
+    RECORD{"Matching Consent Exists?"}
+
+    ACTIVE{"Consent Active?"}
+
+    DENY["DENY"]
+
+    ALLOW["ALLOW"]
+
+    AUDIT["Record Outcome and Reason"]
+
+    RETURN["Commit Transaction and Return Decision"]
+
+    REQUEST --&gt; CLIENT
+
+    CLIENT --&gt;|"No"| DENY
+    CLIENT --&gt;|"Yes"| PURPOSE
+
+    PURPOSE --&gt;|"No"| DENY
+    PURPOSE --&gt;|"Yes"| VALID
+
+    VALID --&gt;|"No"| DENY
+    VALID --&gt;|"Yes"| RECORD
+
+    RECORD --&gt;|"No"| DENY
+    RECORD --&gt;|"Yes"| ACTIVE
+
+    ACTIVE --&gt;|"No"| DENY
+    ACTIVE --&gt;|"Yes"| ALLOW
+
+    ALLOW --&gt; AUDIT
+    DENY --&gt; AUDIT
+    AUDIT --&gt; RETURN
+
+    classDef denied fill:#f8e3e3,stroke:#ae4747,color:#641f1f
+    classDef allowed fill:#e0eee7,stroke:#39765c,color:#173b2b
+
+    class DENY denied
+    class ALLOW allowed</code></pre>
+<h3 id="62-authorization-reasons">6.2 Authorization Reasons</h3>
+<table>
+<thead>
+<tr>
+<th>Decision Reason</th>
+<th>Outcome</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unregistered-client</code></td>
+<td>DENY</td>
+<td>Actor is not a registered relying client</td>
+</tr>
+<tr>
+<td><code>client-purpose-not-permitted</code></td>
+<td>DENY</td>
+<td>Client lacks permission for the requested purpose</td>
+</tr>
+<tr>
+<td><code>invalid-subject-or-purpose</code></td>
+<td>DENY</td>
+<td>Subject or supported purpose validation fails</td>
+</tr>
+<tr>
+<td><code>no-consent</code></td>
+<td>DENY</td>
+<td>No matching consent record exists</td>
+</tr>
+<tr>
+<td><code>revoked</code></td>
+<td>DENY</td>
+<td>Matching consent has been withdrawn</td>
+</tr>
+<tr>
+<td><code>active-purpose-matched</code></td>
+<td>ALLOW</td>
+<td>Current consent is active and applicable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-purpose-limitation">6.3 Purpose Limitation</h3>
+<p>Consent for one processing purpose does not automatically authorize unrelated processing.</p>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+<th>Processing Request</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account authentication with active consent</td>
+<td>ALLOW</td>
+</tr>
+<tr>
+<td>Advertising requested by the demonstration client</td>
+<td>DENY</td>
+</tr>
+<tr>
+<td>Account authentication following revocation</td>
+<td>DENY</td>
+</tr>
+</tbody>
+</table>
+<p>The advertising denial demonstrates the relying-client purpose restriction independently of the existence of an active account-authentication consent.</p>
+<h3 id="64-revocation-enforcement">6.4 Revocation Enforcement</h3>
+<p>A subject may revoke an existing consent record.</p>
+<p>The consent engine evaluates the current consent state during subsequent verification.</p>
+<p>Previously revoked consent cannot be reactivated by modifying its original revocation timestamp.</p>
+<p>If a subject grants consent again, a new consent record is created.</p>
+<h3 id="65-enforcement-boundary">6.5 Enforcement Boundary</h3>
+<p>The prototype evaluates and returns authorization decisions for simulated biometric-processing requests.</p>
+<p>It does not perform actual biometric recognition or directly control an external biometric-processing engine.</p>
+<p>A production relying application must integrate the authorization check into its processing workflow and respect the returned decision.</p>
+<hr />
+<h2 id="7-database-security-and-least-privilege">7. Database Security and Least Privilege</h2>
+<p>The PostgreSQL architecture separates schema ownership, application access, and test access.</p>
+<h3 id="71-database-roles">7.1 Database Roles</h3>
+<table>
+<thead>
+<tr>
+<th>Database Role</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>postgres</code></td>
+<td>Privileged database initialization and maintenance</td>
+</tr>
+<tr>
+<td><code>bioconsent_owner</code></td>
+<td>Non-login schema and database ownership</td>
+</tr>
+<tr>
+<td><code>bioconsent_app</code></td>
+<td>Restricted application access</td>
+</tr>
+<tr>
+<td><code>bioconsent_test_app</code></td>
+<td>Restricted test database access</td>
+</tr>
+</tbody>
+</table>
+<p>The normal application does not connect using the PostgreSQL superuser account.</p>
+<p>The storage adapter validates the expected database and role before proceeding with transactional operations.</p>
+<h3 id="72-database-separation">7.2 Database Separation</h3>
+<pre class="mermaid"><code>flowchart TB
+
+    OWNER["bioconsent_owner&lt;br/&gt;Non-login Owner Role"]
+
+    subgraph DEVELOPMENT["Application Database"]
+        DEVDB[("bioconsent_dev")]
+        DEVROLE["bioconsent_app"]
+        DEVROLE --&gt;|"Restricted access"| DEVDB
+    end
+
+    subgraph TESTING["Verification Database"]
+        TESTDB[("bioconsent_test")]
+        TESTROLE["bioconsent_test_app"]
+        TESTROLE --&gt;|"Restricted access"| TESTDB
+    end
+
+    OWNER -.-&gt;|"Ownership"| DEVDB
+    OWNER -.-&gt;|"Ownership"| TESTDB
+
+    APP["Running Application"]
+    TEST["Database Security Verification"]
+
+    APP --&gt; DEVROLE
+    TEST --&gt; TESTROLE
+
+    classDef storage fill:#e0eee7,stroke:#39765c,color:#173b2b
+    class DEVDB,TESTDB storage</code></pre>
+<p>Separate application and test databases prevent verification procedures from unnecessarily modifying the application's existing consent history.</p>
+<h3 id="73-database-permission-matrix">7.3 Database Permission Matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Consent Records</th>
+<th>Audit Events</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SELECT</td>
+<td>Allowed</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>INSERT</td>
+<td>Restricted columns</td>
+<td>Restricted columns</td>
+</tr>
+<tr>
+<td>UPDATE</td>
+<td>Revocation timestamp only</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>Denied</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>TRUNCATE</td>
+<td>Denied</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>Modify existing subject identity</td>
+<td>Denied</td>
+<td>Denied</td>
+</tr>
+<tr>
+<td>Modify existing revocation timestamp</td>
+<td>Blocked by trigger</td>
+<td>Not applicable</td>
+</tr>
+</tbody>
+</table>
+<p>The application role is not permitted to assume the database owner role or create unauthorized schemas.</p>
+<h3 id="74-restricted-consent-modification">7.4 Restricted Consent Modification</h3>
+<p>The application database role receives column-specific privileges.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="p">(</span><span class="n">revoked_at</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">ON</span><span class="w"> </span><span class="n">consent_mgmt</span><span class="p">.</span><span class="n">consents</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">TO</span><span class="w"> </span><span class="n">bioconsent_app</span><span class="p">;</span>
+</code></pre></div>
+<p>The role cannot directly update the subject identifier, processing purpose, consent identifier, or original creation timestamp.</p>
+<p>Database permissions are therefore more restrictive than general table-level update privileges.</p>
+<h3 id="75-restricted-audit-modification">7.5 Restricted Audit Modification</h3>
+<p>The application database role can read audit events and insert permitted audit fields.</p>
+<p>It cannot modify or remove existing audit records.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">REVOKE</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">,</span><span class="w"> </span><span class="k">DELETE</span><span class="p">,</span><span class="w"> </span><span class="k">TRUNCATE</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">ON</span><span class="w"> </span><span class="n">consent_mgmt</span><span class="p">.</span><span class="n">audit_events</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">bioconsent_app</span><span class="p">;</span>
+</code></pre></div>
+<p>These restrictions protect existing audit records against unauthorized modification by the application database role.</p>
+<p>They do not establish cryptographic immutability or protection against every database superuser action.</p>
+<h3 id="76-database-authentication">7.6 Database Authentication</h3>
+<p>The containerized PostgreSQL deployment configures password-based host authentication using SCRAM-SHA-256 during initialization.</p>
+<p>Database credentials are supplied through externalized environment configuration.</p>
+<p>The PostgreSQL connection remains restricted to the application database role during normal service operation.</p>
+<p>SCRAM authentication protects the password-authentication exchange but does not, by itself, establish encryption of all database traffic.</p>
+<h3 id="77-database-security-implementation">7.7 Database Security Implementation</h3>
+<ul>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/migrations/mvp3/roles.sql">Database role definitions</a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/migrations/mvp3/schema.sql">Database schema and constraints</a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/migrations/mvp3/grants.sql">Database grants and restrictions</a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/65b2f20/src/biometric_consent/postgres_store.py">PostgreSQL storage adapter</a></li>
+</ul>
+<hr />
+<h2 id="8-transactional-integrity-and-concurrency">8. Transactional Integrity and Concurrency</h2>
+<p>Database transactions protect consistency between consent state and associated audit records.</p>
+<p>A successful state-changing operation should not leave the consent record updated while its required audit event is missing.</p>
+<h3 id="81-transactional-workflow">8.1 Transactional Workflow</h3>
+<pre class="mermaid"><code>flowchart TD
+
+    START["Begin Transaction"]
+
+    LOCK["Acquire Advisory Transaction Lock"]
+
+    OPERATION["Evaluate Consent Operation"]
+
+    AUDIT["Append Required Audit Event"]
+
+    RESULT{"Transaction Valid?"}
+
+    COMMIT["Commit Changes"]
+
+    ROLLBACK["Roll Back Changes"]
+
+    RESPONSE["Return Committed Result"]
+
+    FAILURE["Report Failure"]
+
+    START --&gt; LOCK
+    LOCK --&gt; OPERATION
+    OPERATION --&gt; AUDIT
+    AUDIT --&gt; RESULT
+
+    RESULT --&gt;|"Yes"| COMMIT
+    RESULT --&gt;|"No"| ROLLBACK
+
+    COMMIT --&gt; RESPONSE
+    ROLLBACK --&gt; FAILURE
+
+    classDef success fill:#e0eee7,stroke:#39765c,color:#173b2b
+    classDef failed fill:#f8e3e3,stroke:#ae4747,color:#641f1f
+
+    class COMMIT,RESPONSE success
+    class ROLLBACK,FAILURE failed</code></pre>
+<p>Unexpected failures cause uncommitted changes to be rolled back.</p>
+<p>Expected authorization denials are handled differently: the application can commit the corresponding denial audit event without authorizing the requested operation.</p>
+<h3 id="82-duplicate-consent-protection">8.2 Duplicate Consent Protection</h3>
+<p>The database uses a partial unique index:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">one_active_consent</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">ON</span><span class="w"> </span><span class="n">consent_mgmt</span><span class="p">.</span><span class="n">consents</span><span class="w"> </span><span class="p">(</span><span class="n">subject_id</span><span class="p">,</span><span class="w"> </span><span class="n">purpose</span><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">revoked_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</code></pre></div>
+<p>This prevents multiple active consent records for the same subject and purpose.</p>
+<p>The database constraint provides an independent safeguard alongside application-level conflict detection.</p>
+<h3 id="83-revocation-integrity">8.3 Revocation Integrity</h3>
+<p>A database trigger prevents modification of an existing revocation timestamp.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">IF</span><span class="w"> </span><span class="k">OLD</span><span class="p">.</span><span class="n">revoked_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">   </span><span class="k">AND</span><span class="w"> </span><span class="k">NEW</span><span class="p">.</span><span class="n">revoked_at</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">OLD</span><span class="p">.</span><span class="n">revoked_at</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">THEN</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">RAISE</span><span class="w"> </span><span class="k">EXCEPTION</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="s1">'An existing revocation timestamp cannot be changed'</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="k">USING</span><span class="w"> </span><span class="n">ERRCODE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'23514'</span><span class="p">;</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+</code></pre></div>
+<p>The trigger prevents a previously revoked consent record from being reactivated by setting its revocation timestamp back to NULL.</p>
+<p>It also prevents rewriting the original revocation timestamp through ordinary restricted database operations.</p>
+<h3 id="84-concurrency-controls">8.4 Concurrency Controls</h3>
+<p>The PostgreSQL storage adapter uses:</p>
+<ul>
+<li>Explicit database transactions.</li>
+<li>READ COMMITTED isolation.</li>
+<li>Advisory transaction locks.</li>
+<li>Parameterized SQL.</li>
+<li>Database uniqueness constraints.</li>
+<li>Savepoints for recoverable insertion conflicts.</li>
+</ul>
+<p>The advisory transaction lock serializes cooperating consent transactions.</p>
+<p>This prioritizes consistent behavior and reproducibility over maximum concurrent throughput.</p>
+<h3 id="85-verified-integrity-behavior">8.5 Verified Integrity Behavior</h3>
+<p>The automated integration suite demonstrated:</p>
+<ul>
+<li>Concurrent duplicate-grant protection.</li>
+<li>Idempotent concurrent revocation.</li>
+<li>Rollback when audit recording fails.</li>
+<li>PostgreSQL conflict recovery.</li>
+<li>Shared storage across application service instances.</li>
+</ul>
+<p>Production-scale transaction throughput has not been benchmarked.</p>
+<hr />
+<h2 id="9-administrator-misuse-and-separation-of-duties">9. Administrator Misuse and Separation of Duties</h2>
+<p>An important security concern raised by Professor Gregor was whether an administrator could exploit privileged access to override consent or obtain sensitive biometric information.</p>
+<p>The project addresses this by distinguishing three administrative boundaries.</p>
+<h3 id="91-administrative-trust-boundaries">9.1 Administrative Trust Boundaries</h3>
+<pre class="mermaid"><code>flowchart TB
+
+    ADMIN["Application Administrator"]
+
+    API["Authenticated Application API"]
+
+    RBAC{"Authorized Consent Role?"}
+
+    BLOCK["Consent Override Denied"]
+
+    AUDIT["Denial Event Recorded"]
+
+    INFRA["Privileged VM Administrator"]
+
+    SUPERUSER["PostgreSQL Superuser"]
+
+    HOST["Host / Docker / Application Configuration"]
+
+    DATABASE[("Database and Persistent Volume")]
+
+    ADMIN --&gt; API
+    API --&gt; RBAC
+    RBAC --&gt;|"No"| BLOCK
+    BLOCK --&gt; AUDIT
+
+    INFRA -.-&gt;|"Infrastructure privileges"| HOST
+    HOST -.-&gt; DATABASE
+
+    SUPERUSER -.-&gt;|"Privileged database access"| DATABASE
+
+    classDef denied fill:#f8e3e3,stroke:#ae4747,color:#641f1f
+    classDef warning fill:#fff0d9,stroke:#a47735,color:#5d411b
+
+    class BLOCK denied
+    class INFRA,SUPERUSER,HOST warning</code></pre>
+<h3 id="92-application-administrator">9.2 Application Administrator</h3>
+<p>An application administrator is an authenticated principal.</p>
+<p>However, that role does not grant permission to:</p>
+<ul>
+<li>Create consent on behalf of a subject.</li>
+<li>Revoke another subject's consent.</li>
+<li>Override an authorization denial.</li>
+<li>Retrieve restricted audit history.</li>
+</ul>
+<p>The live cloud smoke test verified administrator override rejection and administrator audit-access rejection.</p>
+<p>It also verified that the denied administrative action did not alter the existing consent state.</p>
+<h3 id="93-restricted-database-account">9.3 Restricted Database Account</h3>
+<p>The restricted application database account is constrained through explicit SQL grants and database safeguards.</p>
+<p>Its permissions do not include:</p>
+<ul>
+<li>Deleting consent records.</li>
+<li>Modifying existing audit records.</li>
+<li>Truncating consent or audit tables.</li>
+<li>Assuming the database owner role.</li>
+<li>Creating unauthorized schemas.</li>
+<li>Changing protected consent identity fields.</li>
+</ul>
+<h3 id="94-privileged-infrastructure-administrator">9.4 Privileged Infrastructure Administrator</h3>
+<p>A fully privileged VM administrator may possess access to:</p>
+<ul>
+<li>The guest operating system.</li>
+<li>Docker administration.</li>
+<li>Application environment configuration.</li>
+<li>Container filesystems.</li>
+<li>Database volumes.</li>
+<li>Application source and deployment configuration.</li>
+</ul>
+<p>A PostgreSQL superuser may also possess capabilities beyond those available to restricted application accounts.</p>
+<p>Consequently, application-level authorization and database grants do not eliminate the broader infrastructure trust requirement.</p>
+<h3 id="95-future-administrator-resistant-architecture">9.5 Future Administrator-Resistant Architecture</h3>
+<p>Stronger protection against privileged administrator misuse could involve:</p>
+<ul>
+<li>Independent key management.</li>
+<li>External protected audit infrastructure.</li>
+<li>Separation of infrastructure administration and data ownership.</li>
+<li>Cryptographic integrity verification.</li>
+<li>Hardware-backed trust mechanisms.</li>
+<li>Restricted privileged-access workflows.</li>
+<li>Independently monitored infrastructure changes.</li>
+<li>Privacy-preserving biometric processing.</li>
+</ul>
+<p>These are future research directions rather than implemented capabilities of the current prototype.</p>
+<hr />
+<h2 id="10-auditability-and-accountability">10. Auditability and Accountability</h2>
+<p>Auditability allows relevant consent operations and authorization decisions to be reconstructed.</p>
+<h3 id="101-audit-event-structure">10.1 Audit Event Structure</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequence</td>
+<td>Database-generated event identifier</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td>Time of the recorded operation</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Type of consent or authorization operation</td>
+</tr>
+<tr>
+<td>Actor identifier</td>
+<td>Authenticated identity associated with the operation</td>
+</tr>
+<tr>
+<td>Actor role</td>
+<td>Trusted application role</td>
+</tr>
+<tr>
+<td>Subject identifier</td>
+<td>Associated synthetic subject, where applicable</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Requested or approved processing purpose</td>
+</tr>
+<tr>
+<td>Consent identifier</td>
+<td>Related consent record, where applicable</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Allow or deny</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>Explanation of the recorded outcome</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-example-audit-history">10.2 Example Audit History</h3>
+<p>The following is an illustrative sequence of synthetic audit events.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Actor</th>
+<th>Purpose</th>
+<th>Outcome</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grant</td>
+<td>Subject</td>
+<td>Account authentication</td>
+<td>ALLOW</td>
+<td>Consent recorded</td>
+</tr>
+<tr>
+<td>Verify</td>
+<td>Relying client</td>
+<td>Account authentication</td>
+<td>ALLOW</td>
+<td><code>active-purpose-matched</code></td>
+</tr>
+<tr>
+<td>Verify</td>
+<td>Relying client</td>
+<td>Advertising</td>
+<td>DENY</td>
+<td><code>client-purpose-not-permitted</code></td>
+</tr>
+<tr>
+<td>Revoke</td>
+<td>Subject</td>
+<td>Account authentication</td>
+<td>ALLOW</td>
+<td>Consent withdrawn</td>
+</tr>
+<tr>
+<td>Verify</td>
+<td>Relying client</td>
+<td>Account authentication</td>
+<td>DENY</td>
+<td><code>revoked</code></td>
+</tr>
+<tr>
+<td>Read audit</td>
+<td>Auditor</td>
+<td>Not applicable</td>
+<td>ALLOW</td>
+<td>Authorized audit access</td>
+</tr>
+</tbody>
+</table>
+<p>The descriptive grant, revoke, and audit-read explanations in this table are illustrative labels. The application records its own structured reason values.</p>
+<h3 id="103-audit-protection">10.3 Audit Protection</h3>
+<p>Audit records are protected through restricted database privileges.</p>
+<p>Authorized application operations may append audit records.</p>
+<p>Existing audit records cannot be updated, deleted, or truncated by the restricted application database account.</p>
+<h3 id="104-audit-persistence">10.4 Audit Persistence</h3>
+<p>The final live cloud smoke test verified that:</p>
+<ul>
+<li>Required consent and denial events were recorded.</li>
+<li>Original audit history survived a PostgreSQL restart.</li>
+<li>Original revocation timestamps remained unchanged.</li>
+</ul>
+<h3 id="105-audit-limitations">10.5 Audit Limitations</h3>
+<p>The audit system does not currently implement:</p>
+<ul>
+<li>Cryptographic hash chaining.</li>
+<li>Digital signatures for individual audit records.</li>
+<li>Independent external audit replication.</li>
+<li>Write-once storage.</li>
+<li>Comprehensive infrastructure-level activity monitoring.</li>
+</ul>
+<p>A compromised application database credential could potentially permit the insertion of fabricated audit events within its granted insertion privileges.</p>
+<p>The existing controls restrict modification and removal of stored events but do not independently establish the authenticity of every inserted event.</p>
+<hr />
+<h2 id="11-cloud-network-and-container-security">11. Cloud Network and Container Security</h2>
+<p>The application is deployed on Jetstream2 using Docker Compose.</p>
+<p>Network exposure is deliberately restricted because the prototype uses demonstration authentication rather than a production identity system.</p>
+<h3 id="111-network-security-architecture">11.1 Network Security Architecture</h3>
+<pre class="mermaid"><code>flowchart TB
+
+    BROWSER["Local Browser&lt;br/&gt;127.0.0.1:18000"]
+
+    TUNNEL["Encrypted SSH Tunnel"]
+
+    subgraph VM["Jetstream2 Ubuntu VM"]
+
+        SSH["SSH Service"]
+
+        LOOPBACK["Host Loopback&lt;br/&gt;127.0.0.1:8000"]
+
+        subgraph DOCKER["Docker Compose Network"]
+
+            APP["Application Container&lt;br/&gt;Non-root Execution"]
+
+            DB[("PostgreSQL Container&lt;br/&gt;Internal Port 5432")]
+
+        end
+
+        VOLUME[("Persistent Database Volume")]
+
+        SSH --&gt; LOOPBACK
+        LOOPBACK --&gt; APP
+        APP --&gt;|"Restricted Database Role"| DB
+        DB --&gt; VOLUME
+
+    end
+
+    BROWSER --&gt; TUNNEL
+    TUNNEL --&gt; SSH
+
+    INTERNET["External Application Traffic"]
+    BLOCK["No Public Application Port"]
+
+    INTERNET --&gt; BLOCK
+
+    classDef protected fill:#e0eee7,stroke:#39765c,color:#173b2b
+    classDef denied fill:#f8e3e3,stroke:#ae4747,color:#641f1f
+
+    class TUNNEL,APP,DB protected
+    class BLOCK denied</code></pre>
+<h3 id="112-restricted-application-exposure">11.2 Restricted Application Exposure</h3>
+<p>Docker Compose publishes the application only on the VM loopback interface.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">ports</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8000:8000"</span>
+</code></pre></div>
+<p>The browser accesses the application using SSH local port forwarding.</p>
+<p>The application is not configured as a publicly exposed HTTP service.</p>
+<h3 id="113-database-network-isolation">11.3 Database Network Isolation</h3>
+<p>The PostgreSQL container does not publish its database port to the external host network.</p>
+<p>Application-to-database communication occurs through the Docker Compose network.</p>
+<p>This reduces external database exposure.</p>
+<p>It does not protect the database against all privileged host-level access.</p>
+<h3 id="114-non-root-application-execution">11.4 Non-Root Application Execution</h3>
+<p>The Dockerfile creates a dedicated application user.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">USER</span><span class="w"> </span><span class="s">bioconsent</span>
+</code></pre></div>
+<p>The application process therefore does not normally execute with root privileges inside its container.</p>
+<p>Docker Compose also includes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">security_opt</span><span class="p">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">no-new-privileges:true</span>
+</code></pre></div>
+<p>These settings reduce unnecessary application-container privileges.</p>
+<p>They do not constitute complete container hardening or protection against a compromised Docker host.</p>
+<h3 id="115-encryption-in-transit">11.5 Encryption in Transit</h3>
+<p>The SSH tunnel encrypts communication between the local SSH client and the remote SSH service.</p>
+<p>The browser-to-local-loopback connection and internal application-to-database connection are not configured as separately verified TLS channels.</p>
+<p>The prototype does not claim end-to-end TLS across every component.</p>
+<p>Production deployment would require comprehensive transport security, including HTTPS and appropriately protected database communication.</p>
+<h3 id="116-encryption-at-rest">11.6 Encryption at Rest</h3>
+<p>The PostgreSQL database uses a persistent Docker volume.</p>
+<p>Persistence does not automatically establish encryption at rest.</p>
+<p>The current deployment has not independently verified comprehensive storage encryption or application-controlled encryption-key management.</p>
+<p>These remain production security requirements.</p>
+<hr />
+<h2 id="12-credential-and-secrets-management">12. Credential and Secrets Management</h2>
+<p>Sensitive configuration values must not be committed to GitHub or included in published demonstration evidence.</p>
+<h3 id="121-externalized-credentials">12.1 Externalized Credentials</h3>
+<p>The deployment supplies credentials through environment configuration rather than hardcoding them into application source.</p>
+<p>Relevant credential categories include:</p>
+<ul>
+<li>Demonstration subject tokens.</li>
+<li>Relying-client tokens.</li>
+<li>Auditor tokens.</li>
+<li>Application administrator tokens.</li>
+<li>PostgreSQL administrative credentials.</li>
+<li>Restricted application database credentials.</li>
+<li>Restricted test database credentials.</li>
+<li>Cloud and SSH authentication credentials.</li>
+</ul>
+<p>The repository includes an <code>.env.example</code> configuration template.</p>
+<p>Actual credential values remain outside source control.</p>
+<h3 id="122-repository-exclusion-rules">12.2 Repository Exclusion Rules</h3>
+<p>The project uses <code>.gitignore</code> rules to exclude sensitive local configuration.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>.env
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>.env.*
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>!.env.example
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>*.pem
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>*.key
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>clouds.yaml
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>credentials*
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>secrets*
+</code></pre></div>
+<p>These rules reduce accidental credential publication but do not guarantee that every sensitive file or value will be excluded.</p>
+<p>Manual review and secret scanning remain necessary.</p>
+<h3 id="123-verified-credential-rotation">12.3 Verified Credential Rotation</h3>
+<p>During development, an accidental disclosure of demonstration credentials was identified.</p>
+<p>The initial corrective procedure included:</p>
+<ol>
+<li>Generating replacement credentials.</li>
+<li>Updating the private environment configuration.</li>
+<li>Recreating only the application container.</li>
+<li>Preserving the running PostgreSQL container.</li>
+<li>Verifying rejection of the old credentials.</li>
+<li>Verifying authentication using the replacement credentials.</li>
+<li>Confirming the correct role for each replacement credential.</li>
+<li>Preserving sanitized verification evidence.</li>
+</ol>
+<p>The initial verification produced:</p>
+<table>
+<thead>
+<tr>
+<th>Credential</th>
+<th>Old Credential</th>
+<th>Replacement Credential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subject</td>
+<td>HTTP 401</td>
+<td>HTTP 200</td>
+</tr>
+<tr>
+<td>Relying client</td>
+<td>HTTP 401</td>
+<td>HTTP 200</td>
+</tr>
+<tr>
+<td>Auditor</td>
+<td>HTTP 401</td>
+<td>HTTP 200</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ALL CREDENTIAL ROTATION CHECKS PASSED
+</code></pre></div>
+<p>The archived evidence documents this initial rotation only.</p>
+<p>A subsequent credential-handling incident was identified, and further rotation was deferred. The earlier verification must not be interpreted as establishing the continued confidentiality of the replacement credentials.</p>
+<p>Demonstration credentials should be invalidated or rotated before reuse in any broader-access environment.</p>
+<h3 id="124-secure-evidence-handling">12.4 Secure Evidence Handling</h3>
+<p>The project separates private raw evidence from reviewed public verification files.</p>
+<p>Published evidence is reviewed for:</p>
+<ul>
+<li>Actual credential values.</li>
+<li>Bearer tokens.</li>
+<li>Passwords.</li>
+<li>Private SSH keys.</li>
+<li>Sensitive configuration.</li>
+<li>Unnecessary personal information.</li>
+<li>Actual biometric information.</li>
+</ul>
+<p>Evidence files are normalized where necessary, and SHA-256 manifests support verification of archived file integrity.</p>
+<h3 id="125-production-secrets-management">12.5 Production Secrets Management</h3>
+<p>Future deployment would benefit from:</p>
+<ul>
+<li>Managed secrets infrastructure.</li>
+<li>Short-lived credentials.</li>
+<li>Automated rotation.</li>
+<li>Centralized identity management.</li>
+<li>Restricted secret-access policies.</li>
+<li>Security monitoring.</li>
+<li>Documented incident-response procedures.</li>
+</ul>
+<hr />
+<h2 id="13-privacy-by-design-and-data-minimization">13. Privacy by Design and Data Minimization</h2>
+<p>The project applies data minimization by restricting the educational prototype to synthetic identifiers and simulated biometric-processing requests.</p>
+<h3 id="131-data-collected">13.1 Data Collected</h3>
+<p>The application stores limited information required to demonstrate consent enforcement and accountability.</p>
+<table>
+<thead>
+<tr>
+<th>Data Category</th>
+<th>Stored?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synthetic subject identifiers</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Consent identifiers</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Processing purposes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Grant timestamps</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Revocation timestamps</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Authorization decisions</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Audit metadata</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Actual facial images</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Fingerprints</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Iris images</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Biometric templates</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Actual biometric recognition results</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="132-purpose-limitation">13.2 Purpose Limitation</h3>
+<p>Consent is associated with a specific processing purpose.</p>
+<p>The application does not treat the existence of a consent record as unrestricted authorization for all biometric-processing operations.</p>
+<h3 id="133-revocation-and-data-retention">13.3 Revocation and Data Retention</h3>
+<p>Revocation prevents further authorization under the withdrawn consent record.</p>
+<p>The system retains consent and audit metadata to support reconstruction of historical authorization decisions.</p>
+<p>Revoking authorization must be distinguished from deleting previously collected biometric information.</p>
+<p>Because the educational prototype does not store actual biometric samples, it does not demonstrate biometric-template deletion or complete retention-policy enforcement.</p>
+<p>A production implementation would require a legally and technically defined retention and deletion policy.</p>
+<h3 id="134-regulatory-and-standards-context">13.4 Regulatory and Standards Context</h3>
+<p>The broader Biometric Contracts research considers:</p>
+<ul>
+<li>General Data Protection Regulation (GDPR).</li>
+<li>Illinois Biometric Information Privacy Act (BIPA).</li>
+<li>Ghana Data Protection Act, 2012 (Act 843).</li>
+<li>ISO/IEC 27560 — Consent record information structure.</li>
+<li>ISO/IEC 24745 — Biometric information protection.</li>
+<li>ISO/IEC 23894 — Artificial intelligence risk management.</li>
+</ul>
+<p>These frameworks provide research and design context.</p>
+<p>The prototype does not claim formal compliance, certification, or complete implementation of the requirements contained in these laws and standards.</p>
+<hr />
+<h2 id="14-cloud-shared-responsibility">14. Cloud Shared Responsibility</h2>
+<p>The project incorporates the shared-responsibility concepts introduced in the Computer Security and Cloud Computing courses.</p>
+<p>Jetstream2 provides the underlying cloud infrastructure.</p>
+<p>The application developer remains responsible for the security of the guest environment, application implementation, database configuration, and consent-management logic.</p>
+<h3 id="141-shared-responsibility-matrix">14.1 Shared-Responsibility Matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Security Responsibility</th>
+<th>Cloud Infrastructure Provider</th>
+<th>Application Developer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical data-center security</td>
+<td>Primary responsibility</td>
+<td>No direct control</td>
+</tr>
+<tr>
+<td>Physical hardware</td>
+<td>Primary responsibility</td>
+<td>Infrastructure consumer</td>
+</tr>
+<tr>
+<td>Virtualization infrastructure</td>
+<td>Primary responsibility</td>
+<td>Uses provided capabilities</td>
+</tr>
+<tr>
+<td>Guest operating system</td>
+<td>Infrastructure support</td>
+<td>Configuration and maintenance</td>
+</tr>
+<tr>
+<td>Application source code</td>
+<td>Not responsible</td>
+<td>Primary responsibility</td>
+</tr>
+<tr>
+<td>Application authentication</td>
+<td>Not responsible for custom identities</td>
+<td>Primary responsibility</td>
+</tr>
+<tr>
+<td>Consent authorization</td>
+<td>Not responsible</td>
+<td>Primary responsibility</td>
+</tr>
+<tr>
+<td>Database access restrictions</td>
+<td>Provides underlying infrastructure</td>
+<td>Configuration and enforcement</td>
+</tr>
+<tr>
+<td>Network security</td>
+<td>Provides networking mechanisms</td>
+<td>Configures application exposure</td>
+</tr>
+<tr>
+<td>Container configuration</td>
+<td>Provides computing resources</td>
+<td>Configuration and maintenance</td>
+</tr>
+<tr>
+<td>Audit protection</td>
+<td>Infrastructure capabilities</td>
+<td>Application-level implementation</td>
+</tr>
+<tr>
+<td>Credential management</td>
+<td>Provides possible supporting mechanisms</td>
+<td>Responsible for project credentials</td>
+</tr>
+<tr>
+<td>Backup and recovery</td>
+<td>Provides possible storage capabilities</td>
+<td>Responsible for application recovery design</td>
+</tr>
+</tbody>
+</table>
+<p>The matrix represents the project's architectural division of responsibilities rather than a contractual statement of all Jetstream2 service obligations.</p>
+<h3 id="142-application-of-classroom-security-concepts">14.2 Application of Classroom Security Concepts</h3>
+<table>
+<thead>
+<tr>
+<th>Cloud Security Concept</th>
+<th>Project Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Defense in depth</td>
+<td>Multiple authentication, policy, storage, and network boundaries</td>
+</tr>
+<tr>
+<td>Least privilege</td>
+<td>Restricted PostgreSQL accounts and non-root container execution</td>
+</tr>
+<tr>
+<td>Separation of duties</td>
+<td>Subject, relying client, auditor, and administrator roles</td>
+</tr>
+<tr>
+<td>Access control</td>
+<td>Server-side role and ownership enforcement</td>
+</tr>
+<tr>
+<td>Data integrity</td>
+<td>Transactions, constraints, and protected revocation timestamps</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>Restricted network exposure and authenticated operations</td>
+</tr>
+<tr>
+<td>Accountability</td>
+<td>Structured audit records and denial events</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Container health checks and persistent storage</td>
+</tr>
+<tr>
+<td>Risk management</td>
+<td>Explicit threat model, limitations, and residual risks</td>
+</tr>
+</tbody>
+</table>
+<p>The implementation demonstrates that using cloud infrastructure does not remove the application developer's responsibility for securing application behavior and stored data.</p>
+<hr />
+<h2 id="15-artificial-intelligence-and-security">15. Artificial Intelligence and Security</h2>
+<p>Artificial intelligence supported software engineering, debugging, testing, and documentation.</p>
+<p>It does not operate as an authorization authority within the deployed application.</p>
+<h3 id="151-separation-of-ai-and-authorization">15.1 Separation of AI and Authorization</h3>
+<pre class="mermaid"><code>flowchart LR
+
+    subgraph DEV["Development Environment"]
+
+        LLM["Cline / Gemma 4 / ChatGPT"]
+
+        REVIEW["Student Review"]
+
+        TEST["Independent Verification"]
+
+        CODE["Verified Application Code"]
+
+        LLM --&gt; REVIEW
+        REVIEW --&gt; TEST
+        TEST --&gt; CODE
+
+    end
+
+    subgraph RUNTIME["Security-Sensitive Runtime"]
+
+        REQUEST["Authenticated Request"]
+
+        ENGINE["Deterministic Consent Engine"]
+
+        DB[("PostgreSQL")]
+
+        DECISION["ALLOW / DENY"]
+
+        REQUEST --&gt; ENGINE
+        ENGINE &lt;--&gt; DB
+        ENGINE --&gt; DECISION
+
+    end
+
+    CODE -.-&gt;|"Versioned implementation"| ENGINE</code></pre>
+<p>No runtime LLM output influences the consent authorization decision.</p>
+<h3 id="152-ai-related-engineering-risks">15.2 AI-Related Engineering Risks</h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Project Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incorrect generated architecture</td>
+<td>Compare suggestions against technical requirements</td>
+</tr>
+<tr>
+<td>Insecure generated code</td>
+<td>Review implementation and execute negative tests</td>
+</tr>
+<tr>
+<td>Incorrect assumptions about persistence</td>
+<td>Verify actual database-backed behavior</td>
+</tr>
+<tr>
+<td>Hallucinated successful deployment</td>
+<td>Preserve real terminal and application evidence</td>
+</tr>
+<tr>
+<td>Incorrect security claims</td>
+<td>Distinguish implemented controls from proposed capabilities</td>
+</tr>
+<tr>
+<td>Probabilistic authorization behavior</td>
+<td>Exclude LLMs from the runtime decision path</td>
+</tr>
+</tbody>
+</table>
+<h3 id="153-independent-validation">15.3 Independent Validation</h3>
+<p>An earlier LLM-generated storage implementation used SQLite rather than satisfying the intended PostgreSQL architecture.</p>
+<p>The discrepancy was identified and corrected.</p>
+<p>The resulting PostgreSQL implementation was independently tested through integration tests, database security verification, and live cloud application smoke testing.</p>
+<p>The project therefore treats AI-generated output as an engineering suggestion requiring validation.</p>
+<h3 id="154-future-advisory-ai-integration">15.4 Future Advisory AI Integration</h3>
+<p>A future consent-language interpretation component could help identify possible processing purposes or ambiguous consent descriptions.</p>
+<p>Any such component would require:</p>
+<ul>
+<li>Structured output validation.</li>
+<li>Human review.</li>
+<li>Restricted access to sensitive information.</li>
+<li>Prompt-injection evaluation.</li>
+<li>Predictable mock-service testing.</li>
+<li>Explicit separation from authorization decisions.</li>
+</ul>
+<p>This advisory component has not been implemented in the final class prototype.</p>
+<hr />
+<h2 id="16-security-testing-and-verification">16. Security Testing and Verification</h2>
+<p>Security controls were evaluated through automated tests and live cloud verification.</p>
+<h3 id="161-automated-security-coverage">16.1 Automated Security Coverage</h3>
+<p>The complete local automated regression and integration suite contained 101 successful tests.</p>
+<p>Relevant security coverage included:</p>
+<ul>
+<li>Invalid authentication rejection.</li>
+<li>Unauthorized role rejection.</li>
+<li>Subject ownership enforcement.</li>
+<li>Client-purpose restrictions.</li>
+<li>Duplicate consent protection.</li>
+<li>Revocation enforcement.</li>
+<li>Audit-event consistency.</li>
+<li>Concurrent consent operations.</li>
+<li>Transaction rollback.</li>
+<li>PostgreSQL integration.</li>
+</ul>
+<p>The 101 tests represent the complete regression and integration suite, not exclusively security-specific tests.</p>
+<h3 id="162-live-postgresql-security-verification">16.2 Live PostgreSQL Security Verification</h3>
+<p>Sixteen database security checks passed against the restricted PostgreSQL test environment deployed on Jetstream2.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Security Verification</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Restricted Psycopg connection</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Consent insertion with generated identity</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Audit insertion with generated sequence</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Duplicate active consent blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Subject identity modification blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Consent deletion blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Consent truncation blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Audit modification blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Audit deletion blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Audit truncation blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Authorized database revocation update</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Unauthorized consent reactivation blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Revocation timestamp modification blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Database owner role assumption blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Unauthorized schema creation blocked</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Synthetic test records rolled back</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ALL 16 DATABASE SECURITY CHECKS PASSED
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Exit code: 0
+</code></pre></div>
+<h3 id="163-postgresql-error-codes">16.3 PostgreSQL Error Codes</h3>
+<p>The database security verification recorded specific PostgreSQL error codes.</p>
+<table>
+<thead>
+<tr>
+<th>SQLSTATE</th>
+<th>Meaning in Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23505</td>
+<td>Duplicate active consent rejected by uniqueness enforcement</td>
+</tr>
+<tr>
+<td>42501</td>
+<td>Operation rejected because of insufficient privileges</td>
+</tr>
+<tr>
+<td>23514</td>
+<td>Revocation integrity safeguard rejected the modification</td>
+</tr>
+</tbody>
+</table>
+<p>These responses provide evidence of database-level enforcement rather than relying exclusively on application-interface restrictions.</p>
+<h3 id="164-live-application-security-verification">16.4 Live Application Security Verification</h3>
+<p>The final Jetstream2 application smoke test completed 21 successful checks.</p>
+<p>Security-related results included:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Verified Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restricted application database connection</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Unauthenticated grant rejection</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Default or revoked consent denial</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Authenticated consent creation</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Authorized processing</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Unauthorized processing purpose denial</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Duplicate active consent rejection</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Administrator override rejection</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Administrator audit-access rejection</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Consent preservation after denied administrator action</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Authorized revocation</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Revoked consent denial</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Required denial audit events</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Audit history persistence</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Revocation timestamp preservation</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>These checks form part of the complete 21-check cloud smoke procedure.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Total checks passed: 21
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Elapsed seconds: 5.77
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>ALL LIVE CLOUD APPLICATION SMOKE CHECKS PASSED
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Exit code: 0
+</code></pre></div>
+<h3 id="165-security-evidence">16.5 Security Evidence</h3>
+<ul>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-063535-mvp3e-nWFY7y">Complete automated regression results</a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/mvp4-verified/assignments/reports/evidence/2026-12-09-biometric-mvp4/bioconsent-evidence/cloud-postgres-security.txt">Live PostgreSQL security verification</a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/285203a/assignments/reports/evidence/2026-12-09-biometric-final/smoke-cloud.txt">Final cloud smoke-test results</a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/blob/285203a/assignments/reports/evidence/2026-12-09-biometric-final/token-rotation-verification.txt">Initial credential rotation verification</a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall/tree/285203a/assignments/reports/evidence/2026-12-09-biometric-final">Final deployment evidence archive</a></li>
+</ul>
+<hr />
+<h2 id="17-implemented-controls-and-remaining-limitations">17. Implemented Controls and Remaining Limitations</h2>
+<p>The following table distinguishes verified implementation from future production requirements.</p>
+<table>
+<thead>
+<tr>
+<th>Security Capability</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demonstration bearer authentication</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Server-side role enforcement</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>Subject ownership checks</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>Purpose-specific authorization</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>Default-deny consent verification</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>Consent revocation</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>Restricted database privileges</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>Transactional consent and audit recording</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>Duplicate active consent prevention</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>Revocation timestamp protection</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>Restricted audit modification</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>Administrator override rejection</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>SSH-tunneled browser access</td>
+<td>Demonstrated</td>
+</tr>
+<tr>
+<td>Loopback-only application publication</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Non-root application container</td>
+<td>Configured</td>
+</tr>
+<tr>
+<td>Persistent database volume</td>
+<td>Implemented and tested</td>
+</tr>
+<tr>
+<td>Initial credential invalidation</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Production identity provider</td>
+<td>Not implemented</td>
+</tr>
+<tr>
+<td>Public HTTPS deployment</td>
+<td>Not implemented</td>
+</tr>
+<tr>
+<td>Comprehensive database transport encryption</td>
+<td>Not verified</td>
+</tr>
+<tr>
+<td>Comprehensive encryption at rest</td>
+<td>Not verified</td>
+</tr>
+<tr>
+<td>Managed secrets infrastructure</td>
+<td>Not implemented</td>
+</tr>
+<tr>
+<td>Cryptographic audit immutability</td>
+<td>Not implemented</td>
+</tr>
+<tr>
+<td>Full infrastructure administrator resistance</td>
+<td>Not implemented</td>
+</tr>
+<tr>
+<td>Distributed revocation propagation</td>
+<td>Not implemented</td>
+</tr>
+<tr>
+<td>Disaster recovery</td>
+<td>Not verified</td>
+</tr>
+<tr>
+<td>Independent penetration testing</td>
+<td>Not performed</td>
+</tr>
+<tr>
+<td>Comprehensive legal compliance</td>
+<td>Not established</td>
+</tr>
+</tbody>
+</table>
+<p>The current security evaluation supports the project's educational and research objectives.</p>
+<p>It does not establish production readiness.</p>
+<hr />
+<h2 id="18-security-summary">18. Security Summary</h2>
+<p>The Cloud-Native Biometric Consent and Audit Platform demonstrates how security and privacy controls can be integrated into a working cloud application.</p>
+<p>The implementation combines authentication, role-based authorization, deterministic policy enforcement, least-privilege database access, transactional integrity, restricted audit modification, and controlled cloud network exposure.</p>
+<p>The security architecture explicitly addresses administrative misuse while recognizing the continued trust placed in privileged infrastructure administrators.</p>
+<p>Independent verification established that the application rejects unauthorized consent operations, enforces processing-purpose restrictions, preserves revocation integrity, restricts database privileges, and maintains audit history across container restarts.</p>
+<p>The use of synthetic data reduces the privacy risks associated with demonstrating biometric consent-management concepts.</p>
+<p>The platform establishes a technical foundation for future Biometric Contracts research into distributed consent enforcement, stronger audit integrity, privacy-preserving biometric processing, and administrator-resistant cloud architectures.</p>
+<hr />
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="../project/project/">Complete Project Report</a></li>
+<li><a href="../architecture/">System Architecture</a></li>
+<li><a href="../cloud-security-shared-responsibility/">Cloud Security and Shared Responsibility</a></li>
+<li><a href="https://github.com/cloudmesh-ai-luc/AnieWall">GitHub Repository</a></li>
+</ul>
+<hr />
+<p><strong>Stephanie Wallace</strong><br />
+M.S. Computer Science<br />
+Loyola University Chicago<br />
+December 2026</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../architecture/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Architecture">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Architecture
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../cloud-security-shared-responsibility/" class="md-footer__link md-footer__link--next" aria-label="Next: Cloud Shared Responsibility">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Cloud Shared Responsibility
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Stephanie Wallace
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
