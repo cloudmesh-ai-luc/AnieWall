@@ -1,37 +1,24 @@
-# Biometric Contracts: Cloud-Native Biometric Consent and Audit Platform
+# Biometric Contracts: Cloud‑Native Biometric Consent and Audit Platform
+**Author:** Stephanie Wallace
+**Supervisor:** Gregor von Laszewski
+**Keywords:** Biometric Consent, Cloud‑Native, FastAPI, PostgreSQL, DevOps, AI‑assisted Engineering
 
-**Stephanie Wallace | CS 388/488 — Cloud Computing, DevOps, and AI**
+# Project Overview
+The project builds a prototype that makes biometric consent an executable, auditable technical control rather than a static administrative requirement.  It provides a FastAPI service that lets subjects grant or revoke purpose‑specific consent, enables relying clients to query authorization decisions, and records every operation in a PostgreSQL audit log.  Synthetic identities are used throughout, so no real biometric data are processed.
 
-**Professor Gregor von Laszewski | Loyola University Chicago | December 10, 2026**
+# Cloud Computing
+The platform runs on a single Jetstream2 OpenStack virtual machine (Ubuntu 24.04, ≈2 vCPUs, 6 GiB RAM, 20 GB storage).  Docker Compose orchestrates the FastAPI application container and a PostgreSQL 17 container, both accessed locally via an SSH tunnel that forwards the application port (8000) to the developer’s workstation.  This design offers isolated services, persistent storage through a Docker volume, and a reproducible single‑cloud deployment.
 
-## Project Overview
+# DevOps
+Source code is managed in a GitHub repository with feature branches, pull‑request reviews, and a Makefile‑driven CI workflow.  Automated verification includes 101 pytest unit‑integration tests, 16 database‑security checks, and 21 live‑cloud smoke tests.  Documentation is generated with MkDocs and published via GitHub Pages.  Cloudmesh automates VM provisioning, while Docker and Docker Compose ensure consistent container builds across environments.
 
-Biometric Contracts investigates how biometric consent can become an enforceable, auditable technical authorization control rather than merely a documented requirement. The implemented prototype allows subjects to grant and revoke purpose-specific consent, relying clients to verify processing permission, and auditors to examine historical decisions. It uses synthetic identities and simulated processing requests, not actual biometric samples.
+# AI
+Artificial‑intelligence tools (Cline, Gemma 4, ChatGPT) were employed during design, code review, test preparation, and documentation, but no LLM participates in runtime consent evaluation.  The authorization engine is entirely deterministic, ensuring that decisions are reproducible and independently verifiable.
 
-## System Architecture and Security Design
+# Cross‑Domain Integration
+The solution intertwines cloud provisioning (Cloudmesh + Jetstream2), DevOps practices (Git, CI, Docker, MkDocs), and AI‑assisted engineering to deliver a cohesive platform.  The FastAPI service, PostgreSQL backend, and container orchestration are built, verified, and deployed through a single pipeline that spans infrastructure, application, and documentation layers.
 
-```text
-Browser (Subject / Relying Client / Auditor)
-                  | SSH tunnel
-Jetstream2 / OpenStack — Ubuntu 24.04 VM
-    Docker Compose
-      Uvicorn / FastAPI → Python consent engine
-                  | Psycopg (restricted database role)
-      PostgreSQL 17 → Persistent Docker volume
-```
-
-The HTML/CSS/JavaScript interface communicates with FastAPI, which validates bearer credentials against a server-side identity registry and enforces role-based access. The deterministic consent engine evaluates client permissions, processing purpose and current consent state, returning ALLOW or DENY with an explicit reason. PostgreSQL provides transactional consent and audit storage, advisory locking, and duplicate-active-consent prevention. Least-privilege permissions restrict audit modification and deletion by the application account. Consent withdrawal changes subsequent authorization decisions while retaining historical accountability.
-
-## Cloud Deployment and DevOps
-
-Cloudmesh provisioned an Ubuntu 24.04 Jetstream2 VM (2 vCPUs, 6 GiB RAM, 20 GB storage). Docker Compose manages separate application and database containers with health checks and persistent storage. The application is accessible through SSH port forwarding; the database has no published host port. VM creation and connectivity were independently confirmed after automated SSH verification stalled.
-
-Development used Git branches, pull requests, Makefiles, pytest and verification scripts. MkDocs documentation is published through GitHub Actions and GitHub Pages. Cline (Gemma 4) and ChatGPT assisted engineering; no LLM participates in runtime authorization.
-
-## Verified Outcomes and Scope
-
-The final implementation recorded **101 passing automated tests, 16 database security checks and 21 live cloud smoke checks**. Restart tests verified persistence of consent, revocation and audit history. The December 10 browser rehearsal provided supplementary visual evidence of authorization, denial, withdrawal and audit retrieval.
-
-The project establishes a verified single-cloud foundation for future distributed biometric consent enforcement; production deployment, multicloud operation and enforcement by independent processors remain outside its current scope.
-
-[Full project report](project.md) · [Published documentation](https://cloudmesh-ai-luc.github.io/AnieWall/) · [Source code](../src/biometric_consent/) · [Visual evidence](../assignments/reports/evidence/2026-12-10-biometric-visual-evidence/)
+# References
+- Repository URL: [https://github.com/cloudmesh-ai-luc/AnieWall](https://github.com/cloudmesh-ai-luc/AnieWall)  
+- Report URL: [https://github.com/cloudmesh-ai-luc/AnieWall/blob/main/project/project.md](https://github.com/cloudmesh-ai-luc/AnieWall/blob/main/project/project.md)  
+- Documentation/Manual URL: [https://cloudmesh-ai-luc.github.io/AnieWall/](https://cloudmesh-ai-luc.github.io/AnieWall/)
